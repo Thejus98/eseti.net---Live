@@ -216,8 +216,8 @@
         for (const [blob, target] of [[sets[i].full, up.full], [sets[i].thumb, up.thumb]]) {
           let r;
           try { r = await fetch(target.url, { method: 'PUT', body: blob, headers: { 'Content-Type': blob.type } }); }
-          catch (e) { r2({ action: 'selftest', listingId: id }).then((x) => console.error('[eseti-live] R2 önellenőrzés', x)).catch(() => {}); throw new Error('R2 feltöltés: a böngésző nem érte el (CORS vagy hálózat)'); }
-          if (!r.ok) { const t = await r.text().catch(() => ''); r2({ action: 'selftest', listingId: id }).catch(() => {}); throw new Error('R2 feltöltés: ' + r.status + ' ' + t.slice(0, 200)); }
+          catch (e) { r2({ action: 'selftest', listingId: id, client: { origin: location.origin, error: String(e), size: blob.size, type: blob.type } }).then((x) => console.error('[eseti-live] R2 önellenőrzés', x)).catch(() => {}); throw new Error('R2 feltöltés: a böngésző nem érte el (CORS vagy hálózat)'); }
+          if (!r.ok) { const t = await r.text().catch(() => ''); r2({ action: 'selftest', listingId: id, client: { origin: location.origin, status: r.status, body: t.slice(0, 300), size: blob.size, type: blob.type } }).catch(() => {}); throw new Error('R2 feltöltés: ' + r.status + ' ' + t.slice(0, 200)); }
         }
         paths.push('r2:' + up.path);
       }

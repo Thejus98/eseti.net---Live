@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
   const { data: u } = await db.auth.getUser(auth.replace(/^Bearer\s+/i, ''));
   if (!u?.user) return json(401, { error: 'Nincs bejelentkezve.' });
 
-  let body: { action?: string; listingId?: string; files?: { ext?: string }[]; paths?: string[] };
+  let body: { action?: string; listingId?: string; files?: { ext?: string }[]; paths?: string[]; client?: unknown };
   try { body = await req.json(); } catch { return json(400, { error: 'Hibás kérés.' }); }
   const id = String(body.listingId || '');
   if (!UUID.test(id)) return json(400, { error: 'Hibás hirdetés azonosító.' });
@@ -84,6 +84,7 @@ Deno.serve(async (req) => {
     try { const u = await presign(key); out.presignedPut = await short(await fetch(u, { method: 'PUT', body: 'ok', headers: { 'Content-Type': 'text/plain' } })); } catch (e) { out.presignedPut = String(e); }
     try { const u = await presign(key); out.preflight = await short(await fetch(u, { method: 'OPTIONS', headers: { Origin: 'https://eseti-net-live.vercel.app', 'Access-Control-Request-Method': 'PUT', 'Access-Control-Request-Headers': 'content-type' } })); } catch (e) { out.preflight = String(e); }
     try { await r2.fetch(objectUrl(key), { method: 'DELETE' }); } catch (_) { /* */ }
+    out.client = body.client || null;
     console.log('R2 SELFTEST ' + JSON.stringify(out));
     return json(200, out);
   }
