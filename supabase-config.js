@@ -7,5 +7,5 @@ window.ESETI_SUPABASE = {
   project: 'eseti (teszt adatbázis, később céges fiókba költözik)',
   // Cloudflare R2 nyilvános címe a hirdetésfotókhoz (pl. https://pub-xxxx.r2.dev vagy https://kepek.eseti.net).
   // Üresen hagyva a fotók a Supabase Storage-ba kerülnek.
-  r2PublicUrl: ''
+  r2PublicUrl: 'https://pub-168876b8bbf54f23a6dc3a2af7b9e7b7.r2.dev'
 };
