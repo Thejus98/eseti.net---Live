@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Szolgáltatók – Szolgáltató kártya – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<article style="height:100%;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;box-shadow:0 1px 2px rgba(13,148,136,.08);font-family:'Onest',system-ui,sans-serif;color:#1F2423;transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease" style-hover="box-shadow:0 18px 40px -16px rgba(13,148,136,.45);transform:translateY(-2px);border-color:rgba(13,148,136,.35)">
+<div style="display:flex;align-items:center;gap:14px">
+<sc-if value="{{ hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ p.logo }}" alt="" style="flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid #E1E6E5"></img></sc-if>
+<sc-if value="{{ noLogo }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:50%;background:rgba(13,148,136,.1);color:#0B6F66;display:grid;place-items:center;font-size:17px;font-weight:700;letter-spacing:-0.01em">{{ p.initials }}</span></sc-if>
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<h3 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;text-wrap:balance">{{ p.name }}</h3>
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">{{ p.catLabel }}</span>
+</div>
+</div>
+<ul aria-label="Kiszolgált megyék" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ pills }}" as="c" hint-placeholder-count="3"><li style="height:26px;padding:0 10px;border-radius:999px;background:#F2F4F4;border:1px solid #E1E6E5;font-size:13px;font-weight:500;display:inline-flex;align-items:center">{{ c }}</li></sc-for>
+<sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}"><li title="{{ moreTitle }}" aria-label="{{ moreAria }}" style="height:26px;padding:0 10px;border-radius:999px;background:#FFFFFF;border:1px solid #D3DAD9;font-size:13px;font-weight:600;color:#4A5452;display:inline-flex;align-items:center">{{ moreLabel }}</li></sc-if>
+</ul>
+<sc-if value="{{ hasDistricts }}" hint-placeholder-val="{{ false }}"><span style="margin-top:-6px;font-size:13px;color:#56605E">{{ p.districtLabel }}</span></sc-if>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#4A5452;text-wrap:pretty">{{ p.desc }}</p>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#F2F4F4;font-size:14px">
+<sc-if value="{{ hasPhone }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0D9488" stroke-width="1.6" aria-hidden="true" style="flex:none"><path d="M3 1.5h2l1 3-1.5 1a7 7 0 003.5 3.5l1-1.5 3 1v2a1.5 1.5 0 01-1.5 1.5A10.5 10.5 0 011.5 3 1.5 1.5 0 013 1.5z"></path></svg><span style="font-weight:600">{{ p.phone }}</span></div></sc-if>
+<sc-if value="{{ hasEmail }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;min-width:0"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="1.5" y="3" width="11" height="8" rx="1.5"></rect><path d="M2 3.8l5 3.7 5-3.7"></path></svg><span style="overflow:hidden;text-overflow:ellipsis">{{ p.email }}</span></div></sc-if>
+</div>
+<button type="button" onClick="{{ onContact }}" style="height:44px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer;transition:background .2s" style-hover="background:#0B7A70">Kapcsolatfelvétel</button>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:360,&quot;height&quot;:420},&quot;maxCounties&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;min&quot;:1,&quot;max&quot;:6,&quot;tsType&quot;:&quot;number&quot;},&quot;provider&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{id,name,initials,catLabel,counties:string[],desc,phone,email,logo?}&quot;},&quot;onContact&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(provider) =&gt; void&quot;}}">
+const SAMPLE = { id: 'minta', name: 'Dr. Kertész Lilla Ügyvédi Iroda', initials: 'KL', catLabel: 'Ügyvéd', counties: ['Budapest', 'Pest', 'Fejér', 'Nógrád'], districtLabel: 'Budapesten: V., VI., XIII., XIV. kerület', desc: 'Adásvételi és bérleti szerződések készítése, ellenjegyzése.', phone: '', email: '', logo: '' };
+
+class Component extends DCLogic {
+  renderVals() {
+    const p = { ...SAMPLE, ...(this.props.provider || {}) };
+    const max = this.props.maxCounties ?? 3;
+    const rest = p.counties.slice(max);
+    return {
+      hasPhone: !!(p.phone && p.phone[0] !== '['), hasEmail: !!(p.email && p.email[0] !== '['),
+      p, hasDistricts: !!p.districtLabel, hasLogo: !!p.logo, noLogo: !p.logo,
+      pills: p.counties.slice(0, max),
+      hasMore: rest.length > 0, moreLabel: '+' + rest.length, moreTitle: rest.join(', '), moreAria: `További ${rest.length} megye: ${rest.join(', ')}`,
+      onContact: () => this.props.onContact && this.props.onContact(p)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# eseti.net – élő oldal
+
+Az eseti.net weboldal kódja, a Supabase adatbázishoz kötve.
+
+## Mi van itt
+
+- **Az oldal** (`*.dc.html`, `index.html`, `support.js`): ugyanaz, mint a teszt repóban (`eseti.hu-teszt-`), a chat prototípussal együtt.
+- **`supabase-config.js`**: az adatbázis címe és a nyilvános (publishable) kulcs.
+- **`eseti-supabase.js`**: a Supabase kliens. Betöltés: `supabase-config.js`, majd `eseti-supabase.js`; utána `await window.EsetiDB.client()`.
+- **`supabase-teszt.html`**: kapcsolat-ellenőrző oldal. Ha „Kapcsolódva” látszik, az oldal eléri az adatbázist.
+- **`supabase/migrations/`**: az adatbázis szerkezete (táblák, hozzáférési szabályok, chat függvények), pontosan úgy, ahogy élesítve van.
+
+## Állapot (2026. december 4.)
+
+- Az adatbázis él: felhasználók, hirdetések, chat, jelzések, napló, élő üzenetküldés (Realtime).
+- Az oldal képernyői **még a böngészőben tárolják az adatokat** (`eseti-store.js`, `eseti-chat.js`). A következő lépés ezek átkötése a Supabase-re; a képernyőket nem kell újratervezni.
+- Az elérhetőség-szűrés (telefonszám, e-mail elrejtése) most a böngészőben fut, később Edge Function veszi át.
+- Az adatbázis most Deján Supabase fiókjában van; később a céges fiókba költözik (új projekt + a `supabase/migrations` futtatása + a `supabase-config.js` cseréje).
+
+## Biztonság
+
+- A **publishable kulcs nyilvános**, a böngészőbe való. A védelmet az adatbázis szabályai adják: telefonszámot, e-mailt és pontos címet csak a tulajdonosa lát, más csak akkor, ha ő megosztja a chatben.
+- A **service_role kulcs titkos**. Soha ne kerüljön ebbe a repóba, a kódba vagy chatbe.
+- Ez a repó **nyilvános**. Ha nem akarjátok, hogy bárki lássa a kódot, állítsátok privátra a GitHub beállításokban.

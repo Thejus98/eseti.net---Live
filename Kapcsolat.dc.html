@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Kapcsolat – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:420px){[data-eseti-logo]{height:34px !important}}[data-eseti-hero]{display:flex;flex-direction:column;min-height:460px}[data-eseti-hero-body]{flex:1 1 auto;justify-content:center;width:100%;box-sizing:border-box}@media (max-width:767px){[data-eseti-hero]{min-height:360px}}@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}[data-eseti-cta]{padding:0 14px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=radio]:focus-visible,[role=menuitem]:focus-visible,[role=tab]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}@media (max-width:420px){[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}[data-eseti-cta]{padding:0 12px !important;font-size:13px !important}[data-eseti-word]{font-size:16px !important}}body{margin:0;background:#FFFFFF;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0D9488}a:hover{color:#0B7A70}*{box-sizing:border-box}</style>
+</helmet>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;background:#FFFFFF;min-height:100vh;display:flex;flex-direction:column">
+<section data-eseti-hero="" data-screen-label="Kapcsolat intro" style="isolation:isolate;position:relative;z-index:1;background-color:#111413;background-image:radial-gradient(55% 90% at 78% 0%, rgba(17,207,190,.18), transparent 70%), radial-gradient(45% 80% at 0% 100%, rgba(13,148,136,.12), transparent 70%);color:#FFFFFF;box-shadow:0 18px 40px -18px rgba(17,20,19,.45)">
+<dc-import name="HeroShader" hint-size="0px,0px"></dc-import>
+<header data-eseti-hdr="" style="position:relative;display:flex;align-items:center;gap:24px;padding:24px clamp(20px,3vw,32px)">
+<a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none">
+<img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none">
+</a>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav data-eseti-nav="" aria-label="Fő navigáció" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;white-space:nowrap;background:linear-gradient(145deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 45%, rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(255,255,255,.06), 0 16px 40px -18px rgba(0,0,0,.55)">
+<a href="Ingatlanok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanok</a>
+<a href="Tulajdonosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Tulajdonosoknak</a>
+<a href="Ingatlanosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanosoknak</a>
+<a href="Szolgaltatok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Szolgáltatók</a>
+<a href="Kapcsolat.dc.html" aria-current="page" style="color:#FFFFFF;background:rgba(255,255,255,.1);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px">Kapcsolat</a>
+</nav>
+</sc-if>
+<div data-eseti-right="" style="margin-left:auto;display:flex;align-items:center;gap:12px">
+<dc-import name="MobileNav" current="Kapcsolat.dc.html" hint-size="0px,36px"></dc-import>
+<dc-import name="AccountMenu" hint-size="80px,36px"></dc-import>
+</div>
+</header>
+<div data-eseti-hero-body="" style="max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(20px,3vw,32px) clamp(48px,6vw,80px);display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-size:clamp(40px,5.5vw,76px);line-height:1;font-weight:700;letter-spacing:-0.04em">Kapcsolat</h1>
+<p style="margin:0;max-width:560px;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#A6B0AE;text-wrap:pretty">{{ heroSub }}</p>
+</div>
+</section>
+<main style="flex:1">
+<section data-screen-label="Elérhetőségek és űrlap" style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(16px,3vw,32px) 0;display:grid;grid-template-columns:{{ mainCols }};grid-template-areas:{{ mainAreas }};grid-template-rows:{{ mainRows }};gap:{{ mainGap }};align-items:start">
+<div style="grid-area:contact;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0 0 8px;font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-0.03em">{{ contactTitle }}</h2>
+<sc-if value="{{ hasPhone }}" hint-placeholder-val="{{ false }}">
+<a href="{{ telHref }}" style="display:flex;align-items:center;gap:16px;min-height:80px;padding:18px 20px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;color:#1F2423;text-decoration:none;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35);color:#1F2423">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3.5l1.7 5-2.5 1.7a12 12 0 006 6l1.7-2.5 5 1.7V18.5A2.5 2.5 0 0118 21 16 16 0 013 6a2.5 2.5 0 012-3z"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<span style="font-size:13px;font-weight:600;color:#4A5452">Telefon</span>
+<span style="font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-0.02em">{{ sitePhone }}</span>
+</span>
+</a>
+</sc-if>
+<sc-if value="{{ hasEmail }}" hint-placeholder-val="{{ false }}">
+<a href="{{ mailHref }}" style="display:flex;align-items:center;gap:16px;min-height:80px;padding:18px 20px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;color:#1F2423;text-decoration:none;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35);color:#1F2423">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 6.5l8 6 8-6"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<span style="font-size:13px;font-weight:600;color:#4A5452">E-mail</span>
+<span style="font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-0.02em;overflow-wrap:anywhere">{{ siteEmail }}</span>
+</span>
+</a>
+</sc-if>
+<sc-if value="{{ noContacts }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:16px;line-height:1.6;color:#4A5452;max-width:36ch">Írjon nekünk az űrlapon, és e-mailben válaszolunk. Ha egy konkrét hirdetésről kérdez, írja meg a hirdetés címét is, így gyorsabban segíthetünk.</p></sc-if>
+</div>
+<div style="grid-area:form;min-width:0">
+<dc-import name="ContactForm" simulate="{{ sendResult }}" phone="{{ sitePhone }}" email="{{ siteEmail }}" privacy-href="#adatvedelem" hint-size="100%,760px"></dc-import>
+</div>
+<sc-if value="{{ hasCompany }}" hint-placeholder-val="{{ false }}"><div style="grid-area:company;display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:18px;background:#F2F4F4">
+<h2 style="margin:0;font-size:18px;font-weight:600;letter-spacing:-0.02em">Cégadatok</h2>
+<dl style="margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;font-size:15px">
+<dt style="color:#4A5452">Cégnév</dt><dd style="margin:0;font-weight:600">{{ co.name }}</dd>
+<dt style="color:#4A5452">Székhely</dt><dd style="margin:0;font-weight:600">{{ co.seat }}</dd>
+<dt style="color:#4A5452">Cégjegyzékszám</dt><dd style="margin:0;font-weight:600">{{ co.regNo }}</dd>
+<dt style="color:#4A5452">Adószám</dt><dd style="margin:0;font-weight:600">{{ co.taxId }}</dd>
+</dl>
+</div></sc-if>
+</section>
+<section data-screen-label="Gyors útvonalak" aria-labelledby="utvonal-cim" style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(16px,3vw,32px) clamp(72px,9vw,120px);display:flex;flex-direction:column;gap:20px">
+<h2 id="utvonal-cim" style="margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-0.03em">Merre tovább?</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px">
+<a href="#" style="display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;color:#1F2423;text-decoration:none;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35);color:#1F2423">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"></path><circle cx="10.5" cy="14" r="2"></circle><path d="M12.5 14H16v2"></path></svg></span>
+<span style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">Tulajdonos</span>
+<span style="font-size:18px;font-weight:600;letter-spacing:-0.02em">Hirdesse ingatlanát</span>
+<span style="font-size:15px;line-height:1.5;color:#4A5452;text-wrap:pretty">Ingyenesen feladhatja a hirdetését, a jutalék előre ismert.</span>
+<span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#0D9488">Hirdetésfeladás<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<a href="#" style="display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;color:#1F2423;text-decoration:none;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35);color:#1F2423">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 12.5h18"></path></svg></span>
+<span style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">Ingatlanos</span>
+<span style="font-size:18px;font-weight:600;letter-spacing:-0.02em">Csatlakozzon előfizetőként</span>
+<span style="font-size:15px;line-height:1.5;color:#4A5452;text-wrap:pretty">Előfizetőként közvetlenül látja a tulajdonosok elérhetőségeit.</span>
+<span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#0D9488">Előfizetés<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<a href="#" style="display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;color:#1F2423;text-decoration:none;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35);color:#1F2423">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l8-6.5 8 6.5M5 9.5V19h5"></path><circle cx="16" cy="16" r="3.5"></circle><path d="M18.5 18.5L21 21"></path></svg></span>
+<span style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">Érdeklődő</span>
+<span style="font-size:18px;font-weight:600;letter-spacing:-0.02em">Találja meg a következő otthonát</span>
+<span style="font-size:15px;line-height:1.5;color:#4A5452;text-wrap:pretty">Böngésszen szabadon, és az Érdekel gombbal kérjen segítséget.</span>
+<span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#0D9488">Ingatlanok böngészése<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</div>
+</section>
+</main>
+<footer id="kapcsolat" style="background:#F2F4F4;padding:48px clamp(20px,4vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px">
+<a href="Eseti Homepage.dc.html" style="display:flex;align-items:center;gap:10px;color:#1F2423;text-decoration:none"><img src="assets/eseti-logo-light.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none"></a>
+<nav aria-label="Lábléc" style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px">
+<a href="#aszf" style="color:#1F2423;text-decoration:none">ÁSZF</a>
+<a href="#adatvedelem" style="color:#1F2423;text-decoration:none">Adatvédelem</a>
+<a href="Kapcsolat.dc.html" style="color:#1F2423;text-decoration:none">Kapcsolat</a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:#4A5452">
+<span>© 2026 eseti.net</span>
+</div>
+</div>
+</footer>
+</div>
+<dc-import name="LoginModal" hint-size="0px,0px"></dc-import>
+<dc-import name="SubscribeModal" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sendResult&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;success&quot;,&quot;error&quot;],&quot;default&quot;:&quot;success&quot;,&quot;tsType&quot;:&quot;'success'|'error'&quot;,&quot;section&quot;:&quot;Űrlap&quot;}}">
+/* Ide írja a valódi elérhetőségeket: amíg üresek, az oldal nem mutatja őket. */
+const SITE = { phone: '', email: '', company: { name: '', seat: '', regNo: '', taxId: '' } };
+class Component extends DCLogic {
+  state = { mobile: false };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches });
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() { this.mq && this.mq.removeEventListener('change', this.onMq); }
+  renderVals() {
+    const S = SITE, co = S.company || {};
+    const site = { sitePhone: S.phone, siteEmail: S.email, hasPhone: !!S.phone, hasEmail: !!S.email, noContacts: !S.phone && !S.email, contactTitle: (S.phone || S.email) ? 'Elérhetőségek' : 'Hogyan érhet el minket?', telHref: 'tel:' + (S.phone || '').replace(/[^\d+]/g, ''), mailHref: 'mailto:' + (S.email || ''), heroSub: S.phone ? 'Kérdése van? Írjon vagy hívjon minket.' : 'Kérdése van? Írjon nekünk.', co, hasCompany: !!(co.name && co.seat) };
+    const m = this.state.mobile;
+    return {
+      ...site,
+      showNav: !m,
+      mainCols: m ? 'minmax(0,1fr)' : 'minmax(0,0.9fr) minmax(0,1.1fr)',
+      mainAreas: m ? '"contact" "form" "company"' : '"contact form" "company form"',
+      mainRows: m ? 'auto' : 'auto 1fr',
+      mainGap: m ? '24px' : '24px clamp(32px,5vw,72px)',
+      sendResult: this.props.sendResult || 'success'
+    };
+  }
+}
+</script>
+</body>
+</html>

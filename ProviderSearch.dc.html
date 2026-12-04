@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Szolgáltatók – Keresősáv – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{ isBar }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ onSubmit }}" role="search" aria-label="Gyorskeresés" style="margin:0;display:flex;gap:8px;padding:8px;border-radius:20px;background:#FFFFFF;border:1px solid #E1E6E5;box-shadow:0 24px 60px -24px rgba(17,20,19,.35)">
+<label style="flex:1;min-width:0;position:relative;display:flex;align-items:center">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#56605E" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:14px"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l3.5 3.5"></path></svg>
+<input type="search" aria-label="Hol keres?" placeholder="Megye, település vagy név" value="{{ q }}" onChange="{{ onQ }}" style="height:48px;padding:0 14px 0 40px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</label>
+<button type="submit" style="flex:none;height:48px;padding:0 24px;border:0;border-radius:12px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer;transition:background .2s" style-hover="background:#1F2423">Keresés</button>
+</form>
+</sc-if>
+<sc-if value="{{ showCompact }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;padding:8px;border-radius:20px;background:#FFFFFF;border:1px solid #E1E6E5;box-shadow:0 24px 60px -24px rgba(17,20,19,.35)">
+<select aria-label="Megye" value="{{ megye }}" onChange="{{ onMegyeMobile }}" style="flex:1;height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 16px/1 'Onest',sans-serif;color:#1F2423;outline:none;min-width:0;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)">
+<option value="">Összes megye</option>
+<sc-for list="{{ counties }}" as="c" hint-placeholder-count="0"><option value="{{ c }}">{{ c }}</option></sc-for>
+</select>
+<button type="button" onClick="{{ openSheet }}" aria-haspopup="dialog" style="flex:none;height:48px;padding:0 16px;border:0;border-radius:12px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"></path></svg>Szűrők<sc-if value="{{ hasFilterCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#11CFBE;color:#111413;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ filterCount }}</span></sc-if></button>
+</div>
+</sc-if>
+<sc-if value="{{ isPanel }}" hint-placeholder-val="{{ true }}">
+<div onClick="{{ onBackdrop }}" role="{{ sheetRole }}" aria-modal="{{ sheetModal }}" aria-label="Szűrők" style="display:{{ wrapDisplay }};position:{{ wrapPos }};inset:0;z-index:100;background:{{ wrapBg }};align-items:flex-end">
+<form onSubmit="{{ onSubmit }}" role="search" aria-label="Szolgáltatókeresés" style="margin:0;width:100%;height:{{ formH }};overflow:{{ formOverflow }};border-radius:{{ formRadius }};background:#FFFFFF;border:1px solid #E1E6E5;box-shadow:0 0 0 1px rgba(17,20,19,.03), 0 24px 60px -24px rgba(17,20,19,.35);padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em">Szűrők</h2>
+<button type="button" aria-label="Bezárás" onClick="{{ closeSheet }}" style="width:44px;height:44px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+<sc-if value="{{ showMegye }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="pvs-megye" style="font-size:13px;font-weight:600;color:#4A5452">Megye</label>
+<select id="pvs-megye" value="{{ megye }}" onChange="{{ onMegye }}" style="height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)">
+<option value="">Összes megye</option>
+<sc-for list="{{ counties }}" as="c" hint-placeholder-count="0"><option value="{{ c }}">{{ c }}</option></sc-for>
+</select>
+</div>
+</sc-if>
+<sc-if value="{{ showKerulet }}" hint-placeholder-val="{{ false }}">
+<div style="flex:0.8 1 160px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="pvs-kerulet" style="font-size:13px;font-weight:600;color:#4A5452">Kerület</label>
+<select id="pvs-kerulet" value="{{ kerulet }}" onChange="{{ onKerulet }}" style="height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)">
+<option value="">Összes kerület</option>
+<sc-for list="{{ districts }}" as="d" hint-placeholder-count="0"><option value="{{ d }}">{{ d }} kerület</option></sc-for>
+</select>
+</div>
+</sc-if>
+<div style="flex:1.6 1 260px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="pvs-q" style="font-size:13px;font-weight:600;color:#4A5452">Név vagy település</label>
+<input id="pvs-q" type="text" value="{{ q }}" onChange="{{ onQ }}" placeholder="pl. Debrecen vagy egy iroda neve" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</div>
+<sc-if value="{{ showSubmit }}" hint-placeholder-val="{{ true }}">
+<button type="submit" style="flex:0 0 auto;height:48px;padding:0 28px;border:0;border-radius:12px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s" style-hover="background:#1F2423">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l3.5 3.5"></path></svg>Keresés</button>
+</sc-if>
+</div>
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:auto;position:sticky;bottom:-16px;margin-left:-16px;margin-right:-16px;margin-bottom:-16px;padding:12px 16px 16px;background:#FFFFFF;border-top:1px solid #EEF1F1">
+<button type="button" onClick="{{ applySheet }}" style="width:100%;height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer">{{ resultCount }} szolgáltató mutatása</button>
+</div>
+</sc-if>
+</form>
+</div>
+<sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+<div aria-label="Aktív szűrők" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="0"><span style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 14px;border-radius:999px;background:#F2F4F4;border:1px solid #E1E6E5;font-size:14px;font-weight:500;color:#1F2423">{{ c.label }}<button type="button" aria-label="{{ c.removeLabel }}" onClick="{{ c.remove }}" style="width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#4A5452;cursor:pointer;display:grid;place-items:center" style-hover="background:#E1E6E5;color:#1F2423"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"></path></svg></button></span></sc-for>
+<button type="button" onClick="{{ clearAll }}" style="border:0;background:none;padding:6px 8px;cursor:pointer;font:600 14px/1 'Onest',sans-serif;color:#0D9488;text-decoration:underline;text-underline-offset:3px">Szűrők törlése</button>
+</div>
+</sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:300},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;panel&quot;,&quot;bar&quot;],&quot;default&quot;:&quot;panel&quot;,&quot;tsType&quot;:&quot;'panel'|'bar'&quot;},&quot;resultCount&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;[N]&quot;,&quot;tsType&quot;:&quot;number|string&quot;},&quot;value&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{cat,megye,q}&quot;},&quot;onSearch&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(filters) =&gt; void&quot;},&quot;onChange&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(filters) =&gt; void&quot;}}">
+const COUNTIES = ['Budapest','Bács-Kiskun','Baranya','Békés','Borsod-Abaúj-Zemplén','Csongrád-Csanád','Fejér','Győr-Moson-Sopron','Hajdú-Bihar','Heves','Jász-Nagykun-Szolnok','Komárom-Esztergom','Nógrád','Pest','Somogy','Szabolcs-Szatmár-Bereg','Tolna','Vas','Veszprém','Zala'];
+const CATS = [{ id: '', label: 'Összes' }, { id: 'ugyved', label: 'Ügyvéd' }, { id: 'energetika', label: 'Energetikai tanúsító' }, { id: 'ertekbecslo', label: 'Értékbecslő' }, { id: 'koltozteto', label: 'Költöztető' }, { id: 'hitel', label: 'Hitelügyintéző' }, { id: 'villamos', label: 'Villamosbiztonsági felülvizsgálat' }];
+const DISTRICTS = ['I.','II.','III.','IV.','V.','VI.','VII.','VIII.','IX.','X.','XI.','XII.','XIII.','XIV.','XV.','XVI.','XVII.','XVIII.','XIX.','XX.','XXI.','XXII.','XXIII.'];
+const EMPTY = { cat: '', megye: '', kerulet: '', q: '' };
+const pick = (v) => ({ ...EMPTY, ...(v || {}) });
+
+class Component extends DCLogic {
+  state = { ...pick(this.props.value), mobile: false, sheet: false };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches, sheet: this.mq.matches && this.state.sheet });
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() { this.mq && this.mq.removeEventListener('change', this.onMq); if (this.state.sheet) document.body.style.overflow = ''; }
+  componentDidUpdate(prev, ps) {
+    if (JSON.stringify(pick(prev.value)) !== JSON.stringify(pick(this.props.value))) this.setState(pick(this.props.value));
+    if (this._lastSheet !== this.state.sheet) { this._lastSheet = this.state.sheet; document.body.style.overflow = this.state.sheet ? 'hidden' : ''; }
+  }
+  draft() { const { cat, megye, kerulet, q } = this.state; return { cat, megye, kerulet: megye === 'Budapest' ? kerulet : '', q }; }
+  set(p) { this.setState(p, () => this.props.onChange && this.props.onChange(this.draft())); }
+  apply(f) { this.props.onSearch && this.props.onSearch(f || this.draft()); }
+  renderVals() {
+    const s = this.state, bar = this.props.variant === 'bar', v = pick(this.props.value);
+    const chips = [];
+    if (v.cat) chips.push({ label: CATS.find((c) => c.id === v.cat).label, key: 'cat' });
+    if (v.megye) chips.push({ label: v.megye, key: 'megye', also: { kerulet: '' } });
+    if (v.megye === 'Budapest' && v.kerulet) chips.push({ label: `${v.kerulet} kerület`, key: 'kerulet' });
+    if (v.q) chips.push({ label: `„${v.q}”`, key: 'q' });
+    const fc = (s.cat ? 1 : 0) + (s.q ? 1 : 0) + (s.megye === 'Budapest' && s.kerulet ? 1 : 0);
+    return {
+      isBar: bar, isPanel: !bar, counties: COUNTIES,
+      catOptions: CATS.map((c) => ({ id: c.id, label: c.id ? c.label : 'Összes szolgáltatás' })),
+      cats: CATS.map((c) => { const a = s.cat === c.id; return { label: c.label, checked: a ? 'true' : 'false', bg: a ? '#1F2423' : '#FFFFFF', ink: a ? '#FFFFFF' : '#1F2423', border: a ? '#1F2423' : '#DCE2E1', select: () => this.set({ cat: c.id }) }; }),
+      cat: s.cat, megye: s.megye, q: s.q,
+      onCat: (e) => this.set({ cat: e.target.value }),
+      onMegye: (e) => this.set({ megye: e.target.value, kerulet: '' }),
+      onKerulet: (e) => this.set({ kerulet: e.target.value }),
+      showKerulet: s.megye === 'Budapest', districts: DISTRICTS, kerulet: s.kerulet,
+      onMegyeMobile: (e) => { const megye = e.target.value; this.set({ megye, kerulet: '' }); this.apply({ ...this.draft(), megye, kerulet: '' }); },
+      onQ: (e) => this.set({ q: e.target.value }),
+      onSubmit: (e) => { e.preventDefault(); this.apply(); if (s.sheet) this.setState({ sheet: false }); },
+      showCompact: !bar && s.mobile, sheetOpen: s.sheet,
+      showMegye: !s.mobile, showSubmit: !s.sheet,
+      sheetRole: s.sheet ? 'dialog' : undefined, sheetModal: s.sheet ? 'true' : undefined,
+      wrapDisplay: !s.mobile ? 'block' : (s.sheet ? 'flex' : 'none'), wrapPos: s.sheet ? 'fixed' : 'static', wrapBg: s.sheet ? 'rgba(17,20,19,.55)' : 'transparent',
+      formH: s.sheet ? '100%' : 'auto', formOverflow: s.sheet ? 'auto' : 'visible', formRadius: s.sheet ? '0' : '24px',
+      openSheet: () => this.setState({ sheet: true }),
+      closeSheet: () => this.setState({ sheet: false }),
+      onBackdrop: (e) => { if (s.sheet && e.target === e.currentTarget) this.setState({ sheet: false }); },
+      applySheet: () => { this.apply(); this.setState({ sheet: false }); },
+      resultCount: this.props.resultCount ?? '[N]',
+      hasFilterCount: fc > 0, filterCount: fc,
+      hasChips: !bar && chips.length > 0,
+      chips: chips.map((c) => ({ label: c.label, removeLabel: `Szűrő eltávolítása: ${c.label}`, remove: () => this.apply({ ...v, [c.key]: '', ...(c.also || {}) }) })),
+      clearAll: () => { this.set({ ...EMPTY }); this.apply({ ...EMPTY }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

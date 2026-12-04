@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Kapcsolat – Kapcsolati űrlap – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>@keyframes eseti-spin{to{transform:rotate(360deg)}}</style>
+</helmet>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;background:#FFFFFF;border:1px solid #E1E6E5;border-radius:24px;box-shadow:0 0 0 1px rgba(17,20,19,.03), 0 24px 60px -24px rgba(17,20,19,.35);padding:clamp(20px,3vw,32px)">
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ onSubmit }}" noValidate="{{ true }}" aria-labelledby="cf-cim" style="margin:0;display:flex;flex-direction:column;gap:18px">
+<h2 id="cf-cim" style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em">Írjon nekünk</h2>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span id="cf-kivel" style="font-size:13px;font-weight:600;color:#4A5452">Kivel szeretne beszélni?</span>
+<div role="radiogroup" aria-labelledby="cf-kivel" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ r.checked }}" onClick="{{ r.select }}" style="cursor:pointer;height:40px;padding:0 16px;border-radius:999px;font:600 14px/1 'Onest',sans-serif;border:1px solid {{ r.border }};background:{{ r.bg }};color:{{ r.ink }};transition:background .2s,color .2s,border-color .2s">{{ r.label }}</button></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="cf-nev" style="font-size:13px;font-weight:600;color:#4A5452">Név <span aria-hidden="true" style="color:#0D9488">*</span></label>
+<input id="cf-nev" name="nev" autoComplete="name" value="{{ name }}" onChange="{{ onName }}" onBlur="{{ blurName }}" aria-invalid="{{ nameInvalid }}" aria-describedby="cf-nev-hiba" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid {{ nameBorder }};background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+<sc-if value="{{ nameErr }}" hint-placeholder-val="{{ false }}"><span id="cf-nev-hiba" style="font-size:13px;font-weight:600;color:#B42318">{{ nameErr }}</span></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px 16px">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="cf-email" style="font-size:13px;font-weight:600;color:#4A5452">E-mail cím <span aria-hidden="true" style="color:#0D9488">*</span></label>
+<input id="cf-email" name="email" type="email" autoComplete="email" value="{{ email }}" onChange="{{ onEmail }}" onBlur="{{ blurEmail }}" aria-invalid="{{ emailInvalid }}" aria-describedby="cf-email-hiba" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid {{ emailBorder }};background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+<sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><span id="cf-email-hiba" style="font-size:13px;font-weight:600;color:#B42318">{{ emailErr }}</span></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="cf-tel" style="font-size:13px;font-weight:600;color:#4A5452">Telefonszám <span style="font-weight:500;color:#56605E">(nem kötelező)</span></label>
+<input id="cf-tel" name="telefon" type="tel" autoComplete="tel" value="{{ phone }}" onChange="{{ onPhone }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="cf-targy" style="font-size:13px;font-weight:600;color:#4A5452">Tárgy</label>
+<input id="cf-targy" name="targy" value="{{ subject }}" onChange="{{ onSubject }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="cf-uzenet" style="font-size:13px;font-weight:600;color:#4A5452">Üzenet <span aria-hidden="true" style="color:#0D9488">*</span></label>
+<textarea id="cf-uzenet" name="uzenet" rows="5" value="{{ message }}" onChange="{{ onMessage }}" onBlur="{{ blurMessage }}" aria-invalid="{{ messageInvalid }}" aria-describedby="cf-uzenet-hiba" style="padding:12px 14px;border-radius:12px;border:1px solid {{ messageBorder }};background:#FFFFFF;font:500 15px/1.5 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical;width:100%" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea>
+<sc-if value="{{ messageErr }}" hint-placeholder-val="{{ false }}"><span id="cf-uzenet-hiba" style="font-size:13px;font-weight:600;color:#B42318">{{ messageErr }}</span></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4A5452;cursor:pointer"><input type="checkbox" checked="{{ consent }}" onChange="{{ onConsent }}" aria-invalid="{{ consentInvalid }}" aria-describedby="cf-hozz-hiba" style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#0D9488;cursor:pointer"></input><span>Elolvastam és elfogadom az <a href="{{ privacyHref }}" style="color:#0D9488;font-weight:600">Adatvédelmi tájékoztatót</a>. <span aria-hidden="true" style="color:#0D9488">*</span></span></label>
+<sc-if value="{{ consentErr }}" hint-placeholder-val="{{ false }}"><span id="cf-hozz-hiba" style="padding-left:28px;font-size:13px;font-weight:600;color:#B42318">{{ consentErr }}</span></sc-if>
+</div>
+<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:12px;background:#F2F4F4;border:1px solid #E1E6E5">
+<strong style="font-size:15px;font-weight:600">Az üzenetet most nem sikerült elküldeni.</strong>
+<span style="font-size:14px;line-height:1.5;color:#4A5452">{{ failHint }}</span>
+<sc-if value="{{ hasDirect }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:600">
+<a href="{{ telHref }}" style="color:#0D9488;text-decoration:none;display:inline-flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1.5h2l1 3-1.5 1a7 7 0 003.5 3.5l1-1.5 3 1v2a1.5 1.5 0 01-1.5 1.5A10.5 10.5 0 011.5 3 1.5 1.5 0 013 1.5z"></path></svg>{{ phoneText }}</a>
+<a href="{{ mailHref }}" style="color:#0D9488;text-decoration:none;display:inline-flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3" width="11" height="8" rx="1.5"></rect><path d="M2 3.8l5 3.7 5-3.7"></path></svg>{{ emailText }}</a>
+</div></sc-if>
+</div>
+</sc-if>
+<button type="submit" disabled="{{ sending }}" aria-busy="{{ sendingAttr }}" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;opacity:{{ btnOpacity }};transition:background .2s" style-hover="background:#0B7A70">
+<sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#FFFFFF;animation:eseti-spin .8s linear infinite"></span></sc-if>{{ btnLabel }}</button>
+</form>
+</sc-if>
+<sc-if value="{{ success }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(32px,5vw,56px) 8px">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+<h2 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em;text-wrap:balance">Köszönjük, megkaptuk az üzenetét.</h2>
+<button type="button" onClick="{{ reset }}" style="height:48px;padding:0 24px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Új üzenet</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:620,&quot;height&quot;:820},&quot;simulate&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;success&quot;,&quot;error&quot;],&quot;default&quot;:&quot;success&quot;,&quot;tsType&quot;:&quot;'success'|'error'&quot;},&quot;phone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;privacyHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#adatvedelem&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onSubmit&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(data) =&gt; void&quot;}}">
+const ROLES = ['Tulajdonos vagyok', 'Ingatlanos vagyok', 'Érdeklődő vagyok', 'Szolgáltató vagyok', 'Egyéb'];
+const EMPTY = { role: '', name: '', email: '', phone: '', subject: '', message: '', consent: false, touched: {}, submitted: false, status: 'idle' };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+class Component extends DCLogic {
+  state = { ...EMPTY };
+  componentWillUnmount() { clearTimeout(this.t); }
+  errors() {
+    const s = this.state, e = {};
+    if (!s.name.trim()) e.name = 'Adja meg a nevét.';
+    if (!s.email.trim()) e.email = 'Adja meg az e-mail címét.';
+    else if (!EMAIL_RE.test(s.email.trim())) e.email = 'Ellenőrizze az e-mail cím formátumát.';
+    if (!s.message.trim()) e.message = 'Írja le röviden, miben segíthetünk.';
+    if (!s.consent) e.consent = 'A küldéshez fogadja el az Adatvédelmi tájékoztatót.';
+    return e;
+  }
+  touch(k) { this.setState((st) => ({ touched: { ...st.touched, [k]: true } })); }
+  renderVals() {
+    const s = this.state, all = this.errors();
+    const show = (k) => (s.submitted || s.touched[k]) ? (all[k] || '') : '';
+    const border = (k) => show(k) ? '#B42318' : '#DCE2E1';
+    const phone = this.props.phone || '', email = this.props.email || '';
+    const sending = s.status === 'sending';
+    return {
+      showForm: s.status !== 'success', success: s.status === 'success', failed: s.status === 'error', sending, sendingAttr: sending ? 'true' : 'false',
+      btnLabel: sending ? 'Küldés…' : 'Üzenet küldése', btnOpacity: sending ? 0.85 : 1,
+      roles: ROLES.map((r) => { const a = s.role === r; return { label: r, checked: a ? 'true' : 'false', bg: a ? '#1F2423' : '#FFFFFF', ink: a ? '#FFFFFF' : '#1F2423', border: a ? '#1F2423' : '#DCE2E1', select: () => this.setState({ role: a ? '' : r }) }; }),
+      name: s.name, email: s.email, phone: s.phone, subject: s.subject, message: s.message, consent: s.consent,
+      onName: (e) => this.setState({ name: e.target.value }), onEmail: (e) => this.setState({ email: e.target.value }),
+      onPhone: (e) => this.setState({ phone: e.target.value }), onSubject: (e) => this.setState({ subject: e.target.value }),
+      onMessage: (e) => this.setState({ message: e.target.value }), onConsent: (e) => this.setState({ consent: e.target.checked }),
+      blurName: () => this.touch('name'), blurEmail: () => this.touch('email'), blurMessage: () => this.touch('message'),
+      nameErr: show('name'), emailErr: show('email'), messageErr: show('message'), consentErr: show('consent'),
+      nameBorder: border('name'), emailBorder: border('email'), messageBorder: border('message'),
+      nameInvalid: show('name') ? 'true' : 'false', emailInvalid: show('email') ? 'true' : 'false', messageInvalid: show('message') ? 'true' : 'false', consentInvalid: show('consent') ? 'true' : 'false',
+      privacyHref: this.props.privacyHref || '#adatvedelem',
+      phoneText: phone, emailText: email, hasDirect: !!(phone || email), failHint: (phone || email) ? 'Próbálja újra, vagy keressen minket közvetlenül:' : 'Ellenőrizze az internetkapcsolatát, és próbálja újra pár perc múlva. Az üzenetét nem töröltük.', telHref: 'tel:' + phone.replace(/\s/g, ''), mailHref: 'mailto:' + email,
+      onSubmit: (e) => {
+        e.preventDefault();
+        if (sending) return;
+        if (Object.keys(all).length) {
+          this.setState({ submitted: true });
+          const first = ['name', 'email', 'message'].find((k) => all[k]);
+          const el = first && document.getElementById({ name: 'cf-nev', email: 'cf-email', message: 'cf-uzenet' }[first]);
+          el && el.focus();
+          return;
+        }
+        this.setState({ submitted: true, status: 'sending' });
+        const fail = this.props.simulate === 'error';
+        this.t = setTimeout(() => {
+          this.setState({ status: fail ? 'error' : 'success' });
+          if (!fail && this.props.onSubmit) this.props.onSubmit({ role: s.role, name: s.name, email: s.email, phone: s.phone, subject: s.subject, message: s.message });
+        }, 1200);
+      },
+      reset: () => this.setState({ ...EMPTY })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Üzenetek – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:420px){[data-eseti-logo]{height:34px !important}}@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,[role=radio]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}body{margin:0;background:#FFFFFF;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0D9488}a:hover{color:#0B7A70}*{box-sizing:border-box}</style>
+<script src="./eseti-store.js"></script>
+<script src="./eseti-chat.js"></script>
+</helmet>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;background:#FFFFFF;min-height:100vh;display:flex;flex-direction:column">
+<header data-eseti-hdr="" data-screen-label="Üzenetek fejléc" style="isolation:isolate;position:relative;display:flex;align-items:center;gap:24px;padding:24px clamp(20px,3vw,32px);background-color:#111413;background-image:radial-gradient(55% 140% at 78% 0%, rgba(17,207,190,.18), transparent 70%);color:#FFFFFF">
+<dc-import name="HeroShader" hint-size="0px,0px"></dc-import>
+<a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none">
+<img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none">
+</a>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav data-eseti-nav="" aria-label="Fő navigáció" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;white-space:nowrap;background:linear-gradient(145deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 45%, rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(255,255,255,.06), 0 16px 40px -18px rgba(0,0,0,.55)">
+<a href="Ingatlanok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanok</a>
+<a href="Tulajdonosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Tulajdonosoknak</a>
+<a href="Ingatlanosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanosoknak</a>
+<a href="Szolgaltatok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Szolgáltatók</a>
+<a href="Kapcsolat.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Kapcsolat</a>
+</nav>
+</sc-if>
+<div data-eseti-right="" style="margin-left:auto;display:flex;align-items:center;gap:12px">
+<dc-import name="MobileNav" current="" hint-size="0px,36px"></dc-import>
+<dc-import name="AccountMenu" hint-size="80px,36px"></dc-import>
+</div>
+</header>
+<main style="flex:1;width:100%;max-width:1320px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{ showTitle }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">Üzenetek</span>
+<h1 style="margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.05;font-weight:700;letter-spacing:-0.03em">Beszélgetések</h1>
+</div>
+<p style="margin:0;max-width:460px;display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4A5452"><svg width="16" height="18" viewBox="0 0 12 14" fill="none" stroke="#0D9488" stroke-width="1.5" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="1" y="6" width="10" height="7" rx="1.5"></rect><path d="M3.5 6V4a2.5 2.5 0 015 0v2"></path></svg><span>Telefonszám és e-mail cím csak akkor kerül át, ha a tulajdonosa maga osztja meg. Minden beszélgetést naplózunk.</span></p>
+</div>
+</sc-if>
+<sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(48px,8vw,96px) 24px;border-radius:24px;background:#F2F4F4">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h8M8 13h5"></path></svg>
+<h2 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em">Jelentkezzen be az üzeneteihez</h2>
+<p style="margin:0;max-width:420px;font-size:15px;line-height:1.55;color:#4A5452">A beszélgetéseit a fiókjához kötjük, így az elérhetőségei végig rejtve maradnak.</p>
+<a href="#belepes" style="height:48px;padding:0 28px;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#0B7A70;color:#FFFFFF">Belépés</a>
+</div>
+</sc-if>
+<sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Üzenetek" style="display:grid;grid-template-columns:{{ shellCols }};height:{{ shellH }};min-height:520px;border-radius:{{ shellR }};border:{{ shellBorder }};background:#FFFFFF;overflow:hidden;box-shadow:{{ shellShadow }}">
+<sc-if value="{{ showList }}" hint-placeholder-val="{{ true }}">
+<section aria-label="Beszélgetések listája" style="display:flex;flex-direction:column;min-width:0;min-height:0;border-right:{{ listBorder }};background:#FFFFFF">
+<div style="display:flex;align-items:center;gap:8px;padding:16px;border-bottom:1px solid #EEF1F1">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="2"><button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid {{ f.border }};background:{{ f.bg }};color:{{ f.ink }};font:600 13px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px">{{ f.label }}</button></sc-for>
+<span style="margin-left:auto;font-size:13px;color:#56605E">{{ convCount }}</span>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto">
+<sc-if value="{{ listEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px 20px">
+<span style="font-size:16px;font-weight:700">{{ emptyTitle }}</span>
+<span style="font-size:14px;line-height:1.5;color:#4A5452">{{ emptyText }}</span>
+<sc-if value="{{ emptyLink }}" hint-placeholder-val="{{ true }}"><a href="Ingatlanok.dc.html" style="margin-top:4px;font-size:14px;font-weight:600;color:#0D9488;text-decoration:none">Ingatlanok böngészése →</a></sc-if>
+</div>
+</sc-if>
+<ul style="list-style:none;margin:0;padding:6px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ items }}" as="c" hint-placeholder-count="4">
+<li><button type="button" aria-current="{{ c.current }}" onClick="{{ c.open }}" style="width:100%;text-align:left;border:0;border-radius:14px;background:{{ c.bg }};padding:12px;display:flex;gap:12px;cursor:pointer;font-family:'Onest',sans-serif;color:#1F2423" style-hover="background:#F2F4F4">
+<span aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:50%;background:{{ c.avBg }};color:#FFFFFF;display:grid;place-items:center;font-size:14px;font-weight:700">{{ c.initials }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<span style="display:flex;align-items:baseline;gap:8px">
+<span style="flex:1;min-width:0;font-size:15px;font-weight:{{ c.weight }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span>
+<span style="flex:none;font-size:12px;color:#56605E">{{ c.time }}</span>
+</span>
+<span style="font-size:12px;font-weight:600;color:#0B6F66;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.roleL }} · {{ c.place }}</span>
+<span style="display:flex;align-items:center;gap:8px">
+<span style="flex:1;min-width:0;font-size:14px;color:{{ c.previewInk }};font-weight:{{ c.previewWeight }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.preview }}</span>
+<sc-if value="{{ c.hasStatus }}" hint-placeholder-val="{{ false }}"><span style="flex:none;height:22px;padding:0 8px;border-radius:999px;background:{{ c.stBg }};color:{{ c.stInk }};font-size:11px;font-weight:700;display:inline-flex;align-items:center">{{ c.stLabel }}</span></sc-if>
+<sc-if value="{{ c.hasUnread }}" hint-placeholder-val="{{ false }}"><span aria-label="{{ c.unreadAria }}" style="flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#0D9488;color:#FFFFFF;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ c.unread }}</span></sc-if>
+</span>
+</span>
+</button></li>
+</sc-for>
+</ul>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ showThread }}" hint-placeholder-val="{{ true }}">
+<section aria-label="Beszélgetés" style="display:flex;flex-direction:column;min-width:0;min-height:0;background:#FFFFFF">
+<sc-if value="{{ noActive }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:32px;background:#F7F9F9">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+<span style="font-size:17px;font-weight:700">Válasszon beszélgetést</span>
+<span style="max-width:320px;font-size:14px;line-height:1.5;color:#4A5452">A bal oldali listában találja az érdeklődőket, az ingatlanosokat és a tulajdonosokat, akikkel levelez.</span>
+</div>
+</sc-if>
+<sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #EEF1F1">
+<sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Vissza a beszélgetésekhez" onClick="{{ back }}" style="flex:none;width:44px;height:44px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L3 8l6 6"></path></svg></button></sc-if>
+<span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:50%;background:{{ t.avBg }};color:#FFFFFF;display:grid;place-items:center;font-size:13px;font-weight:700">{{ t.initials }}</span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<h2 style="margin:0;font-size:17px;font-weight:700;letter-spacing:-0.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.name }}</h2>
+<span style="font-size:13px;color:#4A5452;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.sub }}</span>
+</div>
+<sc-if value="{{ t.flagged }}" hint-placeholder-val="{{ false }}"><span style="flex:none;height:28px;padding:0 10px;border-radius:999px;background:rgba(217,63,63,.1);color:#8A2424;font-size:12px;font-weight:700;display:inline-flex;align-items:center">Jelentve</span></sc-if>
+<sc-if value="{{ t.canFlag }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openFlag }}" style="flex:none;height:40px;padding:0 14px;border-radius:999px;border:1px solid #E0A8A8;background:#FFFFFF;color:#8A2424;font:600 13px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px" style-hover="background:#FFF6F6"><svg width="13" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13V1.5M2 2h7.5l-1.5 3 1.5 3H2"></path></svg>{{ flagLabel }}</button></sc-if>
+</div>
+<a href="{{ t.listingHref }}" onClick="{{ rememberListing }}" style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #EEF1F1;background:#F7F9F9;color:#1F2423;text-decoration:none" style-hover="background:#F2F4F4;color:#1F2423">
+<span aria-hidden="true" style="flex:none;width:64px;height:48px;border-radius:10px;background-color:#DCE3E2;background-image:{{ t.cover }};background-size:cover;background-position:center;display:grid;place-items:center"><sc-if value="{{ t.noCover }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#56605E" stroke-width="1.5" stroke-linejoin="round"><path d="M3 9l7-6 7 6 M5 8v9h10V8"></path></svg></sc-if></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">{{ t.typeTag }}</span>
+<span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.title }}</span>
+<span style="font-size:13px;color:#4A5452;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.price }} · {{ t.location }}</span>
+</span>
+<span style="flex:none;font-size:13px;font-weight:600;color:#0D9488">Hirdetés →</span>
+</a>
+<div ref="{{ scrollRef }}" role="log" aria-live="polite" aria-label="Üzenetek" style="flex:1;min-height:0;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px;background:#FFFFFF">
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;align-items:{{ m.align }};gap:4px">
+<sc-if value="{{ m.isSystem }}" hint-placeholder-val="{{ false }}">
+<div style="align-self:center;max-width:min(520px,92%);padding:8px 14px;border-radius:999px;background:#F2F4F4;color:#4A5452;font-size:13px;line-height:1.45;text-align:center">{{ m.body }}</div>
+</sc-if>
+<sc-if value="{{ m.isText }}" hint-placeholder-val="{{ true }}">
+<div style="max-width:min(560px,84%);padding:10px 14px;border-radius:{{ m.radius }};background:{{ m.bubbleBg }};color:{{ m.bubbleInk }};font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere"><sc-for list="{{ m.segs }}" as="g" hint-placeholder-count="1"><sc-if value="{{ g.plain }}" hint-placeholder-val="{{ true }}"><span>{{ g.t }}</span></sc-if><sc-if value="{{ g.masked }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:4px;margin:0 2px;padding:1px 8px;border-radius:999px;background:{{ m.chipBg }};color:{{ m.chipInk }};font-size:13px;font-weight:600;white-space:nowrap"><svg width="10" height="12" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1.5"></rect><path d="M3.5 6V4a2.5 2.5 0 015 0v2"></path></svg>elérhetőség elrejtve</span></sc-if></sc-for></div>
+<sc-if value="{{ m.showMaskNote }}" hint-placeholder-val="{{ false }}"><span style="max-width:min(560px,84%);font-size:12px;line-height:1.4;color:#8A2424;text-align:right">{{ m.maskNote }}</span></sc-if>
+</sc-if>
+<sc-if value="{{ m.isRequest }}" hint-placeholder-val="{{ false }}">
+<div style="width:min(440px,92%);display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;border:1px solid rgba(13,148,136,.35);background:rgba(13,148,136,.05)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">Van vevőm · kérés</span>
+<span style="height:24px;padding:0 9px;border-radius:999px;background:{{ m.stBg }};color:{{ m.stInk }};font-size:12px;font-weight:700;display:inline-flex;align-items:center">{{ m.stLabel }}</span>
+</div>
+<span style="font-size:16px;font-weight:700;letter-spacing:-0.01em">{{ m.title }}</span>
+<dl style="margin:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ m.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:2px"><dt style="font-size:12px;color:#56605E">{{ r.k }}</dt><dd style="margin:0;font-size:14px;font-weight:600;line-height:1.45">{{ r.v }}</dd></div></sc-for>
+</dl>
+<sc-if value="{{ m.hasProof }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1px solid #E1E6E5">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+<span style="flex:1;min-width:0;font-size:13px;line-height:1.4"><span style="font-weight:700">Ellenőrzött érdeklődő</span> · {{ m.proof }}</span>
+<sc-if value="{{ m.canOpenProof }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.openProof }}" style="flex:none;border:0;background:none;padding:6px;font:600 13px/1 'Onest',sans-serif;color:#0D9488;cursor:pointer">Megnyitás</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.canRespond }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{ m.accept }}" style="flex:1;min-width:120px;height:44px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#0B7A70">Elfogad</button>
+<button type="button" onClick="{{ m.decline }}" style="flex:1;min-width:120px;height:44px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Elutasít</button>
+</div>
+<span style="font-size:12px;line-height:1.45;color:#4A5452">Elfogadás után üzenhetnek egymásnak. Az elérhetőségei ekkor is rejtve maradnak.</span>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.isViewing }}" hint-placeholder-val="{{ false }}">
+<div style="width:min(400px,92%);display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;border:1px solid #E1E6E5;background:#FFFFFF;box-shadow:0 12px 30px -20px rgba(17,20,19,.35)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14v12H3z M3 9h14 M7 3v4 M13 3v4"></path></svg>{{ m.title }}</span>
+<span style="height:24px;padding:0 9px;border-radius:999px;background:{{ m.stBg }};color:{{ m.stInk }};font-size:12px;font-weight:700;display:inline-flex;align-items:center">{{ m.stLabel }}</span>
+</div>
+<span style="font-size:20px;font-weight:700;letter-spacing:-0.02em;text-transform:capitalize">{{ m.when }}</span>
+<sc-if value="{{ m.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.5;color:#4A5452">{{ m.note }}</span></sc-if>
+<span style="font-size:12px;color:#56605E">{{ m.by }}</span>
+<sc-if value="{{ m.canRespond }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{ m.accept }}" style="flex:1;min-width:96px;height:44px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 14px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#0B7A70">Elfogad</button>
+<button type="button" onClick="{{ m.counter }}" style="flex:1;min-width:96px;height:44px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 14px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Másik időpont</button>
+<button type="button" onClick="{{ m.decline }}" style="flex:1;min-width:96px;height:44px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 14px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Elutasít</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.isShare }}" hint-placeholder-val="{{ false }}">
+<div style="width:min(380px,92%);display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background-color:#111413;background-image:radial-gradient(70% 120% at 100% 0%, rgba(17,207,190,.2), transparent 70%);color:#FFFFFF">
+<span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:50%;background:rgba(17,207,190,.14);display:grid;place-items:center">
+<sc-if value="{{ m.isPhone }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l1.5 4.5-2 1.5a11 11 0 006.5 6.5l1.5-2 4.5 1.5v3a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg></sc-if>
+<sc-if value="{{ m.isAddress }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="#11CFBE" stroke-width="1.4"><path d="M7 13s4.5-4 4.5-7.5a4.5 4.5 0 00-9 0C2.5 9 7 13 7 13z"></path><circle cx="7" cy="5.5" r="1.6"></circle></svg></sc-if>
+</span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<span style="font-size:12px;color:#C9D1CF">{{ m.shareTitle }}</span>
+<span style="font-size:16px;font-weight:700;color:#FFFFFF;overflow-wrap:anywhere;font-variant-numeric:tabular-nums">{{ m.value }}</span>
+</div>
+<sc-if value="{{ m.canCall }}" hint-placeholder-val="{{ false }}"><a href="{{ m.tel }}" style="flex:none;height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#111413;font:700 14px/1 'Onest',sans-serif;text-decoration:none;display:flex;align-items:center" style-hover="background:#F2F4F4;color:#111413">Hívás</a></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.showTime }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;color:#56605E">{{ m.time }}</span></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="border-top:1px solid #EEF1F1;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;background:#FFFFFF">
+<sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:14px;background:#F2F4F4;font-size:14px;line-height:1.5;color:#4A5452"><svg width="14" height="16" viewBox="0 0 12 14" fill="none" stroke="#0D9488" stroke-width="1.6" aria-hidden="true" style="flex:none;margin-top:3px"><rect x="1" y="6" width="10" height="7" rx="1.5"></rect><path d="M3.5 6V4a2.5 2.5 0 015 0v2"></path></svg><span>{{ banner }}</span></div>
+</sc-if>
+<sc-if value="{{ canWrite }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{ openViewing }}" style="height:36px;padding:0 12px;border-radius:999px;border:1px solid #DCE2E1;background:#FFFFFF;color:#1F2423;font:600 13px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px" style-hover="background:#F2F4F4"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="#0D9488" stroke-width="1.8" aria-hidden="true"><path d="M3 5h14v12H3z M3 9h14 M7 3v4 M13 3v4"></path></svg>Időpont javaslása</button>
+<button type="button" onClick="{{ openPhone }}" style="height:36px;padding:0 12px;border-radius:999px;border:1px solid #DCE2E1;background:#FFFFFF;color:#1F2423;font:600 13px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px" style-hover="background:#F2F4F4"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l1.5 4.5-2 1.5a11 11 0 006.5 6.5l1.5-2 4.5 1.5v3a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg>Telefonszám megosztása</button>
+<sc-if value="{{ canShareAddress }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openAddress }}" style="height:36px;padding:0 12px;border-radius:999px;border:1px solid #DCE2E1;background:#FFFFFF;color:#1F2423;font:600 13px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px" style-hover="background:#F2F4F4"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="#0D9488" stroke-width="1.6" aria-hidden="true"><path d="M7 13s4.5-4 4.5-7.5a4.5 4.5 0 00-9 0C2.5 9 7 13 7 13z"></path><circle cx="7" cy="5.5" r="1.6"></circle></svg>Pontos cím megosztása</button></sc-if>
+</div>
+<sc-if value="{{ hasWarn }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(217,63,63,.08);border:1px solid rgba(217,63,63,.25);font-size:13px;line-height:1.5;color:#8A2424"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg><span>{{ warnText }}</span></div>
+</sc-if>
+<form onSubmit="{{ submit }}" style="margin:0;display:flex;align-items:flex-end;gap:8px">
+<label style="flex:1;min-width:0;display:flex"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Üzenet</span><textarea value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onDraftKey }}" rows="1" placeholder="Írjon üzenetet…" style="flex:1;min-width:0;min-height:48px;max-height:140px;padding:13px 16px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1.45 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea></label>
+<button type="submit" aria-label="Küldés" disabled="{{ sendDisabled }}" style="flex:none;height:48px;padding:0 20px;border:0;border-radius:999px;background:{{ sendBg }};color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"></path></svg><span>{{ sendLabel }}</span></button>
+</form>
+</sc-if>
+<sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:13px;font-weight:600;color:{{ noticeInk }}">{{ notice }}</span></sc-if>
+</div>
+</sc-if>
+</section>
+</sc-if>
+</div>
+</sc-if>
+</main>
+<sc-if value="{{ dlgOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ dlgBackdrop }}" style="position:fixed;inset:0;z-index:180;background:rgba(17,20,19,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Onest',system-ui,sans-serif;color:#1F2423">
+<div role="dialog" aria-modal="true" aria-labelledby="dlg-cim" style="width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:28px;border-radius:24px;background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.5)">
+<form onSubmit="{{ dlgSubmit }}" style="margin:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">{{ dlg.eyebrow }}</span><h2 id="dlg-cim" style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em">{{ dlg.title }}</h2></div>
+<button type="button" aria-label="Bezárás" onClick="{{ dlgClose }}" style="flex:none;width:40px;height:40px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+</div>
+<sc-if value="{{ dlg.hasText }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:15px;line-height:1.55;color:#4A5452">{{ dlg.text }}</p></sc-if>
+<sc-if value="{{ dlg.isViewing }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Dátum<input type="date" required min="{{ today }}" value="{{ vf.date }}" onChange="{{ onVfDate }}" style="height:48px;padding:0 12px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Időpont<input type="time" required step="900" value="{{ vf.time }}" onChange="{{ onVfTime }}" style="height:48px;padding:0 12px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Megjegyzés (nem kötelező)<textarea rows="3" value="{{ vf.note }}" onChange="{{ onVfNote }}" placeholder="pl. Találkozó a ház előtt." style="padding:12px 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1.5 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea></label>
+</sc-if>
+<sc-if value="{{ dlg.isFlag }}" hint-placeholder-val="{{ false }}">
+<fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px">
+<legend style="margin-bottom:8px;font-size:13px;font-weight:600;color:#4A5452">Mi történt?</legend>
+<sc-for list="{{ reasons }}" as="r" hint-placeholder-count="4"><label style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid {{ r.border }};background:{{ r.bg }};font-size:15px;font-weight:500;cursor:pointer"><input type="radio" name="ok" checked="{{ r.checked }}" onChange="{{ r.pick }}" style="width:18px;height:18px;margin:0;accent-color:#0D9488"></input>{{ r.label }}</label></sc-for>
+</fieldset>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Részletek (nem kötelező)<textarea rows="3" value="{{ flagNote }}" onChange="{{ onFlagNote }}" placeholder="Mit írt vagy kért az ingatlanos?" style="padding:12px 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1.5 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea></label>
+</sc-if>
+<sc-if value="{{ dlg.askPhone }}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Telefonszáma<input type="tel" required autoComplete="tel" value="{{ phoneInput }}" onChange="{{ onPhoneInput }}" placeholder="+36 30 123 4567" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+</sc-if>
+<sc-if value="{{ dlg.hasValue }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 16px;border-radius:14px;background:#F2F4F4;font-size:18px;font-weight:700;letter-spacing:-0.01em;overflow-wrap:anywhere">{{ dlg.value }}</div></sc-if>
+<sc-if value="{{ hasDlgErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:13px;font-weight:600;color:#8A2424">{{ dlgErr }}</span></sc-if>
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px">
+<button type="button" onClick="{{ dlgClose }}" style="height:48px;padding:0 20px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer">Mégse</button>
+<button type="submit" style="height:48px;padding:0 22px;border:0;border-radius:999px;background:{{ dlg.ctaBg }};color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;cursor:pointer">{{ dlg.cta }}</button>
+</div>
+</form>
+</div>
+</div>
+</sc-if>
+<dc-import name="LoginModal" hint-size="0px,0px"></dc-import>
+<dc-import name="TestPanel" hint-size="0px,0px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+const C = () => window.EsetiChat;
+const AV = ['#0B6F66', '#111413', '#2C3432', '#0B7A70', '#3D4746'];
+const avOf = (s) => { let h = 0; String(s || '').split('').forEach((ch) => { h = (h * 31 + ch.charCodeAt(0)) >>> 0; }); return AV[h % AV.length]; };
+const initialsOf = (name) => String(name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const TONE = { ok: ['rgba(13,148,136,.12)', '#0B6F66'], mute: ['#F2F4F4', '#4A5452'], bad: ['rgba(217,63,63,.1)', '#8A2424'], dark: ['#111413', '#FFFFFF'] };
+const pill = (label, tone) => ({ stLabel: label, stBg: TONE[tone][0], stInk: TONE[tone][1] });
+const REASONS = ['Nincs valódi vevő', 'Csak az elérhetőségemet akarta', 'Tolakodó vagy zaklató', 'Egyéb'];
+const todayIso = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+const roleLabel = (p) => { const X = C(); if (!p) return ''; if (X && p.email === X.INHOUSE) return 'eseti.net ingatlanos'; return X ? X.ROLE_LABEL[p.role] : p.role; };
+
+class Component extends DCLogic {
+  state = { auth: null, convs: [], cid: '', msgs: [], mobile: false, thread: false, filter: 'mind', draft: '', warn: null, dlg: '', dlgErr: '', vf: { date: '', time: '10:00', note: '' }, counter: '', flagReason: REASONS[0], flagNote: '', phoneInput: '', notice: '', noticeBad: false, covers: {}, ready: false };
+  scrollRef = React.createRef();
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches }, () => this.sync());
+    this.mq.addEventListener('change', this.onMq);
+    this.sync = () => {
+      const X = C(); if (!X) return;
+      const auth = X.me(), email = auth ? auth.email : '';
+      const convs = auth ? X.list(email) : [];
+      let cid = this.state.cid, thread = this.state.thread;
+      if (this.authFor !== email) { this.authFor = email; cid = ''; thread = false; this.picked = false; }
+      if (!this.picked && auth) {
+        this.picked = true;
+        let q = ''; try { q = new URLSearchParams(location.search).get('c') || ''; } catch (e) {}
+        const pend = X.pendingOpen(); q = q || pend;
+        if (pend) { try { localStorage.removeItem(X.OPEN); } catch (e) {} }
+        if (q && convs.some((c) => c.id === q)) { cid = q; thread = true; }
+      }
+      if (cid && !convs.some((c) => c.id === cid)) { cid = ''; thread = false; }
+      if (!cid && !this.state.mobile && convs.length) cid = convs[0].id;
+      const msgs = cid ? X.messages(cid) : [];
+      this.setState({ auth, convs, cid, thread, msgs, ready: true });
+      this.loadCovers(convs);
+      const visible = cid && auth && (thread || !this.state.mobile) && (typeof document === 'undefined' || document.visibilityState !== 'hidden');
+      if (visible && msgs.some((m) => m.sender !== String(email).toLowerCase() && !(m.readBy || []).includes(String(email).toLowerCase()))) setTimeout(() => X.markRead(cid, email), 250);
+    };
+    this.setState({ mobile: this.mq.matches }, () => this.sync());
+    this.evts = ['eseti-chat-change', 'eseti-auth-change', 'eseti-listings-change', 'storage'];
+    this.evts.forEach((ev) => window.addEventListener(ev, this.sync));
+    this.onVis = () => this.sync(); document.addEventListener('visibilitychange', this.onVis);
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.dlg) this.setState({ dlg: '' }); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { this.evts.forEach((ev) => window.removeEventListener(ev, this.sync)); document.removeEventListener('visibilitychange', this.onVis); window.removeEventListener('keydown', this.onKey); this.mq && this.mq.removeEventListener('change', this.onMq); clearTimeout(this.nt); }
+  componentDidUpdate(pp, ps) {
+    if (ps && (ps.cid !== this.state.cid || ps.msgs.length !== this.state.msgs.length || ps.thread !== this.state.thread)) {
+      const el = this.scrollRef.current; if (el) el.scrollTop = el.scrollHeight;
+    }
+  }
+  loadCovers(convs) {
+    const S = window.EsetiStore; if (!S) return;
+    this.coverAsked = this.coverAsked || {};
+    convs.forEach((c) => {
+      if (this.coverAsked[c.listingId]) return; this.coverAsked[c.listingId] = true;
+      S.getUrls(c.listingId).then((u) => { if (u && u[0]) this.setState((s) => ({ covers: { ...s.covers, [c.listingId]: u[0] } })); });
+    });
+  }
+  flash(text, bad) { clearTimeout(this.nt); this.setState({ notice: text, noticeBad: !!bad }); this.nt = setTimeout(() => this.setState({ notice: '' }), 3800); }
+  openConv(cid) { this.setState({ cid, thread: true, draft: '', warn: null, notice: '' }, () => this.sync()); }
+  run(res, okText) { if (res && res.error) { this.flash(res.error, true); return false; } if (okText) this.flash(okText); return true; }
+  preview(m, me) {
+    const X = C(); if (!m) return '';
+    const own = m.sender === me ? 'Ön: ' : '';
+    if (m.type === 'system') return m.body;
+    if (m.type === 'text') return own + m.body;
+    if (m.type === 'request') return own + 'Van vevőm kérés';
+    if (m.type === 'viewing') return own + 'Időpont-javaslat · ' + X.fmtWhen(m.meta.date, m.meta.time);
+    if (m.type === 'share-phone') return own + 'Telefonszám megosztva';
+    if (m.type === 'share-address') return own + 'Pontos cím megosztva';
+    return '';
+  }
+  status(c) {
+    if (c.flagged) return pill('Jelentve', 'bad');
+    if (c.status === 'pending') return pill('Függő kérés', 'dark');
+    if (c.status === 'declined') return pill('Elutasítva', 'mute');
+    return null;
+  }
+  msgVM(m, c, me, active) {
+    const X = C(), mine = m.sender === me, from = c.participants.find((p) => p.email === m.sender);
+    const fromName = from ? X.displayName(from, me) : '';
+    const base = { id: m.id, mine, align: m.type === 'system' ? 'center' : (mine ? 'flex-end' : 'flex-start'), time: X.fmtStamp(m.at), showTime: m.type !== 'system', isSystem: m.type === 'system', isText: m.type === 'text', isRequest: m.type === 'request', isViewing: m.type === 'viewing', isShare: m.type === 'share-phone' || m.type === 'share-address', isPhone: m.type === 'share-phone', isAddress: m.type === 'share-address', body: m.body, segs: [], rows: [] };
+    if (m.type === 'text') {
+      const segs = (m.meta && m.meta.segs) ? m.meta.segs : [{ t: m.body, m: false }];
+      const types = (m.meta && m.meta.masked) || [];
+      return { ...base, segs: segs.map((g) => ({ plain: !g.m, masked: !!g.m, t: g.t })), bubbleBg: mine ? '#0B7A70' : '#F2F4F4', bubbleInk: mine ? '#FFFFFF' : '#1F2423', chipBg: mine ? 'rgba(255,255,255,.18)' : '#FFFFFF', chipInk: mine ? '#FFFFFF' : '#4A5452', radius: mine ? '18px 18px 6px 18px' : '18px 18px 18px 6px', showMaskNote: mine && types.length > 0, maskNote: `A címzett nem látja: ${types.join(', ')}. Elérhetőséget a megosztás gombbal adhat át.` };
+    }
+    if (m.type === 'request') {
+      const st = m.meta.status, canRespond = !mine && st === 'pending' && c.status === 'pending';
+      const proofConv = m.meta.proofCid ? this.state.convs.find((x) => x.id === m.meta.proofCid) : null;
+      return { ...base, ...pill(st === 'accepted' ? 'Elfogadva' : st === 'declined' ? 'Elutasítva' : 'Válaszra vár', st === 'accepted' ? 'ok' : st === 'declined' ? 'mute' : 'dark'),
+        title: mine ? 'Ön jelezte, hogy vevője van' : `${fromName} vevőt hozna az ingatlanra`,
+        rows: [['Költségkeret', m.meta.budget], ['Időzítés', m.meta.timing], ['Finanszírozás', m.meta.financing], ['Megjegyzés', m.meta.note]].filter((r) => r[1]).map(([k, v]) => ({ k, v })),
+        hasProof: !!m.meta.proofLabel, proof: m.meta.proofLabel, canOpenProof: !!proofConv, openProof: () => proofConv && this.openConv(proofConv.id),
+        canRespond, accept: () => this.run(C().respondRequest(c.id, this.state.auth, true), 'Kérés elfogadva. Mostantól üzenhetnek.'), decline: () => this.run(C().respondRequest(c.id, this.state.auth, false), 'Kérés elutasítva.') };
+    }
+    if (m.type === 'viewing') {
+      const st = m.meta.status, canRespond = !mine && st === 'proposed' && c.status === 'open';
+      const map = { proposed: ['Válaszra vár', 'dark'], accepted: ['Elfogadva', 'ok'], declined: ['Elutasítva', 'bad'], countered: ['Új időpontot kértek', 'mute'] }[st] || ['', 'mute'];
+      return { ...base, ...pill(map[0], map[1]), title: m.meta.counter ? 'Új időpont-javaslat' : 'Időpont-javaslat', when: X.fmtWhen(m.meta.date, m.meta.time), note: m.meta.note, hasNote: !!m.meta.note, by: mine ? 'Ön javasolta' : `${fromName} javasolta`,
+        canRespond, accept: () => this.run(C().respondViewing(m.id, this.state.auth, 'accepted'), 'Időpont elfogadva.'), decline: () => this.run(C().respondViewing(m.id, this.state.auth, 'declined'), 'Időpont elutasítva.'),
+        counter: () => this.setState({ dlg: 'viewing', dlgErr: '', counter: m.id, vf: { date: m.meta.date, time: m.meta.time, note: '' } }) };
+    }
+    if (m.type === 'share-phone') return { ...base, shareTitle: mine ? 'Ön megosztotta a telefonszámát' : `${fromName} megosztotta a telefonszámát`, value: m.meta.phone, canCall: !mine, tel: 'tel:' + String(m.meta.phone || '').replace(/[^\d+]/g, '') };
+    if (m.type === 'share-address') return { ...base, shareTitle: mine ? 'Ön megosztotta a pontos címet' : `${fromName} megosztotta a pontos címet`, value: m.meta.address, canCall: false, tel: '' };
+    return base;
+  }
+  renderVals() {
+    const s = this.state, X = C(), a = s.auth, me = a ? String(a.email || '').toLowerCase() : '', m = s.mobile;
+    const loggedIn = !!(a && X), all = s.convs, unreadN = all.filter((c) => c.unread > 0).length;
+    const shown = all.filter((c) => s.filter === 'mind' || c.unread > 0);
+    const items = !loggedIn ? [] : shown.map((c) => {
+      const o = X.other(c, me), name = X.displayName(o, me), st = this.status(c), on = c.id === s.cid;
+      return { id: c.id, name, initials: initialsOf(name), avBg: avOf(o.email), roleL: c.kind === 'agent-owner' ? (o.role === 'owner' ? 'Tulajdonos' : 'Van vevőm · ' + roleLabel(o)) : roleLabel(o), place: c.listing ? c.listing.location : '',
+        preview: this.preview(c.last, me), previewInk: c.unread ? '#1F2423' : '#4A5452', previewWeight: c.unread ? 600 : 400, time: c.last ? X.fmtTime(c.last.at) : '',
+        unread: c.unread, hasUnread: c.unread > 0, unreadAria: `${c.unread} olvasatlan üzenet`, hasStatus: !!st, ...(st || pill('', 'mute')), weight: c.unread ? 700 : 600,
+        bg: on && !m ? 'rgba(13,148,136,.08)' : 'transparent', current: on ? 'true' : undefined, open: () => this.openConv(c.id) };
+    });
+    const c = loggedIn ? all.find((x) => x.id === s.cid) : null;
+    const o = c ? X.other(c, me) : null, S = window.EsetiStore, r = c && S ? S.get(c.listingId) : null;
+    const isPoster = !!(r && String(r.ownerEmail).toLowerCase() === me);
+    const flaggedByMe = !!(c && X.data().flags.some((f) => f.cid === c.id && f.by === me));
+    const canFlag = !!(c && c.kind === 'agent-owner' && isPoster && !flaggedByMe && o && o.role === 'agent');
+    const li = (c && c.listing) || {};
+    const cover = c ? s.covers[c.listingId] : '';
+    const open = !!(c && c.status === 'open');
+    let banner = '';
+    if (c && c.status === 'pending') banner = isPoster ? 'Fogadja el vagy utasítsa el a kérést a fenti kártyán. Elfogadás után üzenhetnek egymásnak, az elérhetőségei rejtve maradnak.' : 'A hirdető még nem válaszolt a kérésére. Elfogadás után írhat neki üzenetet.';
+    if (c && c.status === 'declined') banner = 'A kérést elutasították, ebben a beszélgetésben már nem lehet üzenni.';
+    const myPhone = a ? ((a.phone && a.phone[0] !== '[') ? a.phone : ((X && X.profile(me)) || {}).phone || '') : '';
+    const dlgDefs = {
+      viewing: { eyebrow: s.counter ? 'Másik időpont' : 'Időpont-javaslat', title: 'Megtekintés javaslása', text: o ? `${X.displayName(o, me)} elfogadhatja, elutasíthatja vagy másik időpontot kérhet.` : '', cta: 'Javaslat küldése', isViewing: true },
+      phone: { eyebrow: 'Telefonszám megosztása', title: o ? `Megosztja vele: ${X.displayName(o, me)}?` : 'Megosztás', text: myPhone ? 'Csak ő látja, ebben a beszélgetésben. A megosztás nem vonható vissza.' : 'A fiókjában még nincs telefonszám. Adja meg, és csak ebben a beszélgetésben osztjuk meg.', cta: 'Megosztás', askPhone: !myPhone, value: myPhone, hasValue: !!myPhone },
+      address: { eyebrow: 'Pontos cím megosztása', title: o ? `Megosztja vele: ${X.displayName(o, me)}?` : 'Megosztás', text: 'A pontos címet csak ő látja, ebben a beszélgetésben. A megosztás nem vonható vissza.', cta: 'Cím megosztása', value: r && S ? S.address(r) : '', hasValue: true },
+      flag: { eyebrow: 'Jelzés az eseti.net-nek', title: 'Nincs valódi vevő?', text: 'Az ingatlanost értesítjük, a jelzést pedig az eseti.net csapata kivizsgálja. Ismétlődő jelzések után az ingatlanos fiókját felfüggesztjük.', cta: 'Jelzés küldése', isFlag: true, ctaBg: '#8A2424' }
+    };
+    const dd = dlgDefs[s.dlg] || {};
+    const dlg = { eyebrow: '', title: '', text: '', cta: '', ctaBg: '#0D9488', isViewing: false, isFlag: false, askPhone: false, value: '', hasValue: false, ...dd };
+    dlg.hasText = !!dlg.text;
+    const warn = s.warn && s.warn.hit ? s.warn : null;
+    const empty = { buyer: ['Még nincs beszélgetése', 'Egy hirdetésnél az „Érdekel” gombbal indíthat beszélgetést. A telefonszáma rejtve marad, amíg meg nem osztja.', true], agent: ['Még nincs beszélgetése', 'Az érdeklődők itt írnak Önnek. Tulajdonosi hirdetésnél a „Van vevőm” gombbal kérhet kapcsolatot.', true], owner: ['Még nincs beszélgetése', 'Ha egy ingatlanos vevőt hozna, a kérése itt jelenik meg. A telefonszámát és e-mail címét nem látja.', false] }[a && a.role === 'buyer' ? 'buyer' : a && a.role === 'agent' ? 'agent' : 'owner'];
+    const filtered = s.filter !== 'mind' && all.length > 0;
+    return {
+      showNav: !m, mainPad: m ? '16px 0 0' : '28px clamp(16px,3vw,32px) 48px', showTitle: !m || !s.thread,
+      loggedOut: s.ready && !loggedIn, loggedIn: loggedIn || !s.ready,
+      shellCols: m ? 'minmax(0,1fr)' : 'minmax(280px,360px) minmax(0,1fr)', shellH: m ? (s.thread ? 'calc(100vh - 88px)' : 'auto') : 'clamp(560px, calc(100vh - 230px), 860px)',
+      shellR: m ? '0' : '24px', shellBorder: m ? '0' : '1px solid #E1E6E5', shellShadow: m ? 'none' : '0 24px 60px -36px rgba(17,20,19,.3)', listBorder: m ? '0' : '1px solid #EEF1F1',
+      showList: !m || !s.thread, showThread: (!m || s.thread),
+      filters: [['mind', 'Mind'], ['olvasatlan', unreadN ? `Olvasatlan · ${unreadN}` : 'Olvasatlan']].map(([k, label]) => { const on = s.filter === k; return { label, pressed: on ? 'true' : 'false', bg: on ? '#111413' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2423', border: on ? '#111413' : '#DCE2E1', pick: () => this.setState({ filter: k }) }; }),
+      convCount: `${all.length} beszélgetés`, items,
+      listEmpty: loggedIn && items.length === 0, emptyTitle: filtered ? 'Nincs olvasatlan üzenet' : empty[0], emptyText: filtered ? 'Minden beszélgetést elolvasott.' : empty[1], emptyLink: !filtered && empty[2],
+      noActive: !c, hasActive: !!c, showBack: m,
+      back: () => this.setState({ thread: false, draft: '', warn: null }),
+      t: c ? { name: X.displayName(o, me), initials: initialsOf(X.displayName(o, me)), avBg: avOf(o.email), sub: c.kind === 'agent-owner' ? `${roleLabel(o)} · Van vevőm kérés` : `${roleLabel(o)} · érdeklődés`, flagged: !!c.flagged, canFlag,
+        typeTag: li.typeTag || '', title: li.title || 'Hirdetés', price: li.price || '', location: li.location || '', listingHref: 'Ingatlan Adatlap.dc.html?id=' + encodeURIComponent(c.listingId), cover: cover ? `url("${cover}")` : 'none', noCover: !cover } : { flagged: false, canFlag: false, noCover: true, cover: 'none' },
+      flagLabel: m ? 'Jelzés' : 'Nincs valódi vevő',
+      rememberListing: () => { try { localStorage.setItem('eseti-current-listing', c ? c.listingId : ''); } catch (e) {} },
+      scrollRef: this.scrollRef,
+      msgs: c ? s.msgs.map((x) => this.msgVM(x, c, me)) : [],
+      hasBanner: !!banner, banner, canWrite: open, canShareAddress: open && isPoster,
+      hasWarn: !!warn, warnText: warn ? `Az üzenetben ${warn.types.join(', ')} van. A címzett ezt nem látja, helyette „elérhetőség elrejtve” jelenik meg. Telefonszámot a „Telefonszám megosztása” gombbal adhat át.` : '',
+      draft: s.draft, onDraft: (e) => { const v = e.target.value; this.setState({ draft: v, warn: X ? X.detect(v) : null }); },
+      onDraftKey: (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); this.sendDraft(); } },
+      submit: (e) => { e.preventDefault(); this.sendDraft(); },
+      sendDisabled: !s.draft.trim(), sendBg: s.draft.trim() ? '#0D9488' : '#8A9391', sendLabel: m ? '' : 'Küldés',
+      hasNotice: !!s.notice, notice: s.notice, noticeInk: s.noticeBad ? '#8A2424' : '#0B6F66',
+      openViewing: () => this.setState({ dlg: 'viewing', dlgErr: '', counter: '', vf: { date: '', time: '10:00', note: '' } }),
+      openPhone: () => this.setState({ dlg: 'phone', dlgErr: '', phoneInput: '' }),
+      openAddress: () => this.setState({ dlg: 'address', dlgErr: '' }),
+      openFlag: () => this.setState({ dlg: 'flag', dlgErr: '', flagReason: REASONS[0], flagNote: '' }),
+      dlgOpen: !!s.dlg && !!c, dlg, today: todayIso(), vf: s.vf, hasDlgErr: !!s.dlgErr, dlgErr: s.dlgErr,
+      onVfDate: (e) => this.setState({ vf: { ...s.vf, date: e.target.value } }), onVfTime: (e) => this.setState({ vf: { ...s.vf, time: e.target.value } }), onVfNote: (e) => this.setState({ vf: { ...s.vf, note: e.target.value } }),
+      reasons: REASONS.map((label) => { const on = s.flagReason === label; return { label, checked: on, bg: on ? 'rgba(13,148,136,.06)' : '#FFFFFF', border: on ? '#0D9488' : '#DCE2E1', pick: () => this.setState({ flagReason: label }) }; }),
+      flagNote: s.flagNote, onFlagNote: (e) => this.setState({ flagNote: e.target.value }),
+      phoneInput: s.phoneInput, onPhoneInput: (e) => this.setState({ phoneInput: e.target.value }),
+      dlgClose: () => this.setState({ dlg: '' }), dlgBackdrop: (e) => { if (e.target === e.currentTarget) this.setState({ dlg: '' }); },
+      dlgSubmit: (e) => { e.preventDefault(); this.dlgSubmit(c, myPhone); }
+    };
+  }
+  sendDraft() {
+    const s = this.state, X = C(); if (!X || !s.cid || !s.draft.trim()) return;
+    const res = X.send(s.cid, s.auth, s.draft);
+    if (res && res.error) { this.flash(res.error, true); return; }
+    this.setState({ draft: '', warn: null });
+    if (res && res.masked) this.flash('Elküldve. Az elérhetőséget elrejtettük a címzett elől.', true);
+  }
+  dlgSubmit(c, myPhone) {
+    const s = this.state, X = C(); if (!X || !c) return;
+    let res = null, ok = '';
+    if (s.dlg === 'viewing') { res = X.proposeViewing(c.id, s.auth, s.vf, s.counter); ok = 'Időpont-javaslat elküldve.'; }
+    if (s.dlg === 'phone') {
+      let user = s.auth;
+      if (!myPhone) {
+        const p = String(s.phoneInput || '').trim(); if (p.replace(/\D/g, '').length < 8) { this.setState({ dlgErr: 'Adjon meg érvényes telefonszámot.' }); return; }
+        user = { ...s.auth, phone: p };
+        try { localStorage.setItem('eseti-auth', JSON.stringify(user)); } catch (e) {}
+        const U = window.EsetiUsers, ex = U ? U.find(user.email) : null; if (ex) U.upsert({ ...ex, phone: p });
+        window.dispatchEvent(new CustomEvent('eseti-auth-change'));
+      }
+      res = X.sharePhone(c.id, user); ok = 'Telefonszám megosztva.';
+    }
+    if (s.dlg === 'address') { res = X.shareAddress(c.id, s.auth); ok = 'Pontos cím megosztva.'; }
+    if (s.dlg === 'flag') { res = X.flag(c.id, s.auth, s.flagReason, s.flagNote); ok = 'Jelzését rögzítettük. Köszönjük!'; }
+    if (res && res.error) { this.setState({ dlgErr: res.error }); return; }
+    this.setState({ dlg: '', counter: '' }); this.flash(ok);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Felhasználói folyamatok (tervezési ábra) – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;family=Kalam:wght@400;700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}[data-eseti-cta]{padding:0 14px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=radio]:focus-visible,[role=menuitem]:focus-visible,[role=tab]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}@media (max-width:420px){[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}[data-eseti-cta]{padding:0 12px !important;font-size:13px !important}[data-eseti-word]{font-size:16px !important}}body{margin:0;background:#F2F4F4;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0B6F66}a:hover{color:#0D9488}*{box-sizing:border-box}</style>
+</helmet>
+<div style="width:2200px;padding:56px 64px 96px;color:#1F2423;display:flex;flex-direction:column;gap:48px">
+<header data-eseti-hdr="" style="display:flex;flex-direction:column;gap:14px;max-width:1100px">
+<h1 style="margin:0;font:700 64px/1 'Kalam',cursive;letter-spacing:-0.01em">Felhasználók és folyamatok</h1>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#4A5452;text-wrap:pretty">Minden felhasználótípus, minden végigjárható folyamat, lépésről lépésre. Minden folyamat alatt az ellenőrizendő pontok és a határesetek. A dobozok a képernyőket jelölik, zárójelben a fájl neve.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px;color:#4A5452;padding-top:6px">
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:22px;height:16px;border:1.5px solid #1F2423;border-radius:4px;background:#FFFFFF"></span>Képernyő / lépés</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:22px;height:16px;border:1.5px dashed #1F2423;border-radius:4px;background:#FFFFFF"></span>Felugró ablak</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:22px;height:16px;border:1.5px solid #1F2423;border-radius:4px;background:#111413"></span>Végállapot</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="font-weight:700;color:#0D9488">✓</span>Ellenőrizendő</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="font-weight:700;color:#C2410C">!</span>Határeset</span>
+</div>
+</header>
+<section aria-labelledby="fiokok" style="display:flex;flex-direction:column;gap:18px">
+<h2 id="fiokok" style="margin:0;font:700 34px/1.1 'Kalam',cursive">Felhasználótípusok és tesztfiókok</h2>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+<a href="{{ r.anchor }}" style="display:flex;flex-direction:column;gap:10px;padding:18px;border:1.5px solid #1F2423;border-radius:12px;background:#FFFFFF;color:#1F2423;text-decoration:none;box-shadow:3px 3px 0 #1F2423" style-hover="background:#FBFAF7;color:#1F2423">
+<span style="display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;border-radius:50%;background:{{ r.color }};color:#FFFFFF;font:700 13px/1 'Onest',sans-serif;display:grid;place-items:center">{{ r.id }}</span><span style="font:700 22px/1.1 'Kalam',cursive">{{ r.name }}</span></span>
+<span style="font-size:14px;line-height:1.5;color:#4A5452">{{ r.desc }}</span>
+<span style="margin-top:auto;padding:8px 10px;border-radius:8px;background:#F2F4F4;font:500 12.5px/1.45 ui-monospace,Menlo,monospace;color:#1F2423">{{ r.account }}</span>
+<span style="font-size:13px;font-weight:600;color:#0B6F66">{{ r.flowCount }}</span>
+</a>
+</sc-for>
+</div>
+<p style="margin:0;font-size:14px;color:#4A5452">Jelszó minden tesztfiókhoz: <strong style="font-family:ui-monospace,Menlo,monospace">Teszt1234</strong> · Tesztkártyák: <strong style="font-family:ui-monospace,Menlo,monospace">4242 4242 4242 4242</strong> (sikeres), <strong style="font-family:ui-monospace,Menlo,monospace">4000 0000 0000 0002</strong> (elutasított)</p>
+</section>
+<section aria-labelledby="matrix" style="display:flex;flex-direction:column;gap:18px">
+<h2 id="matrix" style="margin:0;font:700 34px/1.1 'Kalam',cursive">Ki mit lát? – jogosultsági mátrix</h2>
+<div style="border:1.5px solid #1F2423;border-radius:12px;background:#FFFFFF;overflow:hidden;max-width:1500px">
+<div style="display:grid;grid-template-columns:2.2fr repeat(5,minmax(0,1fr));background:#111413;color:#FFFFFF;font-size:13px;font-weight:600">
+<span style="padding:12px 16px">Funkció</span>
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="5"><span style="padding:12px 10px;text-align:center;border-left:1px solid rgba(255,255,255,.12)">{{ r.short }}</span></sc-for>
+</div>
+<sc-for list="{{ matrix }}" as="m" hint-placeholder-count="14">
+<div style="display:grid;grid-template-columns:2.2fr repeat(5,minmax(0,1fr));border-top:1px solid #E4E1D8;font-size:14px;background:{{ m.bg }}">
+<span style="padding:11px 16px;font-weight:500">{{ m.label }}</span>
+<sc-for list="{{ m.cells }}" as="c" hint-placeholder-count="5"><span style="padding:11px 10px;text-align:center;border-left:1px solid #E4E1D8;font-weight:600;color:{{ c.ink }}">{{ c.v }}</span></sc-for>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:13px;color:#4A5452">✓ elérhető · – nem elérhető · 🔒 rejtett/zárolt, feltétellel elérhető · ★ részben</p>
+</section>
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="2">
+<section id="{{ r.anchorId }}" style="display:flex;flex-direction:column;gap:22px;padding-top:28px;border-top:2px solid #1F2423">
+<div style="display:flex;align-items:center;gap:16px">
+<span style="width:48px;height:48px;border-radius:50%;background:{{ r.color }};color:#FFFFFF;font:700 18px/1 'Onest',sans-serif;display:grid;place-items:center">{{ r.id }}</span>
+<div style="display:flex;flex-direction:column;gap:4px">
+<h2 style="margin:0;font:700 40px/1 'Kalam',cursive">{{ r.name }}</h2>
+<span style="font:500 13px/1.4 ui-monospace,Menlo,monospace;color:#4A5452">{{ r.account }}</span>
+</div>
+</div>
+<sc-for list="{{ r.flows }}" as="fl" hint-placeholder-count="2">
+<div id="{{ fl.id }}" style="display:grid;grid-template-columns:260px minmax(0,1fr) 380px;gap:24px;align-items:start;padding:22px;border:1.5px solid #1F2423;border-radius:14px;background:#FBFAF7">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="align-self:flex-start;padding:4px 8px;border-radius:6px;background:{{ r.color }};color:#FFFFFF;font:700 12px/1 ui-monospace,Menlo,monospace">{{ fl.id }}</span>
+<h3 style="margin:0;font:700 26px/1.1 'Kalam',cursive">{{ fl.name }}</h3>
+<span style="font-size:14px;line-height:1.5;color:#4A5452">{{ fl.goal }}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 0">
+<sc-for list="{{ fl.steps }}" as="st" hint-placeholder-count="4">
+<div style="display:flex;align-items:stretch">
+<sc-if value="{{ st.arrow }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:34px;display:grid;place-items:center;color:#1F2423"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h22M17 1.5L23 7l-6 5.5"></path></svg></span></sc-if>
+<div style="width:200px;display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px {{ st.border }} #1F2423;border-radius:10px;background:{{ st.bg }};color:{{ st.ink }}">
+<div style="display:flex;flex-direction:column;gap:5px" aria-hidden="true"><span style="height:6px;width:60%;border-radius:3px;background:{{ st.bar }}"></span><span style="height:6px;width:38%;border-radius:3px;background:{{ st.bar }}"></span></div>
+<span style="font:700 17px/1.15 'Kalam',cursive">{{ st.title }}</span>
+<span style="font:500 11px/1.3 ui-monospace,Menlo,monospace;color:{{ st.sub }}">{{ st.file }}</span>
+<ul style="margin:0;padding:0 0 0 14px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.4;color:{{ st.sub }}">
+<sc-for list="{{ st.bullets }}" as="b" hint-placeholder-count="2"><li>{{ b }}</li></sc-for>
+</ul>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:10px;background:#FFFFFF;border:1px solid #E4E1D8">
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45">
+<sc-for list="{{ fl.checks }}" as="c" hint-placeholder-count="3"><li style="display:flex;gap:8px"><span style="flex:none;font-weight:700;color:#0D9488">✓</span><span>{{ c }}</span></li></sc-for>
+</ul>
+<sc-if value="{{ fl.hasEdge }}" hint-placeholder-val="{{ true }}">
+<ul style="list-style:none;margin:0;padding:10px 0 0;border-top:1px dashed #D8D4C8;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45">
+<sc-for list="{{ fl.edge }}" as="e" hint-placeholder-count="1"><li style="display:flex;gap:8px"><span style="flex:none;font-weight:700;color:#C2410C">!</span><span>{{ e }}</span></li></sc-for>
+</ul>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-for>
+<section aria-labelledby="kozos" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:28px;border-top:2px solid #1F2423">
+<div style="display:flex;flex-direction:column;gap:12px;padding:20px;border:1.5px solid #1F2423;border-radius:14px;background:#FFFFFF">
+<h2 id="kozos" style="margin:0;font:700 28px/1.1 'Kalam',cursive">Minden szerepkörnél</h2>
+<ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.5">
+<sc-for list="{{ crossCutting }}" as="x" hint-placeholder-count="6"><li>{{ x }}</li></sc-for>
+</ul>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;padding:20px;border:1.5px solid #1F2423;border-radius:14px;background:#FFFFFF">
+<h2 style="margin:0;font:700 28px/1.1 'Kalam',cursive">Mobil nézet (≤ 767 px)</h2>
+<ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.5">
+<sc-for list="{{ mobile }}" as="x" hint-placeholder-count="6"><li>{{ x }}</li></sc-for>
+</ul>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;padding:20px;border:1.5px dashed #C2410C;border-radius:14px;background:#FFF8F3">
+<h2 style="margin:0;font:700 28px/1.1 'Kalam',cursive;color:#9A3412">Még nincs kész / nem tesztelhető</h2>
+<ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.5">
+<sc-for list="{{ missing }}" as="x" hint-placeholder-count="6"><li>{{ x }}</li></sc-for>
+</ul>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const S = (title, file, bullets, kind) => ({ title, file, bullets, kind: kind || 'screen' });
+const ROLES = [
+  { id: 'L', short: 'Látogató', name: 'Látogató (nincs belépve)', color: '#56605E', account: 'nincs fiók · kijelentkezve', desc: 'Bárki, aki böngészi az oldalt. Hirdetést néz, érdeklődik, regisztrál.',
+    flows: [
+      { id: 'L1', name: 'Böngészés és keresés', goal: 'Ingatlant talál a szűrőkkel, megnyitja az adatlapot.', steps: [
+        S('Főoldal', 'Eseti Homepage', ['Hero, üveg kártya → Ingatlanok', 'DualityHero tulaj/ingatlanos']),
+        S('Ingatlanok', 'Ingatlanok', ['Keresés előtt: 8 legújabb', 'Szűrők: típus, hely, ár, terület, szoba']),
+        S('Találatok', 'Ingatlanok', ['Aktív szűrő chipek', 'Rendezés, max. 24 kártya']),
+        S('Adatlap – nyilvános', 'Ingatlan Adatlap', ['Fotók, lightbox', 'Csak település/kerület', 'Hozzávetőleges térkép'], 'end')
+      ], checks: ['Budapestnél „Budapest, X. kerület”, vidéken „Város, Megye megye” látszik', 'Nincs utca, házszám, tulajdonosi elérhetőség sehol', 'Szűrők törlése visszaállítja a 8 legújabbat'], edge: ['0 találatos keresés üres állapota', 'Nagyon hosszú városnév a kártyán'] },
+      { id: 'L2', name: 'Érdeklődés egy ingatlanra', goal: 'Az „Érdekel” gombbal adatot hagy.', steps: [
+        S('Adatlap – nyilvános', 'Ingatlan Adatlap', ['Érdekel gomb', 'Központi telefonszám']),
+        S('Érdeklődés űrlap', 'Ingatlan Adatlap', ['Név, telefon, e-mail, üzenet', 'Adatvédelmi pipa'], 'modal'),
+        S('Köszönjük', 'Ingatlan Adatlap', ['Partner ingatlanos jelentkezik'], 'end')
+      ], checks: ['Kötelező mezők validálása', 'Az üzenet előre kitöltve az ingatlan nevével', 'Bezárás háttérre kattintva'], edge: ['Hibás e-mail / telefonformátum'] },
+      { id: 'L3', name: 'Tulajdonosi regisztráció', goal: 'Fiókot nyit, hogy hirdetést adhasson fel.', steps: [
+        S('Hirdetésfeladás', 'Hirdetesfeladas', ['Kapu: Belépés / Regisztráció']),
+        S('Regisztráció', 'LoginModal', ['Tulajdonos · magánszemély'], 'modal'),
+        S('E-mail megerősítés', 'Email megerosites', ['Link elküldve', 'Újraküldés 60 mp', 'Cím módosítása']),
+        S('Sikeres megerősítés', 'Email megerosites', ['Továbbirányítás szerep szerint'], 'end')
+      ], checks: ['Megerősítés után a Hirdetésfeladásra jut', 'Fejlécben a fiókmenü megjelenik'], edge: ['Lejárt link', 'Már felhasznált link', 'Újraküldés a 60 mp-es várakozás alatt tiltva'] },
+      { id: 'L4', name: 'Befektetői regisztráció', goal: 'Cégként regisztrál (korlátlan hirdetés, 2% jutalék).', steps: [
+        S('Tulajdonosoknak', 'Tulajdonosoknak', ['Előnyök, CTA']),
+        S('Regisztráció · Tulajdonos → Befektető vagyok', 'LoginModal', ['Kapcsolattartó, céges e-mail', 'Cégnév, cégjegyzékszám, adószám', 'Google regisztráció nem elérhető'], 'modal'),
+        S('E-mail megerősítés', 'Email megerosites', ['Ugyanaz, mint L3']),
+        S('Fiókom – Cégadatok', 'Fiokom', ['Cégadatok fül'], 'end')
+      ], checks: ['Adószám / cégjegyzékszám formátum', 'A „Tulajdonosoknak” és „Ingatlanosoknak” menüpont belépés után eltűnik'], edge: [] },
+      { id: 'L5', name: 'Ingatlanos regisztráció előfizetéssel', goal: 'Csomagot választ, kártyát ad meg, előfizető lesz.', steps: [
+        S('Előfizetés ingatlanosoknak', 'AgentPricing', ['Havi / 3 / 6 hónapos', 'Első 6 hónap ingyenes, visszaszámláló']),
+        S('Csomag', 'SubscribeModal', ['1. lépés / 2'], 'modal'),
+        S('Kártyaadatok', 'StripeCardForm', ['2. lépés / 2', 'Tesztkártya gombok'], 'modal'),
+        S('E-mail megerősítés', 'Email megerosites', ['Ingatlanos ág']),
+        S('Aktív előfizető', 'Fiokom', ['→ I szerepkör'], 'end')
+      ], checks: ['Akciós ár: „Első 6 hónap: 0 Ft”', 'Sikeres kártya → Kész képernyő'], edge: ['Elutasított kártya (…0002) hibaüzenete', 'Bezárás fizetés közben, majd újranyitás'] },
+      { id: 'L6', name: 'Belépés', goal: 'Meglévő fiókkal belép.', steps: [
+        S('Bármely oldal', '—', ['Fejléc: Belépés']),
+        S('Belépés', 'LoginModal', ['E-mail + jelszó', 'Tesztfiók gyorsgombok'], 'modal'),
+        S('Fiókmenü', 'AccountMenu', ['Név, szerep, előfizetés állapota'], 'end')
+      ], checks: ['Mind a 4 tesztfiókkal működik', 'Hibás jelszó hibaüzenet'], edge: ['Belépés az adatlapon: a nézet azonnal vált (pl. ingatlanos nézet)'] }
+    ] },
+  { id: 'T', short: 'Tulajdonos', name: 'Tulajdonos – magánszemély', color: '#0D9488', account: 'tulajdonos@teszt.hu', desc: 'Saját ingatlanát hirdeti. Legfeljebb 5 hirdetése lehet, 3% jutalék.',
+    flows: [
+      { id: 'T1', name: 'Hirdetésfeladás', goal: 'Öt lépésben új hirdetést tesz közzé.', steps: [
+        S('Alapadatok', 'Hirdetesfeladas', ['Eladó/Kiadó, típus', 'Ár, terület, szobák']),
+        S('Helyszín', 'Hirdetesfeladas', ['Megye → kerület vagy település', 'Utca, emelet/ajtó']),
+        S('Részletek', 'Hirdetesfeladas', ['Állapot, fűtés, emelet…', 'Extrák, leírás']),
+        S('Fotók', 'Hirdetesfeladas', ['Húzd ide / tallózás', 'Első = borítókép']),
+        S('Közzététel', 'Hirdetesfeladas', ['Jutalék 3%', 'Turbó mód – CSAK itt', 'Nyilatkozatok']),
+        S('Rögzítettük', 'Hirdetesfeladas', ['→ Hirdetéseim'], 'end')
+      ], checks: ['Az előnézeti kártya élőben frissül', 'A Turbó választás bekerül a hirdetésbe', 'Tesztmódban mezők nélkül is továbbléphet'], edge: ['Nem kép fájl feltöltése', 'Lépésjelzőn előre ugrás éles módban tiltva'] },
+      { id: 'T2', name: '5 hirdetéses keret', goal: 'A keret elérésekor nem adhat fel újat.', steps: [
+        S('Hirdetéseim', 'Fiokom', ['Keretjelző: x / 5', 'Hirdetésfeladás gomb']),
+        S('Keret elérve', 'Fiokom', ['Gomb tiltva, magyarázat', 'Kapcsolat link']),
+        S('Hirdetésfeladás', 'Hirdetesfeladas', ['Kapu: „Elérte az 5 hirdetéses keretet”'], 'end')
+      ], checks: ['Törlés után újra feladhat'], edge: ['Közvetlen URL-lel a Hirdetésfeladásra lépés keret felett'] },
+      { id: 'T3', name: 'Hirdetéseim kezelése', goal: 'Áttekinti és törli a hirdetéseit.', steps: [
+        S('Hirdetéseim', 'Fiokom', ['Kártyán: státusz, Turbó címke', 'Sötét sáv: Szerkesztés, Törlés']),
+        S('Törlés megerősítése', 'Fiokom', ['„Nem vonható vissza”', 'Mégse / Végleges törlés'], 'modal'),
+        S('Lista frissül', 'Fiokom', ['Keret számláló csökken'], 'end')
+      ], checks: ['Nincs szüneteltetés és nincs Turbó kapcsoló', 'Mégse esetén semmi nem változik'], edge: [] },
+      { id: 'T4', name: 'Hirdetés szerkesztése', goal: 'Módosítja a részleteket és a fotókat.', steps: [
+        S('Hirdetéseim / Adatlap', 'Fiokom', ['Szerkesztés gomb']),
+        S('Szerkesztés', 'Hirdetes szerkesztese', ['Zárolt: típus, ár, pontos cím', 'Szerkeszthető: terület, szobák, részletek, extrák, leírás']),
+        S('Fotók', 'Hirdetes szerkesztese', ['Hozzáadás, törlés', 'Borítókép csillaggal']),
+        S('Mentés', 'Hirdetes szerkesztese', ['Mentve sáv', '→ Megtekintés / Hirdetéseim'], 'end')
+      ], checks: ['Mentés gomb csak módosítás után aktív', 'Elvetés visszaállít mindent', 'Turbó állapota látszik, de nem módosítható'], edge: ['Más tulajdonos hirdetésének ID-ja az URL-ben', 'Nem létező ID → „nem található”'] },
+      { id: 'T5', name: 'Saját hirdetés megtekintése', goal: 'A saját adatlapján tulajdonosi panelt lát.', steps: [
+        S('Hirdetéseim', 'Fiokom', ['Kártya → adatlap']),
+        S('Adatlap – tulajdonos', 'Ingatlan Adatlap', ['Aktív, Szerkesztés, Fotók kezelése', 'Jutalék: % és Ft (nettó, ÁFA, bruttó)', 'Turbó: be/ki', 'Érdeklődések: [N]', 'Törlés'], 'end')
+      ], checks: ['NINCS „Érdekel” gomb', 'Nincs megtekintésszám és nincs passzívvá tétel', 'Kiadónál jutalék = 1 havi bérleti díj'], edge: ['Más tulajdonos hirdetésén nyilvános nézet + Érdekel'] },
+      { id: 'T6', name: 'Profil', goal: 'Frissíti a kapcsolati adatait.', steps: [
+        S('Fiókom – Profil', 'Fiokom', ['Név, e-mail, telefon']),
+        S('Mentve', 'Fiokom', ['„Változások mentve.”'], 'end')
+      ], checks: ['A fiókmenüben a név frissül'], edge: [] }
+    ] },
+  { id: 'B', short: 'Befektető', name: 'Tulajdonos – befektető (cég)', color: '#0B6F66', account: 'befekteto@teszt.hu', desc: 'Cégként hirdet, nincs 5-ös keret, a jutalék 2%.',
+    flows: [
+      { id: 'B1', name: 'Eltérések a magánszemélytől', goal: 'Minden T-folyamat, az alábbi különbségekkel.', steps: [
+        S('Hirdetésfeladás', 'Hirdetesfeladas', ['Jutalék: 2% + ÁFA', 'Nincs keretjelző']),
+        S('Hirdetéseim', 'Fiokom', ['Nincs x / 5 keret']),
+        S('Adatlap – tulajdonos', 'Ingatlan Adatlap', ['Jutalék 2%-kal számolva']),
+        S('Fiókom – Cégadatok', 'Fiokom', ['Cégnév, adószám, cégjegyzékszám, székhely'], 'end')
+      ], checks: ['Profilban „Kapcsolattartó neve” címke', 'Cégadatok mentése megmarad újratöltés után'], edge: ['6. hirdetés feladása (nem lehet tiltva)'] }
+    ] },
+  { id: 'I', short: 'Ingatlanos (aktív)', name: 'Ingatlanos – aktív előfizető', color: '#111413', account: 'ingatlanos@teszt.hu', desc: 'Előfizetéssel felfedi a tulajdonosok elérhetőségét, ajánlja ügyfeleinek.',
+    flows: [
+      { id: 'I1', name: 'Elérhetőség felfedése', goal: 'Egy ingatlan elérhetőségét felfedi.', steps: [
+        S('Ingatlanok', 'Ingatlanok', ['Kártyán elrejtett elérhetőség', '„Elérhetőség felfedése”']),
+        S('Adatlap – rejtett', 'Ingatlan Adatlap', ['Szürke sorok, hozzávetőleges térkép', '„Elérhetőségek felfedése”']),
+        S('Adatlap – felfedve', 'Ingatlan Adatlap', ['Cím, tulajdonos, telefon, e-mail', 'Másolás gombok', 'Pontos térkép']),
+        S('Felfedett ingatlanok', 'Fiokom', ['Automatikusan, dátummal'], 'end')
+      ], checks: ['Felfedés csak az adott hirdetésre vonatkozik', 'Kártyán és adatlapon szinkronban', 'Mobilon az alsó sáv: Felfedés → Hívás'], edge: ['Ugyanazt kétszer felfedni (nem duplikálódik)'] },
+      { id: 'I2', name: 'Mentés és mentett lista', goal: 'Ingatlant ment, később eltávolítja.', steps: [
+        S('Adatlap', 'Ingatlan Adatlap', ['Mentés / Mentve gomb']),
+        S('Mentett ingatlanok', 'Fiokom', ['Mentve dátum', 'Eltávolítás']),
+        S('Lista frissül', 'Fiokom', [], 'end')
+      ], checks: ['A Felfedett lista NEM törölhető', 'Felfedett + mentett mindkét fülön szerepel', 'Eltávolítás után az elérhetőség felfedve marad'], edge: [] },
+      { id: 'I3', name: 'Ajánlás ügyfélnek', goal: 'Elküldi a hirdetést egy ügyfelének.', steps: [
+        S('Adatlap – felfedve', 'Ingatlan Adatlap', ['„Ajánlom ügyfelemnek”']),
+        S('Menü', 'Ingatlan Adatlap', ['Link másolása', 'Küldés e-mailben'], 'modal'),
+        S('Lementhető hirdetés', 'Ingatlan Adatlap', ['Fotók letöltése (ZIP), ha a tulaj engedi'], 'end')
+      ], checks: ['„Link másolva” visszajelzés', 'Az e-mail tárgya és törzse kitöltve'], edge: ['Továbbhirdetés tiltva → magyarázó szöveg'] },
+      { id: 'I4', name: 'Előfizetés kezelése', goal: 'Csomagot vált, kártyát cserél, számlát néz.', steps: [
+        S('Előfizetés áttekintés', 'Fiokom', ['Csomag, állapot, díj', 'Ingyenes eddig, következő számlázás']),
+        S('Csomag váltása', 'Fiokom', ['Ütemezve a következő időszakra', 'Visszavonás']),
+        S('Kártya módosítása', 'StripeCardForm', ['Tesztkártyák'], 'modal'),
+        S('Számlázási adatok', 'Fiokom', ['Név, cím, adószám']),
+        S('Számlák', 'Fiokom', ['Ingyenes / Fizetve', 'PDF'], 'end')
+      ], checks: ['Csomagváltás banner + dátum', 'Új kártya utolsó 4 számjegye frissül', 'Számlák bruttó összeggel (27% ÁFA)'], edge: ['Elutasított kártya csere közben'] },
+      { id: 'I5', name: 'Lemondás és folytatás', goal: 'Lemondja, majd visszavonja.', steps: [
+        S('Előfizetés', 'Fiokom', ['Lemondás']),
+        S('Megerősítés', 'Fiokom', ['Aktív marad a dátumig'], 'modal'),
+        S('Lemondva', 'Fiokom', ['Állapot: Lemondva', 'Csomagváltás tiltva']),
+        S('Folytatás', 'Fiokom', ['„Előfizetés folytatása”'], 'end')
+      ], checks: ['Lemondás után a felfedett lista megmarad'], edge: ['Ütemezett csomagváltás + lemondás (a váltás törlődik)'] },
+      { id: 'I6', name: 'Tiltott: hirdetésfeladás', goal: 'Ingatlanos nem adhat fel hirdetést.', steps: [
+        S('Hirdetésfeladás', 'Hirdetesfeladas', ['Kapu: csak tulajdonosi fiókkal'], 'end')
+      ], checks: ['Linkek: Ingatlanok böngészése, Fiókom'], edge: [] }
+    ] },
+  { id: 'N', short: 'Ingatlanos (inaktív)', name: 'Ingatlanos – inaktív előfizetés', color: '#8A9391', account: 'inaktiv@teszt.hu', desc: 'Belépett, de nincs aktív előfizetése: csak nyilvános adatokat lát.',
+    flows: [
+      { id: 'N1', name: 'Aktiválás az adatlapról', goal: 'A zárolt adatlapról előfizet.', steps: [
+        S('Adatlap – inaktív', 'Ingatlan Adatlap', ['„Előfizetése inaktív” doboz', 'Nincs Érdekel gomb']),
+        S('Csomag', 'SubscribeModal', [], 'modal'),
+        S('Kártyaadatok', 'StripeCardForm', [], 'modal'),
+        S('Aktív nézet', 'Ingatlan Adatlap', ['→ I1 felfedés elérhető'], 'end')
+      ], checks: ['Aktiválás után az oldal azonnal vált', 'A fiókmenü „Aktív”-ra vált'], edge: ['Elutasított kártya → marad inaktív'] },
+      { id: 'N2', name: 'Aktiválás a Fiókomból', goal: 'Az Előfizetés fülről aktivál.', steps: [
+        S('Fiókom – Előfizetés', 'Fiokom', ['Magyarázat + Aktiválás']),
+        S('SubscribeModal', 'SubscribeModal', [], 'modal'),
+        S('Előfizetés áttekintés', 'Fiokom', ['→ I4'], 'end')
+      ], checks: ['Kártyákon nincs elérhetőség és nincs felfedés gomb'], edge: [] }
+    ] }
+];
+const MATRIX = [
+  ['Település / kerület / megye', ['✓', '✓', '✓', '✓', '✓']],
+  ['Pontos cím és pontos térkép', ['–', '★ saját', '★ saját', '🔒 felfedés után', '–']],
+  ['Tulajdonosi elérhetőség', ['–', '–', '–', '🔒 felfedés után', '–']],
+  ['„Érdekel” gomb', ['✓', '★ nem saját', '★ nem saját', '–', '–']],
+  ['Mentés gomb', ['✓', '✓', '✓', '✓', '✓']],
+  ['Felfedett / Mentett fülek', ['–', '–', '–', '✓', '✓']],
+  ['Ajánlom ügyfelemnek, fotó ZIP', ['–', '–', '–', '✓', '–']],
+  ['Hirdetésfeladás', ['🔒 belépés', '✓ max. 5', '✓', '–', '–']],
+  ['Hirdetéseim, szerkesztés, törlés', ['–', '✓', '✓', '–', '–']],
+  ['Turbó mód beállítása', ['–', '★ csak feladáskor', '★ csak feladáskor', '–', '–']],
+  ['Jutalék a saját adatlapon', ['–', '3%', '2%', '–', '–']],
+  ['Előfizetés fül', ['–', '–', '–', '✓', '✓ aktiválás']],
+  ['Cégadatok fül', ['–', '–', '✓', '–', '–']],
+  ['„Befektetőknek” menüpont', ['✓', '–', '–', '–', '–']]
+];
+const INK = (v) => v === '–' ? '#A6A196' : v.startsWith('🔒') ? '#9A3412' : v.startsWith('★') ? '#4A5452' : '#0B6F66';
+const style = (k) => k === 'end' ? { border: 'solid', bg: '#111413', ink: '#FFFFFF', sub: '#C9CFCD', bar: 'rgba(255,255,255,.22)' }
+  : k === 'modal' ? { border: 'dashed', bg: '#FFFFFF', ink: '#1F2423', sub: '#4A5452', bar: '#E4E1D8' }
+  : { border: 'solid', bg: '#FFFFFF', ink: '#1F2423', sub: '#4A5452', bar: '#E4E1D8' };
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      roles: ROLES.map((r) => ({
+        ...r, anchor: '#szerep-' + r.id, anchorId: 'szerep-' + r.id, flowCount: `${r.flows.length} folyamat →`,
+        flows: r.flows.map((f) => ({ ...f, hasEdge: f.edge.length > 0, steps: f.steps.map((st, i) => ({ ...st, ...style(st.kind), file: st.file === '—' ? '—' : st.file + '.dc.html', arrow: i > 0 })) }))
+      })),
+      matrix: MATRIX.map(([label, vals], i) => ({ label, bg: i % 2 ? '#FBFAF7' : '#FFFFFF', cells: vals.map((v) => ({ v, ink: INK(v) })) })),
+      crossCutting: ['Kijelentkezés bármely oldalon → nyilvános nézet', 'Fiókmenü: név, szerep, előfizetés állapota', 'Tesztelés előtt localStorage törlése (eseti-* kulcsok) a tiszta állapothoz', 'Lábléc linkek: ÁSZF, Adatvédelem, Kapcsolat', 'Kapcsolat űrlap elküldése (Kapcsolat)', 'Szolgáltatók oldal és a szolgáltató-körhinta az adatlapon'],
+      mobile: ['Fejlécben a fő navigáció elrejtve', 'Ingatlanok: szűrők alsó lapon (bottom sheet)', 'Adatlap: fotókörhinta, alsó sáv (Érdekel / Felfedés / Hívás / Szerkesztés / Aktiválás)', 'Szerkesztés: alsó mentés sáv', 'Hirdetésfeladás: előnézet a végén', 'Felugró ablakok görgethetők, bezárhatók'],
+      missing: ['Valódi backend: belépés, e-mail küldés, Stripe, adatbázis', 'Elfelejtett jelszó és jelszómódosítás', 'Számla PDF letöltés', 'Érdeklődések / felfedések valódi száma ([N])', 'Admin felület (moderálás, felhasználók)', 'Új fotók megőrzése újratöltés után', 'Értesítések (e-mail az új érdeklődésről)']
+    };
+  }
+}
+</script>
+</body>
+</html>

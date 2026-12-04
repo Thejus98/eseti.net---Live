@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Hirdetésfeladás – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:420px){[data-eseti-logo]{height:34px !important}}@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}[data-eseti-cta]{padding:0 14px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=radio]:focus-visible,[role=menuitem]:focus-visible,[role=tab]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}@media (max-width:420px){[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}[data-eseti-cta]{padding:0 12px !important;font-size:13px !important}[data-eseti-word]{font-size:16px !important}}body{margin:0;background:#FFFFFF;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0D9488}a:hover{color:#0B7A70}*{box-sizing:border-box}</style>
+<script src="./eseti-store.js"></script>
+</helmet>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;background:#FFFFFF;min-height:100vh;display:flex;flex-direction:column">
+<section data-eseti-hero-compact="" data-screen-label="Hirdetésfeladás intro" style="isolation:isolate;position:relative;z-index:3;background-color:#111413;background-image:radial-gradient(55% 90% at 78% 0%, rgba(17,207,190,.18), transparent 70%), radial-gradient(45% 80% at 0% 100%, rgba(13,148,136,.12), transparent 70%);color:#FFFFFF;box-shadow:0 18px 40px -18px rgba(17,20,19,.45)">
+<dc-import name="HeroShader" hint-size="0px,0px"></dc-import>
+<header data-eseti-hdr="" style="position:relative;display:flex;align-items:center;gap:24px;padding:24px clamp(20px,3vw,32px)">
+<a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none">
+<img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none">
+</a>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav data-eseti-nav="" aria-label="Fő navigáció" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;white-space:nowrap;background:linear-gradient(145deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 45%, rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(255,255,255,.06), 0 16px 40px -18px rgba(0,0,0,.55)">
+<a href="Ingatlanok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanok</a>
+<a href="Tulajdonosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Tulajdonosoknak</a>
+<a href="Ingatlanosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanosoknak</a>
+<a href="Szolgaltatok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Szolgáltatók</a>
+<a href="Kapcsolat.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Kapcsolat</a>
+</nav>
+</sc-if>
+<div data-eseti-right="" style="margin-left:auto;display:flex;align-items:center;gap:12px">
+<dc-import name="MobileNav" current="Hirdetesfeladas.dc.html" hint-size="0px,36px"></dc-import>
+<dc-import name="AccountMenu" hint-size="80px,36px"></dc-import>
+</div>
+</header>
+<div data-eseti-hero-body="" style="max-width:1320px;margin:0 auto;padding:clamp(8px,1.5vw,16px) clamp(20px,3vw,32px) clamp(28px,3.5vw,40px);display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-size:clamp(30px,3.2vw,44px);line-height:1;font-weight:700;letter-spacing:-0.03em">Hirdetésfeladás</h1>
+<p style="margin:0;max-width:560px;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#A6B0AE;text-wrap:pretty">Ingyenesen és szerződés nélkül hirdetheti ingatlanát.</p>
+</div>
+</section>
+<main style="flex:1">
+<div style="max-width:1200px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(12px,2vw,24px) clamp(72px,9vw,120px);display:flex;flex-direction:column;gap:28px">
+<sc-if value="{{ gateLoggedOut }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(48px,8vw,96px) 24px;border-radius:24px;background:#F2F4F4">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"></path></svg>
+<h2 style="margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-0.02em;text-wrap:balance">Hirdetés feladásához lépjen be</h2>
+<p style="margin:0;max-width:440px;font-size:16px;line-height:1.55;color:#4A5452;text-wrap:pretty">Lépjen be tulajdonosi vagy ingatlanos fiókjával, vagy regisztráljon. Utána rögtön folytathatja.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<a href="#belepes" style="height:48px;padding:0 24px;border-radius:999px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#1F2423;color:#FFFFFF">Belépés</a>
+<a href="#regisztracio" style="height:48px;padding:0 24px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#F2F4F4;color:#1F2423">Regisztráció</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ gateAgent }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(48px,8vw,96px) 24px;border-radius:24px;background:#F2F4F4">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>
+<h2 style="margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-0.02em;text-wrap:balance">Hirdetést csak tulajdonosi fiókkal lehet feladni</h2>
+<p style="margin:0;max-width:440px;font-size:16px;line-height:1.55;color:#4A5452;text-wrap:pretty">Ingatlanos fiókkal van belépve. Ingatlanosként a tulajdonosok hirdetéseit böngészheti.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<a href="Ingatlanok.dc.html" style="height:48px;padding:0 24px;border-radius:999px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#1F2423;color:#FFFFFF">Ingatlanok böngészése</a>
+<a href="Fiokom.dc.html" style="height:48px;padding:0 24px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#F2F4F4;color:#1F2423">Fiókom</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ gateLimit }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(48px,8vw,96px) 24px;border-radius:24px;background:#F2F4F4">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>
+<h2 style="margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-0.02em;text-wrap:balance">Elérte az 5 hirdetéses keretet</h2>
+<p style="margin:0;max-width:460px;font-size:16px;line-height:1.55;color:#4A5452;text-wrap:pretty">Magánszemélyként legfeljebb 5 hirdetése lehet egyszerre. Újat egy meglévő törlése után adhat fel.</p>
+<a href="Fiokom.dc.html#hirdetesek" style="height:48px;padding:0 24px;border-radius:999px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#1F2423;color:#FFFFFF">Hirdetéseim</a>
+</div>
+</sc-if>
+<sc-if value="{{ showDone }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(48px,8vw,96px) 24px;border-radius:24px;background:#F2F4F4">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+<h2 style="margin:0;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-0.03em;text-wrap:balance">Hirdetését rögzítettük</h2>
+<p style="margin:0;max-width:420px;font-size:16px;line-height:1.55;color:#4A5452;text-wrap:pretty">Megtalálja a Hirdetéseim között, ahol bármikor módosíthatja.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<a href="Fiokom.dc.html#hirdetesek" style="height:48px;padding:0 24px;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#0B7A70;color:#FFFFFF">Hirdetéseim</a>
+<sc-if value="{{ canAddAnother }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ reset }}" style="height:48px;padding:0 24px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Újabb hirdetés feladása</button></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showBatchHint }}" hint-placeholder-val="{{ false }}">
+<a href="Tomeges feltoltes.dc.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:16px;background:#111413;background-image:radial-gradient(60% 140% at 90% 0%, rgba(17,207,190,.22), transparent 70%);color:#FFFFFF;text-decoration:none" style-hover="color:#FFFFFF">
+<span style="display:flex;align-items:center;gap:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M3 14h18M9 9v11"></path></svg><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Több ingatlant töltene fel?</span><span style="font-size:14px;color:#A6B0AE">Tömeges feltöltés táblázatban, soronként fotókkal.</span></span></span>
+<span style="flex:none;font-size:15px;font-weight:600;color:#11CFBE">Tömeges feltöltés →</span>
+</a>
+</sc-if>
+<sc-if value="{{ showWizard }}" hint-placeholder-val="{{ true }}">
+<ol aria-label="Lépések" style="list-style:none;margin:0;padding:0;display:flex;gap:8px;overflow-x:auto">
+<sc-for list="{{ stepper }}" as="st" hint-placeholder-count="5"><li style="flex:1;min-width:0"><button type="button" onClick="{{ st.go }}" aria-current="{{ st.current }}" style="width:100%;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:left;font-family:'Onest',sans-serif">
+<span style="height:4px;border-radius:999px;background:{{ st.bar }}"></span>
+<span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:{{ st.ink }};white-space:nowrap"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:{{ st.dotBg }};color:{{ st.dotInk }};font-size:12px;font-weight:700;display:grid;place-items:center">{{ st.num }}</span><span style="display:{{ st.labelDisplay }};overflow:hidden;text-overflow:ellipsis">{{ st.label }}</span></span>
+</button></li></sc-for>
+</ol>
+<div style="display:grid;grid-template-columns:{{ cols }};gap:clamp(24px,3vw,40px);align-items:start">
+<form onSubmit="{{ onNext }}" noValidate="{{ testMode }}" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:22px;padding:clamp(20px,3vw,32px);border-radius:24px;background:#FFFFFF;border:1px solid #E1E6E5;box-shadow:0 0 0 1px rgba(17,20,19,.03), 0 24px 60px -24px rgba(17,20,19,.35)">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px">
+<h2 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em">{{ stepTitle }}</h2>
+<sc-if value="{{ testMode }}" hint-placeholder-val="{{ true }}"><span title="Tesztmód: minden mező kitöltés nélkül továbbléphet" style="height:28px;padding:0 12px;border-radius:999px;background:rgba(13,148,136,.1);color:#0B6F66;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;display:inline-flex;align-items:center">Tesztmód</span></sc-if>
+</div>
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span id="hf-deal" style="font-size:13px;font-weight:600;color:#4A5452">Hirdetés típusa</span>
+<div role="radiogroup" aria-labelledby="hf-deal" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#F2F4F4;align-self:flex-start">
+<sc-for list="{{ deals }}" as="d" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ d.checked }}" onClick="{{ d.select }}" style="border:0;cursor:pointer;height:36px;padding:0 18px;border-radius:999px;font:600 14px/1 'Onest',sans-serif;background:{{ d.bg }};color:{{ d.ink }};box-shadow:{{ d.shadow }};transition:background .2s,color .2s">{{ d.label }}</button></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span id="hf-type" style="font-size:13px;font-weight:600;color:#4A5452">Ingatlan típusa</span>
+<div role="radiogroup" aria-labelledby="hf-type" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{ t.checked }}" onClick="{{ t.select }}" style="cursor:pointer;height:40px;padding:0 16px;border-radius:999px;font:600 14px/1 'Onest',sans-serif;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.ink }};transition:background .2s,color .2s,border-color .2s">{{ t.label }}</button></sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">{{ priceLabel }}<input inputMode="numeric" value="{{ f.price }}" onChange="{{ on.price }}" required="{{ req }}" placeholder="pl. 64 900 000" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<sc-if value="{{ showArea }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Alapterület (m²)<input inputMode="numeric" value="{{ f.area }}" onChange="{{ on.area }}" required="{{ req }}" placeholder="pl. 58" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label></sc-if>
+<sc-if value="{{ showPlot }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Telekterület (m²)<input inputMode="numeric" value="{{ f.plot }}" onChange="{{ on.plot }}" required="{{ plotReq }}" placeholder="pl. 720" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label></sc-if>
+</div>
+<sc-if value="{{ notAgent }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="hf-calc" style="display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;background:#F2F4F4">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2"></rect><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h4"></path></svg>
+<h3 id="hf-calc" style="margin:0;font-size:16px;font-weight:600;letter-spacing:-0.01em">Jutalékkalkulátor</h3>
+</div>
+<span style="height:26px;padding:0 10px;border-radius:999px;background:#FFFFFF;color:#0B6F66;font-size:12px;font-weight:600;display:inline-flex;align-items:center">{{ calcRoleTag }}</span>
+</div>
+<sc-if value="{{ calcEmpty }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4A5452;text-wrap:pretty">Adja meg az árat, és kiszámoljuk, mennyi jutalékot fizet sikeres eladás vagy bérbeadás esetén.</p>
+</sc-if>
+<sc-if value="{{ calcHas }}" hint-placeholder-val="{{ false }}">
+<dl aria-live="polite" style="margin:0;display:flex;flex-direction:column">
+<sc-for list="{{ calcRows }}" as="r" hint-placeholder-count="4"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;border-top:{{ r.border }}"><dt style="font-size:14px;color:{{ r.labelInk }};font-weight:{{ r.weight }}">{{ r.k }}</dt><dd style="margin:0;font-size:{{ r.size }};font-weight:{{ r.weight }};color:#1F2423;font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.v }}</dd></div></sc-for>
+</dl>
+</sc-if>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#56605E;text-wrap:pretty">{{ calcNote }}</p>
+</section>
+</sc-if>
+<sc-if value="{{ isAgentPoster }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="hf-coop" style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:18px;background:#F2F4F4"><div style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11.5l3-3a2.1 2.1 0 013 0l1 1"></path><path d="M2.5 12.5l4-4 3 1 5-1.5 4 4-5.5 5.5a1.8 1.8 0 01-2.5 0L2.5 12.5z"></path><path d="M21.5 12.5l-2-2"></path></svg><h3 id="hf-coop" style="margin:0;font-size:16px;font-weight:600;letter-spacing:-0.01em">Együttműködési díj</h3></div><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Fix összeg (Ft)<input inputMode="numeric" name="coopfee" value="{{ f.coopFee }}" onChange="{{ on.coopFee }}" required="{{ req }}" placeholder="pl. 500 000" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label><p style="margin:0;font-size:13px;line-height:1.5;color:#4A5452;text-wrap:pretty">Ennyit ad át a jutalékából annak az ingatlanosnak, aki vevőt vagy bérlőt hoz, és az együttműködés sikeres eladással vagy bérbeadással zárul. Az összeg fixen megjelenik a hirdetésben.</p></section>
+</sc-if>
+<sc-if value="{{ showRooms }}" hint-placeholder-val="{{ true }}">
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+<legend style="padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color:#4A5452">Szobák száma</legend>
+<div style="display:flex;height:48px;border:1px solid #DCE2E1;border-radius:12px;overflow:hidden;align-self:flex-start">
+<sc-for list="{{ rooms }}" as="r" hint-placeholder-count="6"><button type="button" aria-pressed="{{ r.pressed }}" onClick="{{ r.select }}" style="border:0;border-left:{{ r.divider }};cursor:pointer;min-width:48px;padding:0 12px;font:600 14px/1 'Onest',sans-serif;background:{{ r.bg }};color:{{ r.ink }};transition:background .2s,color .2s">{{ r.label }}</button></sc-for>
+</div>
+</fieldset>
+</sc-if>
+</sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Megye<select value="{{ f.megye }}" onChange="{{ on.megye }}" required="{{ req }}" style="height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"><option value="">Válasszon</option><sc-for list="{{ counties }}" as="c" hint-placeholder-count="0"><option value="{{ c }}">{{ c }}</option></sc-for></select></label>
+<sc-if value="{{ showKerulet }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Kerület<select value="{{ f.kerulet }}" onChange="{{ on.kerulet }}" required="{{ req }}" style="height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"><option value="">Válasszon</option><sc-for list="{{ districts }}" as="d" hint-placeholder-count="0"><option value="{{ d }}">{{ d }} kerület</option></sc-for></select></label></sc-if>
+<sc-if value="{{ showCity }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Település<input value="{{ f.city }}" onChange="{{ on.city }}" required="{{ req }}" placeholder="pl. Debrecen" autoComplete="address-level2" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Utca, házszám<input value="{{ f.street }}" onChange="{{ on.street }}" required="{{ req }}" placeholder="pl. Váci út 112." autoComplete="address-line1" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Emelet / ajtó<input value="{{ f.door }}" onChange="{{ on.door }}" placeholder="pl. 3/7." style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+</div>
+<div style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:12px;background:#F2F4F4;font-size:14px;line-height:1.5;color:#4A5452">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg>
+<span>A pontos címet csak az előfizető ingatlanosok látják. A nyilvános hirdetésben a település és a kerület jelenik meg.</span>
+</div>
+</sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+<sc-for list="{{ detailSelects }}" as="d" hint-placeholder-count="0">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">{{ d.label }}<select value="{{ d.value }}" onChange="{{ d.onChange }}" style="height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"><option value="">Válasszon</option><sc-for list="{{ d.options }}" as="o" hint-placeholder-count="0"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+</sc-for>
+<sc-if value="{{ showYear }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Építés éve<input inputMode="numeric" value="{{ f.year }}" onChange="{{ on.year }}" placeholder="pl. 1985" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label></sc-if>
+</div>
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<legend style="padding:0;margin-bottom:10px;font-size:13px;font-weight:600;color:#4A5452">Extrák</legend>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px 16px">
+<sc-for list="{{ extras }}" as="x" hint-placeholder-count="0"><label style="display:flex;align-items:center;gap:10px;min-height:32px;font-size:15px;cursor:pointer"><input type="checkbox" checked="{{ x.checked }}" onChange="{{ x.toggle }}" style="width:18px;height:18px;margin:0;accent-color:#0D9488;cursor:pointer"></input><span>{{ x.label }}</span></label></sc-for>
+</div>
+</fieldset>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Leírás<textarea rows="6" value="{{ f.desc }}" onChange="{{ on.desc }}" maxLength="3000" placeholder="Mutassa be az ingatlant: elrendezés, környék, közlekedés." style="padding:12px 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1.5 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical;width:100%" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea><span style="align-self:flex-end;font-weight:500;color:#56605E">{{ descCount }}</span></label>
+</sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<label onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:200px;padding:28px;border-radius:18px;border:2px dashed {{ dropBorder }};background:{{ dropBg }};cursor:pointer;transition:border-color .2s, background .2s">
+<input type="file" accept="image/*" multiple="{{ true }}" onChange="{{ onFiles }}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></input>
+<span style="width:52px;height:52px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M4 15v3.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V15"></path></svg></span>
+<span style="font-size:17px;font-weight:600;color:#1F2423">Húzza ide a fotókat, vagy <span style="color:#0D9488;text-decoration:underline;text-underline-offset:3px">tallózzon</span></span>
+<span style="font-size:14px;color:#56605E">JPG vagy PNG. Feltöltés után húzással rendezheti őket, az első lesz a borítókép.</span>
+</label>
+<sc-if value="{{ hasPhotos }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4A5452">Fogja meg és húzza a fotókat a kívánt sorrendbe. <strong style="color:#1F2423">Az első, nagy kép lesz a hirdetés borítóképe</strong>: ezt látják először a keresőben és a hirdetéskártyán.</p>
+<ul aria-label="Fotók sorrendje" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));grid-auto-flow:dense;gap:12px">
+<sc-for list="{{ photoList }}" as="p" hint-placeholder-count="0"><li data-photo-id="{{ p.id }}" onPointerDown="{{ p.down }}" style="position:relative;grid-column:{{ p.span }};grid-row:{{ p.span }};aspect-ratio:4 / 3;border-radius:14px;overflow:hidden;border:{{ p.border }};background:linear-gradient(160deg,#EDF1F0 0%,#DCE3E2 100%);opacity:{{ p.opacity }};box-shadow:{{ p.shadow }};cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform">
+<div role="img" aria-label="{{ p.name }}" style="width:100%;height:100%;pointer-events:none;background-image:{{ p.bg }};background-size:cover;background-position:center"></div>
+<sc-if value="{{ p.cover }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:10px;top:10px;height:28px;padding:0 12px;border-radius:999px;background:#0D9488;color:#FFFFFF;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"></path></svg>Borítókép</span></sc-if>
+<sc-if value="{{ p.notCover }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position:absolute;left:8px;top:8px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:rgba(17,20,19,.72);color:#FFFFFF;font-size:13px;font-weight:700;display:grid;place-items:center">{{ p.num }}</span></sc-if>
+<div style="position:absolute;right:8px;top:8px;display:flex;gap:6px">
+<sc-if value="{{ p.notCover }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{ p.coverLabel }}" title="Legyen ez a borítókép" onClick="{{ p.makeCover }}" style="width:30px;height:30px;border:0;border-radius:999px;background:rgba(17,20,19,.72);color:#FFFFFF;cursor:pointer;display:grid;place-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"></path></svg></button></sc-if>
+<button type="button" aria-label="{{ p.removeLabel }}" title="Fotó törlése" onClick="{{ p.remove }}" style="width:30px;height:30px;border:0;border-radius:999px;background:rgba(17,20,19,.72);color:#FFFFFF;cursor:pointer;display:grid;place-items:center"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"></path></svg></button>
+</div>
+<div style="position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:6px">
+<button type="button" data-grip="" aria-label="Fogja meg és húzza az átrendezéshez" title="Húzza az átrendezéshez" style="width:30px;height:30px;border:0;border-radius:999px;background:rgba(17,20,19,.72);color:#FFFFFF;cursor:pointer;display:grid;place-items:center;cursor:grab;touch-action:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></button>
+</div>
+</li></sc-for>
+</ul>
+<p aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0">{{ photoAnnounce }}</p>
+</sc-if>
+</sc-if>
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:flex-start;gap:14px;padding:18px;border-radius:18px;border:1px solid #E1E6E5;background:#FFFFFF">
+<span style="flex:none;width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5l-13 13"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle></svg></span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:17px;font-weight:600;letter-spacing:-0.02em">{{ comTitle }}</span><span style="height:24px;padding:0 10px;border-radius:999px;background:rgba(13,148,136,.1);color:#0B6F66;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;display:inline-flex;align-items:center">{{ commission }}</span></span>
+<span style="font-size:15px;line-height:1.5;color:#4A5452;text-wrap:pretty">{{ comText }}</span>
+</div>
+</div>
+<sc-if value="{{ notAgent }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;border:1px solid {{ turboBorder }};background:{{ turboBg }};transition:border-color .2s, background .2s">
+<div style="display:flex;align-items:flex-start;gap:14px">
+<span style="flex:none;width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"></path></svg></span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<span id="hf-turbo-cim" style="font-size:17px;font-weight:600;letter-spacing:-0.02em">Turbó mód</span>
+<span id="hf-turbo-leiras" style="font-size:15px;line-height:1.5;color:#4A5452;text-wrap:pretty">Bekapcsolásával hozzájárul, hogy az eseti.net-en regisztrált ingatlanosok az Ön ingatlanát más ingatlanportálokon is hirdessék.</span>
+</div>
+<button type="button" role="switch" aria-checked="{{ turboAttr }}" aria-labelledby="hf-turbo-cim" aria-describedby="hf-turbo-leiras" onClick="{{ toggleTurbo }}" style="flex:none;position:relative;width:48px;height:28px;margin-top:8px;border:0;border-radius:999px;background:{{ turboTrack }};cursor:pointer;transition:background .2s"><span aria-hidden="true" style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(17,20,19,.25);transform:{{ turboKnob }};transition:transform .2s"></span></button>
+</div>
+<sc-if value="{{ turboOn }}" hint-placeholder-val="{{ false }}">
+<ul style="list-style:none;margin:0;padding:12px 14px;border-radius:12px;background:#FFFFFF;border:1px solid #E1E6E5;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;color:#1F2423">
+<li style="display:flex;align-items:flex-start;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Hirdetése az eseti.net mellett más oldalakon is megjelenhet.</li>
+<li style="display:flex;align-items:flex-start;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Csak az eseti.net-en regisztrált ingatlanosok hirdethetik.</li>
+<li style="display:flex;align-items:flex-start;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>A Turbó mód csak most állítható be, később nem módosítható.</li>
+</ul>
+</sc-if>
+</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Kapcsolattartó neve<input name="kapcsnev" defaultValue="{{ contactName }}" autoComplete="name" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Telefonszám<input name="kapcstel" type="tel" defaultValue="{{ contactPhone }}" autoComplete="tel" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+</div>
+<span style="margin-top:-8px;font-size:14px;color:#56605E">Elérhetőségét csak az előfizető ingatlanosok látják.</span>
+<label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4A5452;cursor:pointer"><input type="checkbox" checked="{{ f.consent }}" onChange="{{ on.consent }}" required="{{ req }}" style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#0D9488;cursor:pointer"></input><span>Kijelentem, hogy jogosult vagyok az ingatlan meghirdetésére, és elfogadom az <a href="#aszf" style="color:#0D9488;font-weight:600">ÁSZF-et</a>.</span></label>
+<label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4A5452;cursor:pointer"><input type="checkbox" checked="{{ f.noExclusive }}" onChange="{{ on.noExclusive }}" required="{{ req }}" style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#0D9488;cursor:pointer"></input><span>Kijelentem, hogy erre az ingatlanra nincs kizárólagos megállapodásom egyetlen ingatlanirodával vagy ingatlanossal sem. (Figyelmeztetés)</span></label>
+<sc-if value="{{ consentHint }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:12px 14px;border-radius:12px;background:{{ consentHintBg }};border:1px solid {{ consentHintBorder }};font-size:14px;line-height:1.5;color:{{ consentHintInk }}">A közzétételhez fogadja el az ÁSZF-et, és erősítse meg, hogy nincs kizárólagos megállapodása.</p></sc-if>
+<sc-if value="{{ mobilePreview }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:600;color:#4A5452">Előnézet</span>
+<dc-import name="ListingCard" listing="{{ preview }}" href="#" hint-size="100%,400px"></dc-import>
+</div>
+</sc-if>
+</sc-if>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid #EEF1F1">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back }}" style="height:48px;padding:0 22px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Vissza</button></sc-if>
+<span style="flex:1"></span>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button type="submit" style="height:48px;padding:0 28px;border:0;border-radius:999px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#1F2423">Tovább</button></sc-if>
+<sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}"><button type="submit" aria-disabled="{{ publishDisabled }}" style="height:52px;padding:0 28px;border:0;border-radius:999px;background:{{ publishBg }};color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:{{ publishCursor }}">Hirdetés közzététele</button></sc-if>
+</div>
+</form>
+<sc-if value="{{ sidePreview }}" hint-placeholder-val="{{ true }}">
+<aside aria-label="Előnézet" style="position:sticky;top:24px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#56605E">Előnézet</span>
+<dc-import name="ListingCard" listing="{{ preview }}" href="#" hint-size="100%,400px"></dc-import>
+<sc-if value="{{ hasLimit }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#4A5452">{{ limitLabel }}</span></sc-if>
+</aside>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</main>
+<footer id="kapcsolat" style="background:#F2F4F4;padding:48px clamp(20px,4vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px">
+<a href="Eseti Homepage.dc.html" style="display:flex;align-items:center;gap:10px;color:#1F2423;text-decoration:none"><img src="assets/eseti-logo-light.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none"></a>
+<nav aria-label="Lábléc" style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px">
+<a href="#aszf" style="color:#1F2423;text-decoration:none">ÁSZF</a>
+<a href="#adatvedelem" style="color:#1F2423;text-decoration:none">Adatvédelem</a>
+<a href="Kapcsolat.dc.html" style="color:#1F2423;text-decoration:none">Kapcsolat</a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:#4A5452">
+<span>© 2026 eseti.net</span>
+</div>
+</div>
+</footer>
+<dc-import name="LoginModal" hint-size="0px,0px"></dc-import>
+<dc-import name="SubscribeModal" hint-size="0px,0px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;testMode&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Teszt&quot;},&quot;previewAs&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;owner-maganszemely&quot;,&quot;owner-befekteto&quot;,&quot;agent&quot;,&quot;loggedOut&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'owner-maganszemely'|'owner-befekteto'|'agent'|'loggedOut'&quot;,&quot;section&quot;:&quot;Teszt&quot;}}">
+const KEY = 'eseti-auth', LKEY = 'eseti-listings', LIMIT = 5;
+const COUNTIES = ['Budapest','Bács-Kiskun','Baranya','Békés','Borsod-Abaúj-Zemplén','Csongrád-Csanád','Fejér','Győr-Moson-Sopron','Hajdú-Bihar','Heves','Jász-Nagykun-Szolnok','Komárom-Esztergom','Nógrád','Pest','Somogy','Szabolcs-Szatmár-Bereg','Tolna','Vas','Veszprém','Zala'];
+const DISTRICTS = ['I.','II.','III.','IV.','V.','VI.','VII.','VIII.','IX.','X.','XI.','XII.','XIII.','XIV.','XV.','XVI.','XVII.','XVIII.','XIX.','XX.','XXI.','XXII.','XXIII.'];
+const DEALS = [{ id: 'elado', label: 'Eladó' }, { id: 'kiado', label: 'Kiadó' }];
+const TYPES = [{ id: 'lakas', label: 'Lakás' }, { id: 'haz', label: 'Ház' }, { id: 'telek', label: 'Telek' }, { id: 'uzlet', label: 'Üzlethelyiség' }];
+const TYPE_NAMES = { lakas: 'lakás', haz: 'ház', telek: 'telek', uzlet: 'üzlethelyiség' };
+const STEPS = ['Alapadatok', 'Helyszín', 'Részletek', 'Fotók', 'Közzététel'];
+const SELECTS = [
+  { key: 'allapot', label: 'Állapot', types: ['lakas', 'haz', 'uzlet'], options: ['új építésű', 'újszerű', 'felújított', 'jó állapotú', 'közepes állapotú', 'felújítandó'] },
+  { key: 'futes', label: 'Fűtés', types: ['lakas', 'haz', 'uzlet'], options: ['gáz (cirkó)', 'gáz (konvektor)', 'távfűtés', 'elektromos', 'hőszivattyú', 'padlófűtés', 'vegyes tüzelésű'] },
+  { key: 'epitoanyag', label: 'Építőanyag', types: ['lakas', 'haz'], options: ['tégla', 'panel', 'könnyűszerkezetes', 'kő', 'fa', 'csúsztatott zsalu'] },
+  { key: 'emelet', label: 'Emelet', types: ['lakas', 'uzlet'], options: ['földszint', 'magasföldszint', '1.', '2.', '3.', '4.', '5.', '6.', '7.', '8.', '9.', '10. vagy feljebb'] },
+  { key: 'telektipus', label: 'Telek típusa', types: ['telek'], options: ['belterületi lakóövezeti', 'külterületi', 'üdülőtelek', 'mezőgazdasági', 'ipari'] }
+];
+const EXTRAS_BUILD = ['erkély', 'terasz', 'lift', 'klíma', 'parkolóhely', 'garázs', 'tároló', 'pince', 'bútorozott', 'gépesített'];
+const EXTRAS_PLOT = ['víz', 'gáz', 'villany', 'csatorna', 'kerítés'];
+const MINE_SEED_COUNT = 3;
+const fmt = (v) => v ? String(v).replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const readJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const EMPTY = { deal: 'elado', type: 'lakas', price: '', area: '', plot: '', rooms: 0, megye: '', kerulet: '', city: '', street: '', door: '', adv: {}, year: '', extras: [], desc: '', coopFee: '', photos: [], consent: false, noExclusive: false, turbo: false };
+const PREVIEW = { 'owner-maganszemely': { role: 'owner', sub: 'maganszemely' }, 'owner-befekteto': { role: 'owner', sub: 'befekteto' }, agent: { role: 'agent', sub: 'onallo' } };
+
+class Component extends DCLogic {
+  state = { auth: null, count: 0, mobile: false, step: 0, done: false, drag: false, f: { ...EMPTY } };
+
+  componentDidMount() {
+    this.sync = () => { const au = readJSON(KEY); this.setState({ auth: au, count: window.EsetiStore && au ? window.EsetiStore.byOwner(au.email).length : 0 }); };
+    this.sync();
+    window.addEventListener('eseti-auth-change', this.sync); window.addEventListener('storage', this.sync);
+    this.mq = window.matchMedia('(max-width: 899px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches });
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('eseti-auth-change', this.sync); window.removeEventListener('storage', this.sync);
+    this.mq && this.mq.removeEventListener('change', this.onMq);
+    this.state.f.photos.forEach((p) => URL.revokeObjectURL(p.url));
+  }
+  set(p) { this.setState((st) => ({ f: { ...st.f, ...p } })); }
+  photoDown(e, id) {
+    if (e.button > 0) return;
+    const t = e.target;
+    const onGrip = t && t.closest && t.closest('[data-grip]');
+    if (!onGrip && t && t.closest && t.closest('button')) return;
+    if (e.pointerType !== 'mouse' && !onGrip) return;
+    e.preventDefault();
+    const tile0 = e.currentTarget, grid = tile0.parentElement, key = String(id);
+    const r0 = tile0.getBoundingClientRect();
+    const offX = (e.clientX - r0.left) / r0.width, offY = (e.clientY - r0.top) / r0.height;
+    let lastX = e.clientX, lastY = e.clientY, raf = 0;
+    const tiles = () => [...grid.querySelectorAll('[data-photo-id]')];
+    const rects = () => { const m = {}; tiles().forEach((el) => { if (el.dataset.photoId !== key) m[el.dataset.photoId] = el.getBoundingClientRect(); }); return m; };
+    const place = () => {
+      tiles().forEach((el) => {
+        if (el.dataset.photoId === key) {
+          el.style.transition = 'box-shadow .2s ease';
+          el.style.transform = 'none';
+          const b = el.getBoundingClientRect();
+          el.style.transform = `translate(${lastX - offX * b.width - b.left}px, ${lastY - offY * b.height - b.top}px) scale(1.05) rotate(1.5deg)`;
+          el.style.zIndex = '30'; el.style.cursor = 'grabbing';
+          el.style.boxShadow = '0 28px 60px -16px rgba(17,20,19,.5), 0 0 0 2px #0D9488';
+        } else if (el.dataset.lifted) {
+          el.style.zIndex = ''; el.style.boxShadow = ''; el.style.cursor = ''; delete el.dataset.lifted;
+        }
+      });
+      const me = grid.querySelector(`[data-photo-id="${key}"]`); if (me) me.dataset.lifted = '1';
+    };
+    const flip = (before) => {
+      tiles().forEach((el) => {
+        const k = el.dataset.photoId; if (k === key || !before[k]) return;
+        const r = el.getBoundingClientRect(), dx = before[k].left - r.left, dy = before[k].top - r.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        el.style.transition = 'none'; el.style.transform = `translate(${dx}px, ${dy}px)`;
+        requestAnimationFrame(() => { el.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; });
+      });
+    };
+    document.body.style.cursor = 'grabbing';
+    this.setState({ dragPhoto: id });
+    place();
+    const move = (ev) => {
+      lastX = ev.clientX; lastY = ev.clientY;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const me = grid.querySelector(`[data-photo-id="${key}"]`);
+        let target = null;
+        tiles().forEach((el) => { if (el !== me) { const r = el.getBoundingClientRect(); if (lastX >= r.left && lastX <= r.right && lastY >= r.top && lastY <= r.bottom) target = el.dataset.photoId; } });
+        if (target) {
+          const list = [...this.state.f.photos];
+          const from = list.findIndex((x) => String(x.id) === key), to = list.findIndex((x) => String(x.id) === target);
+          if (from >= 0 && to >= 0 && from !== to) {
+            const before = rects();
+            const [it] = list.splice(from, 1); list.splice(to, 0, it);
+            this.set({ photos: list });
+            requestAnimationFrame(() => { flip(before); place(); });
+            return;
+          }
+        }
+        place();
+      });
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      cancelAnimationFrame(raf); document.body.style.cursor = '';
+      const me = grid.querySelector(`[data-photo-id="${key}"]`);
+      if (me) {
+        me.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease';
+        me.style.transform = ''; me.style.boxShadow = ''; me.style.cursor = '';
+        setTimeout(() => { me.style.zIndex = ''; me.style.transition = ''; delete me.dataset.lifted; }, 300);
+      }
+      const i = this.state.f.photos.findIndex((x) => x.id === id);
+      this.setState({ dragPhoto: null, photoAnnounce: i === 0 ? 'A fotó lett a borítókép.' : `A fotó új helye: ${i + 1}.` });
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  }
+  photoShift(id, d) {
+    const list = [...this.state.f.photos], i = list.findIndex((x) => x.id === id), j = i + d;
+    if (i < 0 || j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    this.set({ photos: list });
+    this.setState({ photoAnnounce: j === 0 ? 'A fotó lett a borítókép.' : `A fotó új helye: ${j + 1}.` });
+  }
+
+  addFiles(list) {
+    const files = Array.from(list || []).filter((f) => /^image\//.test(f.type));
+    if (!files.length) return;
+    this.set({ photos: [...this.state.f.photos, ...files.map((file, i) => ({ id: Date.now() + '-' + i, name: file.name, url: URL.createObjectURL(file), file }))] });
+  }
+  draftRecord(contact) {
+    const f = this.state.f, a = this.state.auth || {};
+    return {
+      ownerEmail: a.email || '', ownerName: (contact && contact.name) || (a.name && a.name[0] !== '[' ? a.name : ''), ownerPhone: (contact && contact.phone) || (a.phone && a.phone[0] !== '[' ? a.phone : ''), ownerSub: a.sub || 'maganszemely', ownerRole: a.role || 'owner',
+      deal: f.deal, type: f.type, price: f.price, area: f.type === 'telek' ? '' : f.area, plot: f.plot, rooms: f.rooms, megye: f.megye, kerulet: f.kerulet, city: f.city, street: f.street, door: f.door,
+      adv: { ...f.adv }, year: f.year, extras: [...f.extras], desc: f.desc, turbo: a.role === 'agent' ? false : !!f.turbo, coopFee: a.role === 'agent' ? f.coopFee : '', photoCount: f.photos.length
+    };
+  }
+  previewListing() {
+    const S = window.EsetiStore, r = this.draftRecord();
+    const c = S ? S.card({ ...r, id: 'uj', ownerEmail: r.ownerEmail || 'x' }) : { id: 'uj' };
+    return { ...c, coverUrl: this.state.f.photos[0] ? this.state.f.photos[0].url : '' };
+  }
+  publish(contact) {
+    const S = window.EsetiStore; if (!S) return;
+    const rec = S.add(this.draftRecord(contact));
+    const photos = this.state.f.photos;
+    S.savePhotoFiles(rec.id, photos.map((p) => ({ file: p.file }))).then(() => window.dispatchEvent(new CustomEvent(S.EVT)));
+    this.setState({ done: true, count: S.byOwner(rec.ownerEmail).length });
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+  renderVals() {
+    const s = this.state, f = s.f, pv = this.props.previewAs || 'auto', test = this.props.testMode ?? false;
+    const a = pv === 'loggedOut' ? null : (PREVIEW[pv] || s.auth);
+    const owner = a && a.role === 'owner', poster = !!a && (owner || a.role === 'agent'), limited = owner && a.sub === 'maganszemely';
+    const atLimit = limited && s.count >= LIMIT;
+    const telek = f.type === 'telek';
+    const last = s.step === STEPS.length - 1;
+    const on = {};
+    ['price', 'area', 'plot', 'year', 'coopFee'].forEach((k) => { on[k] = (e) => this.set({ [k]: k === 'year' ? e.target.value.replace(/\D/g, '').slice(0, 4) : fmt(e.target.value) }); });
+    ['city', 'street', 'door', 'desc', 'kerulet'].forEach((k) => { on[k] = (e) => this.set({ [k]: e.target.value }); });
+    on.megye = (e) => this.set({ megye: e.target.value, kerulet: '' });
+    on.consent = (e) => this.set({ consent: e.target.checked });
+    on.noExclusive = (e) => this.set({ noExclusive: e.target.checked });
+    const sel = (act) => act ? { bg: '#1F2423', ink: '#FFFFFF', border: '#1F2423' } : { bg: '#FFFFFF', ink: '#1F2423', border: '#DCE2E1' };
+    return {
+      showNav: !s.mobile, testMode: test, req: !test,
+      gateLoggedOut: !a, gateAgent: !!a && !poster, gateLimit: owner && atLimit && !s.done,
+      showDone: poster && s.done, canAddAnother: !(limited && s.count >= LIMIT),
+      showWizard: poster && !atLimit && !s.done, showBatchHint: owner && a.sub === 'befekteto' && !s.done && s.step === 0,
+      hasLimit: limited, limitLabel: `Magánszemélyként ez a(z) ${s.count + 1}. hirdetése lesz az 5-ből.`,
+      cols: s.mobile ? 'minmax(0,1fr)' : 'minmax(0,1.5fr) minmax(280px,0.75fr)',
+      sidePreview: !s.mobile, mobilePreview: s.mobile,
+      stepper: STEPS.map((label, i) => { const cur = i === s.step, past = i < s.step; return { label, num: past ? '✓' : String(i + 1), current: cur ? 'step' : undefined, bar: i <= s.step ? '#0D9488' : '#E1E6E5', ink: cur ? '#1F2423' : (past ? '#0B6F66' : '#56605E'), dotBg: i <= s.step ? '#0D9488' : '#F2F4F4', dotInk: i <= s.step ? '#FFFFFF' : '#4A5452', labelDisplay: s.mobile && !cur ? 'none' : 'inline', go: () => { if (test || i < s.step) this.setState({ step: i }); } }; }),
+      stepTitle: STEPS[s.step],
+      s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4,
+      f, on,
+      deals: DEALS.map((d) => { const act = f.deal === d.id; return { label: d.label, checked: act ? 'true' : 'false', bg: act ? '#FFFFFF' : 'transparent', ink: act ? '#111413' : '#4A5452', shadow: act ? '0 1px 3px rgba(17,20,19,.12)' : 'none', select: () => this.set({ deal: d.id }) }; }),
+      types: TYPES.map((t) => { const act = f.type === t.id; return { label: t.label, checked: act ? 'true' : 'false', ...sel(act), select: () => this.set({ type: t.id, adv: {}, extras: [] }) }; }),
+      priceLabel: f.deal === 'kiado' ? 'Bérleti díj (Ft/hó)' : 'Ár (Ft)',
+      showArea: !telek, showPlot: telek || f.type === 'haz', plotReq: !test && telek, showRooms: f.type === 'lakas' || f.type === 'haz',
+      rooms: [1, 2, 3, 4, 5, 6].map((n, i) => { const act = f.rooms === n, c = act ? { bg: '#0D9488', ink: '#FFFFFF' } : { bg: '#FFFFFF', ink: '#1F2423' }; return { label: n === 6 ? '6+' : String(n), pressed: act ? 'true' : 'false', ...c, divider: i ? '1px solid #DCE2E1' : '0', select: () => this.set({ rooms: act ? 0 : n }) }; }),
+      counties: COUNTIES, districts: DISTRICTS,
+      showKerulet: f.megye === 'Budapest', showCity: f.megye !== 'Budapest',
+      detailSelects: SELECTS.filter((x) => x.types.includes(f.type)).map((x) => ({ label: x.label, options: x.options, value: f.adv[x.key] || '', onChange: (e) => this.set({ adv: { ...f.adv, [x.key]: e.target.value } }) })),
+      showYear: !telek,
+      extras: (telek ? EXTRAS_PLOT : EXTRAS_BUILD).map((x) => { const act = f.extras.includes(x); return { label: cap(x), checked: act, toggle: () => this.set({ extras: act ? f.extras.filter((y) => y !== x) : [...f.extras, x] }) }; }),
+      descCount: `${f.desc.length} / 3000`,
+      dropBorder: s.drag ? '#0D9488' : '#D3DAD9', dropBg: s.drag ? 'rgba(13,148,136,.06)' : '#FFFFFF',
+      onDragOver: (e) => { e.preventDefault(); if (!s.drag) this.setState({ drag: true }); },
+      onDragLeave: () => this.setState({ drag: false }),
+      onDrop: (e) => { e.preventDefault(); this.setState({ drag: false }); this.addFiles(e.dataTransfer && e.dataTransfer.files); },
+      onFiles: (e) => { this.addFiles(e.target.files); e.target.value = ''; },
+      hasPhotos: f.photos.length > 0,
+      photoAnnounce: this.state.photoAnnounce || '',
+      photoList: f.photos.map((p, i, all) => ({
+        id: String(p.id), name: p.name, bg: p.url ? `url("${p.url}")` : 'none',
+        cover: i === 0, notCover: i !== 0, num: String(i + 1), span: i === 0 ? 'span 2' : 'auto',
+        border: i === 0 ? '3px solid #0D9488' : '1px solid #E1E6E5',
+        opacity: '1',
+        shadow: 'none',
+        canLeft: i > 0, canRight: i < all.length - 1,
+        leftLabel: `${p.name} előrébb`, rightLabel: `${p.name} hátrébb`,
+        coverLabel: `${p.name} legyen a borítókép`, removeLabel: `Fotó törlése: ${p.name}`,
+        down: (e) => this.photoDown(e, p.id), left: () => this.photoShift(p.id, -1), right: () => this.photoShift(p.id, 1),
+        makeCover: () => this.set({ photos: [p, ...all.filter((x) => x.id !== p.id)] }),
+        remove: () => { URL.revokeObjectURL(p.url); this.set({ photos: f.photos.filter((x) => x.id !== p.id) }); }
+      })),
+      contactName: a && a.name && a.name[0] !== '[' ? a.name : '', contactPhone: a && a.phone && a.phone[0] !== '[' ? a.phone : '',
+      preview: this.previewListing(),
+      commission: a && a.role === 'agent' ? (f.coopFee ? f.coopFee + ' Ft' : '[ÖSSZEG] Ft') : (f.deal === 'kiado' ? '1 havi bérleti díj' : (a && a.sub === 'befekteto' ? '2% + ÁFA' : '3% + ÁFA')),
+      notAgent: !(a && a.role === 'agent'), isAgentPoster: !!(a && a.role === 'agent'),
+      comTitle: a && a.role === 'agent' ? 'Együttműködési díj' : 'Jutalék',
+      comText: a && a.role === 'agent' ? `Sikeres eladás vagy bérbeadás esetén ${f.coopFee ? f.coopFee + ' Ft' : 'a megadott összeget'} adja át a vevőt vagy bérlőt hozó ingatlanosnak. Az összeget később, a hirdetés szerkesztésekor is módosíthatja.` : `A hirdetési ár a ${f.deal === 'kiado' ? '1 havi bérleti díj' : (a && a.sub === 'befekteto' ? '2% + ÁFA' : '3% + ÁFA')} fix jutalékot is tartalmazza. A jutalékot csak sikeres mutatás esetén, az Önt felkereső ingatlanos eseti szerződését aláírva kell megfizetnie.`,
+      ...(() => {
+        const inv = !!a && a.sub === 'befekteto', rent = f.deal === 'kiado', rate = inv ? 0.02 : 0.03;
+        const p = parseInt(String(f.price || '').replace(/\D/g, ''), 10) || 0;
+        const fmt = (n) => Math.round(n).toLocaleString('hu-HU').replace(/\u00a0|,/g, ' ') + ' Ft';
+        const row = (k, v, strong) => ({ k, v, border: strong ? '1px solid #D3DAD9' : '0', weight: strong ? '700' : '500', size: strong ? '17px' : '15px', labelInk: strong ? '#1F2423' : '#4A5452' });
+        const net = rent ? p : p * rate, vat = rent ? 0 : net * 0.27, gross = net + vat;
+        const rows = rent
+          ? [row('Havi bérleti díj', fmt(p)), row('Jutalék (1 havi bérleti díj)', fmt(net), true)]
+          : [row('Irányár', fmt(p)), row(`Jutalék (${inv ? '2' : '3'}%, nettó)`, fmt(net)), row('ÁFA (27%)', fmt(vat)), row('Fizetendő jutalék', fmt(gross), true), row('Önnek marad', fmt(p - gross))];
+        return {
+          calcEmpty: p === 0, calcHas: p > 0, calcRows: rows,
+          calcRoleTag: inv ? 'Befektető · 2% + ÁFA' : 'Magánszemély · 3% + ÁFA',
+          calcNote: rent ? 'Bérbeadásnál a jutalék mindig 1 havi bérleti díj, magánszemélynek és befektetőnek egyaránt.' : (inv ? 'Befektetői fiókkal a jutalék 2% + ÁFA. Magánszemélyként 3% + ÁFA lenne.' : 'Magánszemélyként a jutalék 3% + ÁFA. Befektetői (céges) fiókkal 2% + ÁFA.') + ' Csak akkor fizet, ha az ingatlanos által bemutatott vevő megveszi az ingatlant. Ezt egy rövid eseti szerződés rögzíti, kizárólagosság nélkül.'
+        };
+      })(),
+      turboOn: f.turbo, turboAttr: f.turbo ? 'true' : 'false', toggleTurbo: () => this.set({ turbo: !f.turbo }),
+      turboTrack: f.turbo ? '#0D9488' : '#D3DAD9', turboKnob: f.turbo ? 'translateX(20px)' : 'none',
+      turboBorder: f.turbo ? '#0D9488' : '#E1E6E5', turboBg: f.turbo ? 'rgba(13,148,136,.06)' : '#FFFFFF',
+      canBack: s.step > 0, back: () => this.setState({ step: s.step - 1 }),
+      notLast: !last, isLast: last,
+      publishDisabled: f.consent && f.noExclusive ? 'false' : 'true', publishBg: f.consent && f.noExclusive ? '#0D9488' : '#A6B0AE', publishCursor: f.consent && f.noExclusive ? 'pointer' : 'not-allowed',
+      consentHint: !(f.consent && f.noExclusive), consentHintBg: s.consentTried ? '#FFF5F5' : '#F2F4F4', consentHintBorder: s.consentTried ? '#F3C4C4' : '#E1E6E5', consentHintInk: s.consentTried ? '#8A2424' : '#4A5452',
+      onNext: (e) => { e.preventDefault(); if (last && !(f.consent && f.noExclusive)) { this.setState({ consentTried: true }); return; } if (!test && !e.currentTarget.reportValidity()) return; if (last) { let d = {}; try { d = Object.fromEntries(new FormData(e.currentTarget)); } catch (err) {} this.publish({ name: (d.kapcsnev || '').trim(), phone: (d.kapcstel || '').trim() }); } else { this.setState({ step: s.step + 1 }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) {} } },
+      reset: () => this.setState({ done: false, step: 0, consentTried: false, f: { ...EMPTY } })
+    };
+  }
+}
+</script>
+</body>
+</html>

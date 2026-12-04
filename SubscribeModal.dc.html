@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Közös – Előfizetés ablak (minden oldal) – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ onBackdrop }}" style="position:fixed;inset:0;z-index:210;background:rgba(17,20,19,.55);display:flex;align-items:center;justify-content:center;padding:{{ pad }};font-family:'Onest',system-ui,sans-serif;color:#1F2423">
+<div role="dialog" aria-modal="true" aria-labelledby="sm-cim" style="width:100%;max-width:{{ maxW }};max-height:{{ dlgMaxH }};height:{{ dlgH }};overflow:auto;border-radius:{{ dlgR }};background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.5);padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:12px">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Vissza" onClick="{{ back }}" style="flex:none;width:40px;height:40px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L3 8l6 6"></path></svg></button></sc-if>
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6F66">{{ eyebrow }}</span>
+<button type="button" aria-label="Bezárás" onClick="{{ close }}" style="margin-left:auto;flex:none;width:40px;height:40px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+</div>
+<sc-if value="{{ showHeading }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 id="sm-cim" style="margin:0;font-size:clamp(28px,3.2vw,38px);line-height:1.05;font-weight:700;letter-spacing:-0.03em">{{ title }}</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#4A5452">{{ subtitle }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ true }}"><dc-import name="AgentPricing" compact="{{ true }}" selected="{{ planId }}" on-select="{{ pickPlan }}" hint-size="100%,520px"></dc-import></sc-if>
+<sc-if value="{{ isCard }}" hint-placeholder-val="{{ false }}"><dc-import name="StripeCardForm" plan-name="{{ planName }}" price="{{ planPrice }}" note="{{ planNote }}" test-mode="{{ testMode }}" on-success="{{ paid }}" hint-size="100%,420px"></dc-import></sc-if>
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:24px 0">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+<h2 id="sm-cim" style="margin:0;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-0.03em">Előfizetése aktív</h2>
+<p style="margin:0;max-width:400px;font-size:16px;line-height:1.5;color:#4A5452">{{ doneText }}</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<a href="Ingatlanok.dc.html" style="height:48px;padding:0 28px;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#0B7A70;color:#FFFFFF">Ingatlanok böngészése →</a>
+<button type="button" onClick="{{ close }}" style="height:48px;padding:0 24px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer">Bezárás</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:860},&quot;testMode&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;previewOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const KEY = 'eseti-auth';
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+class Component extends DCLogic {
+  state = { open: !!this.props.previewOpen, step: 'plan', plan: null, last4: '', mobile: false };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)'); this.onMq = () => this.setState({ mobile: this.mq.matches }); this.onMq(); this.mq.addEventListener('change', this.onMq);
+    this.onDoc = (e) => {
+      const a = e.target && e.target.closest && e.target.closest('a[href="#elofizetes-aktivalas"]');
+      if (!a) return;
+      e.preventDefault();
+      this.setState({ open: true, step: 'plan', plan: null });
+    };
+    document.addEventListener('click', this.onDoc, true);
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.open) this.setState({ open: false }); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { this.mq && this.mq.removeEventListener('change', this.onMq); document.removeEventListener('click', this.onDoc, true); window.removeEventListener('keydown', this.onKey); if (this._lastOpen) document.body.style.overflow = ''; }
+  componentDidUpdate() { if (this._lastOpen !== this.state.open) { if (this.state.open || this._lastOpen) document.body.style.overflow = this.state.open ? 'hidden' : ''; this._lastOpen = this.state.open; } }
+  renderVals() {
+    const s = this.state, m = s.mobile, card = s.step === 'card';
+    const T = { plan: ['Előfizetés aktiválása', 'Válasszon csomagot. A tulajdonosok elérhetőségét az aktiválás után azonnal látja.'], card: ['Kártyaadatok', s.plan ? `${s.plan.name} csomag · ${s.plan.price}` : ''] }[s.step] || ['', ''];
+    return {
+      open: s.open, testMode: this.props.testMode ?? false,
+      pad: m ? '0' : '16px', dlgR: m ? '0' : '24px', dlgH: m ? '100%' : 'auto', dlgMaxH: m ? '100%' : '92vh', maxW: card ? '560px' : '1040px',
+      onBackdrop: (e) => { if (e.target === e.currentTarget) this.setState({ open: false }); },
+      close: () => this.setState({ open: false }),
+      canBack: card, back: () => this.setState({ step: 'plan' }),
+      eyebrow: card ? '2. lépés / 2 · Fizetés' : (s.step === 'done' ? 'Kész' : '1. lépés / 2 · Csomag'),
+      showHeading: s.step !== 'done', title: T[0], subtitle: T[1],
+      isPlan: s.step === 'plan', isCard: card, isDone: s.step === 'done',
+      planId: s.plan ? s.plan.id : '', planName: s.plan ? `${s.plan.name} csomag` : '', planPrice: s.plan ? (s.plan.promo ? 'Első 6 hónap: 0 Ft' : s.plan.price) : '', planNote: s.plan ? (s.plan.promo ? `Ma nem terheljük kártyáját. Az első 6 hónap ingyenes, utána ${s.plan.price}. Bármikor lemondható.` : `Automatikusan megújul, bármikor lemondható. Az első terhelés ma történik.`) : '',
+      pickPlan: (plan) => this.setState({ plan, step: 'card' }),
+      paid: ({ last4 }) => {
+        const a = read();
+        if (a) { a.subscription = 'active'; a.plan = s.plan; a.cardLast4 = last4; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} window.dispatchEvent(new CustomEvent('eseti-auth-change')); }
+        this.setState({ step: 'done', last4 });
+      },
+      doneText: `${s.plan && s.plan.promo ? 'Az első 6 hónap ingyenes, utána a' : 'A'} •••• ${s.last4} végű kártyát terheljük. Mostantól látja a tulajdonosok pontos címét és elérhetőségét.`
+    };
+  }
+}
+</script>
+</body>
+</html>

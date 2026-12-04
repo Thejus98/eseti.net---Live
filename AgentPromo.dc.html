@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Ingatlanosoknak – Promó kártya (6 hónap ingyen) – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<section aria-labelledby="promo-cim" style="font-family:'Onest',system-ui,sans-serif;padding:0 {{ sidePad }}">
+<div style="position:relative;overflow:hidden;max-width:{{ maxW }};margin:0 auto;border-radius:24px;background-color:#111413;background-image:radial-gradient(50% 80% at 88% 10%, rgba(17,207,190,.28), transparent 70%), radial-gradient(40% 70% at 0% 100%, rgba(13,148,136,.18), transparent 70%);color:#FFFFFF;box-shadow:0 0 0 1px rgba(17,20,19,.06), 0 30px 80px -24px rgba(17,20,19,.45), 0 48px 100px -48px rgba(17,20,19,.3);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,64px);align-items:center;padding:clamp(32px,5vw,64px)">
+<span aria-hidden="true" style="position:absolute;right:-6%;top:50%;transform:translateY(-50%);font-size:clamp(220px,32vw,460px);line-height:.8;font-weight:800;letter-spacing:-0.06em;color:transparent;-webkit-text-stroke:1px rgba(17,207,190,.16);pointer-events:none;user-select:none">6</span>
+<div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:20px">
+<h2 id="promo-cim" style="margin:0;font-size:clamp(40px,5.6vw,80px);line-height:.98;font-weight:700;letter-spacing:-0.04em;text-wrap:balance">Az első <span style="color:#11CFBE">6 hónap</span> ingyenes.</h2>
+<p style="margin:0;max-width:520px;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#A6B0AE;text-wrap:pretty">Regisztráljon most, és fél évig díj nélkül éri el a tulajdonosok pontos címét és elérhetőségét. Utána {{ fromPrice }}-tól, bármikor lemondható.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:4px">
+<a href="#regisztracio-ingatlanos" style="height:52px;padding:0 28px;border-radius:999px;background:#FFFFFF;color:#111413;font-size:16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;box-shadow:0 12px 28px -12px rgba(0,0,0,.55);transition:transform .2s ease" style-hover="transform:translateY(-1px);background:#F2F4F4;color:#111413">Regisztrálok ingatlanosként →</a>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#A6B0AE"><svg width="14" height="16" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1.5"></rect><path d="M3.5 6V4a2.5 2.5 0 015 0v2"></path></svg>Ma nem terheljük kártyáját</span>
+</div>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2.4vw,28px);border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px)">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<span style="font-size:14px;font-weight:600;color:#F2F4F4">Az ajánlat vége</span>
+<span style="font-size:14px;font-weight:600;color:#11CFBE">{{ endLabel }}</span>
+</div>
+<sc-if value="{{ running }}" hint-placeholder-val="{{ true }}">
+<div role="timer" aria-label="{{ timerAria }}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<sc-for list="{{ units }}" as="u" hint-placeholder-count="3">
+<div aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:14px;background:#111413;border:1px solid rgba(255,255,255,.08)">
+<span style="font-size:clamp(34px,4vw,52px);line-height:1;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ u.value }}</span>
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A6B0AE">{{ u.label }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ ended }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:16px;border-radius:14px;background:#111413;font-size:16px;font-weight:600">Az ajánlat lejárt.</p></sc-if>
+<ul style="list-style:none;margin:0;padding:4px 0 0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ points }}" as="pt" hint-placeholder-count="3"><li style="display:flex;align-items:center;gap:10px;font-size:15px;color:#F2F4F4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>{{ pt }}</li></sc-for>
+</ul>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:560},&quot;promoEnd&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2027-06-30&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Bevezető ajánlat&quot;},&quot;fromPrice&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;9 900 Ft / hó + ÁFA&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Bevezető ajánlat&quot;}}">
+const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+const MONTHS = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
+class Component extends DCLogic {
+  state = { now: Date.now() };
+  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 30000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const iso = this.props.promoEnd || '2027-06-30';
+    const end = new Date(iso + 'T23:59:59');
+    const left = Math.max(0, end.getTime() - this.state.now);
+    const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60;
+    const endLabel = isNaN(end) ? iso : `${end.getFullYear()}. ${MONTHS[end.getMonth()]} ${end.getDate()}.`;
+    const aligned = this.props.aligned ?? false;
+    return {
+      sidePad: aligned ? 'clamp(20px,4vw,48px)' : 'clamp(12px,2vw,24px)', maxW: aligned ? '1200px' : '1320px',
+      endLabel, running: left > 0, ended: left <= 0,
+      timerAria: `Az ajánlatból hátralévő idő: ${d} nap, ${h} óra, ${m} perc`,
+      units: [[String(d), 'nap'], [pad(h), 'óra'], [pad(m), 'perc']].map(([value, label]) => ({ value, label })),
+      fromPrice: this.props.fromPrice || '9 900 Ft / hó + ÁFA',
+      points: ['Teljes hozzáférés, korlátozás nélkül', 'Havi, 3 vagy 6 hónapos csomag', 'Bármikor lemondható']
+    };
+  }
+}
+</script>
+</body>
+</html>

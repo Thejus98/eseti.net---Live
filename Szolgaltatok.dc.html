@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Szolgáltatók – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:420px){[data-eseti-logo]{height:34px !important}}[data-eseti-hero]{display:flex;flex-direction:column;min-height:460px}[data-eseti-hero-body]{flex:1 1 auto;justify-content:center;width:100%;box-sizing:border-box}@media (max-width:767px){[data-eseti-hero]{min-height:360px}}@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}[data-eseti-cta]{padding:0 14px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=radio]:focus-visible,[role=menuitem]:focus-visible,[role=tab]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}@media (max-width:420px){[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}[data-eseti-cta]{padding:0 12px !important;font-size:13px !important}[data-eseti-word]{font-size:16px !important}}body{margin:0;background:#FFFFFF;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0D9488}a:hover{color:#0B7A70}*{box-sizing:border-box}@keyframes eseti-pulse{0%,100%{opacity:1}50%{opacity:.55}}</style>
+</helmet>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;background:#FFFFFF;min-height:100vh;display:flex;flex-direction:column">
+<section data-eseti-hero="" data-screen-label="Szolgáltatók intro" style="isolation:isolate;position:relative;background-color:#111413;background-image:radial-gradient(55% 90% at 78% 0%, rgba(17,207,190,.18), transparent 70%), radial-gradient(45% 80% at 0% 100%, rgba(13,148,136,.12), transparent 70%);color:#FFFFFF;box-shadow:0 18px 40px -18px rgba(17,20,19,.45)">
+<dc-import name="HeroShader" hint-size="0px,0px"></dc-import>
+<header data-eseti-hdr="" style="position:relative;z-index:10;display:flex;align-items:center;gap:24px;padding:24px clamp(20px,3vw,32px)">
+<a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none">
+<img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none">
+</a>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav data-eseti-nav="" aria-label="Fő navigáció" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;white-space:nowrap;background:linear-gradient(145deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 45%, rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(255,255,255,.06), 0 16px 40px -18px rgba(0,0,0,.55)">
+<a href="Ingatlanok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanok</a>
+<a href="Tulajdonosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Tulajdonosoknak</a>
+<a href="Ingatlanosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanosoknak</a>
+<a href="Szolgaltatok.dc.html" aria-current="page" style="color:#FFFFFF;background:rgba(255,255,255,.1);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px">Szolgáltatók</a>
+<a href="Kapcsolat.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Kapcsolat</a>
+</nav>
+</sc-if>
+<div data-eseti-right="" style="margin-left:auto;display:flex;align-items:center;gap:12px">
+<dc-import name="MobileNav" current="Szolgaltatok.dc.html" hint-size="0px,36px"></dc-import>
+<dc-import name="AccountMenu" hint-size="80px,36px"></dc-import>
+</div>
+</header>
+<div data-eseti-hero-body="" style="max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(20px,3vw,32px) clamp(88px,10vw,128px);display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-size:clamp(40px,5.5vw,76px);line-height:1;font-weight:700;letter-spacing:-0.04em">Szolgáltatók</h1>
+<p style="margin:0;max-width:560px;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#A6B0AE;text-wrap:pretty">Ügyvédek, energetikai tanúsítók, értékbecslők, hitelügyintézők, villamosbiztonsági felülvizsgálók és költöztetők megyénként, egy helyen.</p>
+</div>
+</section>
+<main style="flex:1;position:relative;z-index:2">
+<div style="max-width:1320px;margin:clamp(-64px,-6vw,-48px) auto 0;padding:0 clamp(12px,2vw,24px)">
+<div id="kereso" ref="{{ panelRef }}">
+<dc-import name="ProviderSearch" variant="panel" value="{{ applied }}" on-search="{{ onSearch }}" on-change="{{ onDraft }}" result-count="{{ draftCount }}" hint-size="100%,190px"></dc-import>
+</div>
+</div>
+<sc-if value="{{ showBarSlot }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="{{ barHidden }}" style="position:fixed;top:12px;left:50%;z-index:60;width:min(760px,calc(100% - 32px));transform:{{ barTransform }};opacity:{{ barOpacity }};pointer-events:{{ barPe }};transition:transform .25s ease, opacity .25s ease">
+<dc-import name="ProviderSearch" variant="bar" value="{{ applied }}" on-search="{{ onSearch }}" hint-size="100%,66px"></dc-import>
+</div>
+</sc-if>
+<section data-screen-label="Kategóriák" aria-labelledby="kat-cim" style="max-width:1320px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(12px,2vw,24px) 0;display:flex;flex-direction:column;gap:20px">
+<h2 id="kat-cim" style="margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-0.03em">Kire van szüksége?</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px">
+<button type="button" aria-pressed="{{ cc.ugyved.pressed }}" onClick="{{ cc.ugyved.select }}" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:{{ cc.ugyved.bg }};border:1px solid {{ cc.ugyved.border }};font-family:'Onest',sans-serif;color:#1F2423;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35)">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M6 7l-3 7a3 3 0 006 0zM18 7l-3 7a3 3 0 006 0z"></path></svg></span>
+<span lang="hu" style="font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;overflow-wrap:anywhere;hyphens:auto">Ügyvéd</span>
+<span style="font-size:14px;line-height:1.45;color:#4A5452;text-wrap:pretty">Az adásvételi vagy bérleti szerződés megírásához és ellenjegyzéséhez.</span>
+</button>
+<button type="button" aria-pressed="{{ cc.energetika.pressed }}" onClick="{{ cc.energetika.select }}" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:{{ cc.energetika.bg }};border:1px solid {{ cc.energetika.border }};font-family:'Onest',sans-serif;color:#1F2423;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35)">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"></path><path d="M12.5 10.5l-2.5 4h4l-2.5 4"></path></svg></span>
+<span lang="hu" style="font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;overflow-wrap:anywhere;hyphens:auto">Energetikai tanúsító</span>
+<span style="font-size:14px;line-height:1.45;color:#4A5452;text-wrap:pretty">Az eladáshoz és a kiadáshoz szükséges energetikai tanúsítványhoz.</span>
+</button>
+<button type="button" aria-pressed="{{ cc.ertekbecslo.pressed }}" onClick="{{ cc.ertekbecslo.select }}" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:{{ cc.ertekbecslo.bg }};border:1px solid {{ cc.ertekbecslo.border }};font-family:'Onest',sans-serif;color:#1F2423;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35)">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l8-6.5 8 6.5M5 9.5V19h5"></path><circle cx="16" cy="16" r="3.5"></circle><path d="M18.5 18.5L21 21"></path></svg></span>
+<span lang="hu" style="font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;overflow-wrap:anywhere;hyphens:auto">Értékbecslő</span>
+<span style="font-size:14px;line-height:1.45;color:#4A5452;text-wrap:pretty">Ha tudni szeretné az ingatlan piaci értékét, vagy a bank hitelhez kéri.</span>
+</button>
+<button type="button" aria-pressed="{{ cc.koltozteto.pressed }}" onClick="{{ cc.koltozteto.select }}" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:{{ cc.koltozteto.bg }};border:1px solid {{ cc.koltozteto.border }};font-family:'Onest',sans-serif;color:#1F2423;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35)">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"></path><circle cx="6" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg></span>
+<span lang="hu" style="font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;overflow-wrap:anywhere;hyphens:auto">Költöztető</span>
+<span style="font-size:14px;line-height:1.45;color:#4A5452;text-wrap:pretty">A kulcsátadás körüli pakoláshoz, szállításhoz és bútorszereléshez.</span>
+</button>
+<button type="button" aria-pressed="{{ cc.hitel.pressed }}" onClick="{{ cc.hitel.select }}" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:{{ cc.hitel.bg }};border:1px solid {{ cc.hitel.border }};font-family:'Onest',sans-serif;color:#1F2423;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35)">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18M7 15h4"></path><path d="M16 14.5h2"></path></svg></span>
+<span lang="hu" style="font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;overflow-wrap:anywhere;hyphens:auto">Hitelügyintéző</span>
+<span style="font-size:14px;line-height:1.45;color:#4A5452;text-wrap:pretty">Lakáshitel és állami támogatások intézéséhez, a bankválasztástól a folyósításig.</span>
+</button>
+<button type="button" aria-pressed="{{ cc.villamos.pressed }}" onClick="{{ cc.villamos.select }}" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:{{ cc.villamos.bg }};border:1px solid {{ cc.villamos.border }};font-family:'Onest',sans-serif;color:#1F2423;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35)">
+<span style="width:44px;height:44px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M12.5 8l-3 4.5h3.5l-1.5 4"></path></svg></span>
+<span lang="hu" style="font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;overflow-wrap:anywhere;hyphens:auto">Villamosbiztonsági felülvizsgálat</span>
+<span style="font-size:14px;line-height:1.45;color:#4A5452;text-wrap:pretty">Az elektromos hálózat ellenőrzéséhez és a hivatalos érintésvédelmi jegyzőkönyvhöz.</span>
+</button>
+</div>
+</section>
+<div id="talalatok" data-screen-label="Találatok" style="max-width:1320px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(12px,2vw,24px) clamp(72px,9vw,120px);display:flex;flex-direction:column;gap:24px">
+<sc-if value="{{ showResults }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
+<h2 aria-live="polite" style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ countLabel }}</h2>
+<div style="display:flex;align-items:center;gap:12px">
+<label for="rendezes" style="font-size:14px;color:#4A5452">Rendezés</label>
+<select id="rendezes" value="{{ sort }}" onChange="{{ onSort }}" style="height:40px;padding:0 36px 0 12px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 12px center;appearance:none;-webkit-appearance:none;font:500 14px/1 'Onest',sans-serif;color:#1F2423;outline:none;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)">
+<option value="az">Név szerint (A–Z)</option>
+<option value="za">Név szerint (Z–A)</option>
+</select>
+</div>
+</div>
+<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:{{ gridCols }};gap:20px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="6"><dc-import name="ProviderCard" provider="{{ c }}" on-contact="{{ onContact }}" hint-size="100%,400px"></dc-import></sc-for>
+<sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="0"><div aria-hidden="true" style="display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;animation:eseti-pulse 1.4s ease-in-out infinite">
+<div style="display:flex;align-items:center;gap:14px"><div style="flex:none;width:52px;height:52px;border-radius:50%;background:#EEF1F1"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="height:12px;width:40%;border-radius:6px;background:#F2F4F4"></div><div style="height:18px;width:75%;border-radius:8px;background:#EEF1F1"></div></div></div>
+<div style="display:flex;gap:6px"><div style="height:26px;width:72px;border-radius:999px;background:#F2F4F4"></div><div style="height:26px;width:60px;border-radius:999px;background:#F2F4F4"></div><div style="height:26px;width:40px;border-radius:999px;background:#F2F4F4"></div></div>
+<div style="height:14px;width:90%;border-radius:6px;background:#F2F4F4"></div>
+<div style="height:70px;border-radius:12px;background:#F2F4F4"></div>
+<div style="height:44px;border-radius:999px;background:#EEF1F1"></div>
+</div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(48px,8vw,96px) 24px;border-radius:24px;background:#F2F4F4">
+<svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="10"></circle><path d="M25.5 25.5L33 33"></path><path d="M14 18h8"></path></svg>
+<h3 style="margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-0.02em;text-wrap:balance">Ebben a megyében még nincs ilyen szolgáltató</h3>
+<button type="button" onClick="{{ clearFilters }}" style="height:48px;padding:0 24px;border:0;border-radius:999px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#1F2423">Szűrők törlése</button>
+<button type="button" onClick="{{ openApply }}" style="border:0;background:none;padding:6px 8px;cursor:pointer;font:600 15px/1.4 'Onest',sans-serif;color:#0D9488;text-decoration:underline;text-underline-offset:3px">Szolgáltató? Jelentkezzen ide.</button>
+</div>
+</sc-if>
+<sc-if value="{{ showMore }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;justify-content:center;padding-top:16px">
+<button type="button" onClick="{{ loadMore }}" style="height:48px;padding:0 28px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Továbbiak betöltése</button>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ comingSoon }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(48px,8vw,96px) 24px;border-radius:24px;background:#F2F4F4">
+<h3 style="margin:0;font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.03em;text-wrap:balance">A szolgáltatói lista hamarosan elérhető</h3>
+<p style="margin:0;max-width:460px;font-size:16px;line-height:1.55;color:#4A5452;text-wrap:pretty">Szolgáltatóként már most jelentkezhet, így az indulástól látható lesz.</p>
+<button type="button" onClick="{{ openApply }}" style="height:48px;padding:0 24px;border:0;border-radius:999px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#1F2423">Szolgáltatónak jelentkezem</button>
+</div>
+</sc-if>
+</div>
+<section data-screen-label="Jelentkezés" aria-labelledby="jel-cim" style="background-color:#111413;background-image:radial-gradient(55% 90% at 85% 0%, rgba(17,207,190,.18), transparent 70%), radial-gradient(45% 80% at 0% 100%, rgba(13,148,136,.12), transparent 70%);color:#FFFFFF;padding:clamp(64px,9vw,112px) clamp(20px,4vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:640px">
+<h2 id="jel-cim" style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-0.03em;text-wrap:balance">Szolgáltató? Jelenjen meg az eseti.net-en.</h2>
+<p style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#A6B0AE;text-wrap:pretty">Jelentkezzen, és a megyéjében ingatlant eladók, bérbeadók és vásárlók közvetlenül megtalálják Önt.</p>
+</div>
+<button type="button" onClick="{{ openApply }}" aria-haspopup="dialog" style="flex:none;height:52px;padding:0 28px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer;transition:background .2s" style-hover="background:#0B7A70">Szolgáltatónak jelentkezem</button>
+</div>
+</section>
+</main>
+<footer id="kapcsolat" style="background:#F2F4F4;padding:48px clamp(20px,4vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px">
+<a href="Eseti Homepage.dc.html" style="display:flex;align-items:center;gap:10px;color:#1F2423;text-decoration:none"><img src="assets/eseti-logo-light.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none"></a>
+<nav aria-label="Lábléc" style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px">
+<a href="#aszf" style="color:#1F2423;text-decoration:none">ÁSZF</a>
+<a href="#adatvedelem" style="color:#1F2423;text-decoration:none">Adatvédelem</a>
+<a href="Kapcsolat.dc.html" style="color:#1F2423;text-decoration:none">Kapcsolat</a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:#4A5452">
+<span>© 2026 eseti.net</span>
+</div>
+</div>
+</footer>
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ backdropModal }}" style="position:fixed;inset:0;z-index:150;background:rgba(17,20,19,.55);display:flex;align-items:center;justify-content:center;padding:16px">
+<div role="dialog" aria-modal="true" aria-labelledby="modal-cim" style="width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:28px;border-radius:24px;background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.5)">
+<sc-if value="{{ applyForm }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ submitApply }}" style="margin:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:6px"><h2 id="modal-cim" style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em">Szolgáltatói jelentkezés</h2><span style="font-size:14px;color:#56605E">Adatai alapján felvesszük Önnel a kapcsolatot.</span></div>
+<button type="button" aria-label="Bezárás" onClick="{{ closeModal }}" style="flex:none;width:40px;height:40px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Név / cégnév<input name="nev" required autoComplete="organization" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Szolgáltatás típusa<select name="tipus" required defaultValue="" style="height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"><option value="" disabled>Válasszon</option><option value="ugyved">Ügyvéd</option><option value="energetika">Energetikai tanúsító</option><option value="ertekbecslo">Értékbecslő</option><option value="koltozteto">Költöztető</option><option value="hitel">Hitelügyintéző</option><option value="villamos">Villamosbiztonsági felülvizsgálat</option></select></label>
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<legend style="padding:0;margin-bottom:8px;font-size:13px;font-weight:600;color:#4A5452">Megyék <span style="font-weight:500;color:#56605E">· {{ applyCountyLabel }}</span></legend>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ applyCounties }}" as="c" hint-placeholder-count="0"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.toggle }}" style="cursor:pointer;height:34px;padding:0 12px;border-radius:999px;font:500 14px/1 'Onest',sans-serif;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.ink }};transition:background .2s,color .2s,border-color .2s">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ countyErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:13px;font-weight:600;color:#B42318">Válasszon legalább egy megyét.</span></sc-if>
+</fieldset>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Telefonszám<input name="telefon" type="tel" required autoComplete="tel" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">E-mail<input name="email" type="email" required autoComplete="email" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Rövid bemutatkozás<textarea name="bemutatkozas" rows="3" maxLength="300" placeholder="Egy-két mondat a szolgáltatásáról" style="padding:12px 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1.5 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea></label>
+<label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4A5452;cursor:pointer"><input type="checkbox" required style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#0D9488"></input><span>Elfogadom az <a href="#adatvedelem" style="color:#0D9488;font-weight:600">Adatkezelési tájékoztatót</a>, és hozzájárulok adataim kezeléséhez.</span></label>
+<button type="submit" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#0B7A70">Jelentkezés elküldése</button>
+</form>
+</sc-if>
+<sc-if value="{{ contactForm }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ submitContact }}" style="margin:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:6px"><h2 id="modal-cim" style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em">Kapcsolatfelvétel</h2><span style="font-size:14px;color:#56605E">{{ contactName }} · {{ contactCat }}</span></div>
+<button type="button" aria-label="Bezárás" onClick="{{ closeModal }}" style="flex:none;width:40px;height:40px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Név<input name="nev" required autoComplete="name" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Telefonszám<input name="telefon" type="tel" required autoComplete="tel" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">E-mail<input name="email" type="email" required autoComplete="email" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Üzenet<textarea name="uzenet" rows="4" placeholder="Miben kér segítséget? Hol található az ingatlan?" style="padding:12px 14px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1.5 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea></label>
+<label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4A5452;cursor:pointer"><input type="checkbox" required style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#0D9488"></input><span>Elfogadom az <a href="#adatvedelem" style="color:#0D9488;font-weight:600">Adatkezelési tájékoztatót</a>, és hozzájárulok, hogy adataimat a szolgáltató megkapja.</span></label>
+<button type="submit" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#0B7A70">Üzenet küldése</button>
+</form>
+</sc-if>
+<sc-if value="{{ modalDone }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:16px 0">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+<h2 id="modal-cim" style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;text-wrap:balance">{{ doneTitle }}</h2>
+<p style="margin:0;max-width:380px;font-size:16px;line-height:1.5;color:#4A5452;text-wrap:pretty">{{ doneText }}</p>
+<button type="button" onClick="{{ closeModal }}" style="height:48px;padding:0 24px;border:0;border-radius:999px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer">Bezárás</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+<dc-import name="LoginModal" hint-size="0px,0px"></dc-import>
+<dc-import name="SubscribeModal" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;comingSoon&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Állapot&quot;},&quot;demoState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;loading&quot;,&quot;empty&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'loading'|'empty'&quot;,&quot;section&quot;:&quot;Állapot&quot;},&quot;liveCount&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Állapot&quot;}}">
+const COUNTIES = ['Budapest','Bács-Kiskun','Baranya','Békés','Borsod-Abaúj-Zemplén','Csongrád-Csanád','Fejér','Győr-Moson-Sopron','Hajdú-Bihar','Heves','Jász-Nagykun-Szolnok','Komárom-Esztergom','Nógrád','Pest','Somogy','Szabolcs-Szatmár-Bereg','Tolna','Vas','Veszprém','Zala'];
+const CAT = { ugyved: 'Ügyvéd', energetika: 'Energetikai tanúsító', ertekbecslo: 'Értékbecslő', koltozteto: 'Költöztető', hitel: 'Hitelügyintéző', villamos: 'Villamosbiztonsági felülvizsgálat' };
+const RAW = [
+  ['ugyved', 'Dr. Kertész Lilla Ügyvédi Iroda', 'KL', 'Budapest', ['Budapest', 'Pest'], 'Adásvételi és bérleti szerződések készítése, ellenjegyzése.', ['V.', 'VI.', 'XIII.', 'XIV.']],
+  ['ugyved', 'Bárdos és Társa Ügyvédi Iroda', 'BT', 'Debrecen', ['Hajdú-Bihar', 'Szabolcs-Szatmár-Bereg'], 'Adásvétel, ajándékozás és haszonélvezeti jog bejegyzése.'],
+  ['ugyved', 'Dr. Fenyvesi Márton', 'FM', 'Győr', ['Győr-Moson-Sopron', 'Komárom-Esztergom', 'Vas', 'Veszprém'], 'Szerződéskészítés és földhivatali ügyintézés egy kézben.'],
+  ['ugyved', 'Dr. Sárközi Nóra', 'SN', 'Szeged', ['Csongrád-Csanád', 'Bács-Kiskun', 'Békés'], 'Lakás- és telekadásvételek jogi előkészítése.'],
+  ['ugyved', 'Rozmaring Ügyvédi Iroda', 'RI', 'Pécs', ['Baranya', 'Tolna', 'Somogy'], 'Ingatlanjogi tanácsadás eladóknak és vevőknek.'],
+  ['ugyved', 'Dr. Halmi Bence', 'HB', 'Miskolc', ['Borsod-Abaúj-Zemplén', 'Heves', 'Nógrád'], 'Bérleti szerződések és örökölt ingatlanok ügyintézése.'],
+  ['energetika', 'Zöldküszöb Energetika Kft.', 'ZE', 'Budapest', ['Budapest', 'Pest', 'Fejér', 'Komárom-Esztergom', 'Nógrád'], 'Energetikai tanúsítvány lakásokra és családi házakra.'],
+  ['energetika', 'Hőkép Tanúsító Iroda', 'HT', 'Debrecen', ['Hajdú-Bihar', 'Jász-Nagykun-Szolnok'], 'Helyszíni felmérés és tanúsítvány kiadás előtt.'],
+  ['energetika', 'Tóthfalvi Ádám energetikus', 'TÁ', 'Zalaegerszeg', ['Zala', 'Vas', 'Somogy'], 'Tanúsítás eladáshoz, bérbeadáshoz és felújítás után.'],
+  ['energetika', 'Energiamérleg Bt.', 'EB', 'Kecskemét', ['Bács-Kiskun', 'Csongrád-Csanád'], 'Energetikai tanúsítvány társasházi lakásokra.'],
+  ['energetika', 'Napsugár Tanúsítás', 'NT', 'Szekszárd', ['Tolna', 'Baranya'], 'Családi házak és nyaralók energetikai tanúsítása.'],
+  ['energetika', 'Kovácsréti Eszter', 'KE', 'Eger', ['Heves', 'Borsod-Abaúj-Zemplén'], 'Tanúsítvány készítése helyszíni bejárással.'],
+  ['ertekbecslo', 'Mérce Ingatlanértékelő Kft.', 'MI', 'Budapest', ['Budapest', 'Pest'], 'Piaci értékbecslés lakásokra, házakra és telkekre.', ['I.', 'II.', 'XI.', 'XII.', 'XXII.']],
+  ['ertekbecslo', 'Vámos Gergely értékbecslő', 'VG', 'Székesfehérvár', ['Fejér', 'Veszprém', 'Komárom-Esztergom'], 'Értékbecslés eladás előtt és hitelügyintézéshez.'],
+  ['ertekbecslo', 'Kalibra Értékbecslés', 'KÉ', 'Szombathely', ['Vas', 'Győr-Moson-Sopron', 'Zala'], 'Lakóingatlanok és üzlethelyiségek értékelése.'],
+  ['ertekbecslo', 'Alföldi Értékmérő Bt.', 'AÉ', 'Békéscsaba', ['Békés', 'Csongrád-Csanád', 'Jász-Nagykun-Szolnok', 'Bács-Kiskun'], 'Tanyák, családi házak és mezőgazdasági telkek értékelése.'],
+  ['ertekbecslo', 'Szilasi Réka', 'SR', 'Nyíregyháza', ['Szabolcs-Szatmár-Bereg', 'Hajdú-Bihar'], 'Értékbecslés öröklés, válás vagy eladás esetén.'],
+  ['ertekbecslo', 'Mecsekalja Értékbecslő', 'ME', 'Pécs', ['Baranya', 'Somogy', 'Tolna'], 'Lakások és házak piaci értékének meghatározása.'],
+  ['koltozteto', 'Fürge Doboz Költöztetés', 'FD', 'Budapest', ['Budapest', 'Pest', 'Fejér', 'Komárom-Esztergom', 'Nógrád', 'Heves'], 'Lakásköltöztetés csomagolással és bútorszereléssel.'],
+  ['koltozteto', 'Rakodó Testvérek Kft.', 'RT', 'Debrecen', ['Hajdú-Bihar', 'Szabolcs-Szatmár-Bereg', 'Borsod-Abaúj-Zemplén'], 'Költöztetés és lomtalanítás kulcsátadás előtt.'],
+  ['koltozteto', 'Csendes Költözés Bt.', 'CK', 'Győr', ['Győr-Moson-Sopron', 'Komárom-Esztergom'], 'Kisebb lakások és irodák költöztetése.'],
+  ['koltozteto', 'Délibáb Fuvar', 'DF', 'Szeged', ['Csongrád-Csanád', 'Békés', 'Bács-Kiskun'], 'Bútorszállítás és teljes költöztetés az Alföldön.'],
+  ['koltozteto', 'Balatoni Hordár', 'BH', 'Veszprém', ['Veszprém', 'Somogy', 'Zala'], 'Költöztetés és nyaralók be- és kipakolása.'],
+  ['koltozteto', 'Kőrösi Költöztető', 'KK', 'Szolnok', ['Jász-Nagykun-Szolnok', 'Pest'], 'Költöztetés városon belül és városok között.'],
+  ['hitel', 'Kamatpont Hitelközvetítő', 'KH', 'Budapest', ['Budapest', 'Pest', 'Fejér'], 'Lakáshitel-összehasonlítás és teljes banki ügyintézés.', ['III.', 'XI.', 'XIII.']],
+  ['hitel', 'Otthonhitel Iroda', 'OI', 'Debrecen', ['Hajdú-Bihar', 'Szabolcs-Szatmár-Bereg', 'Jász-Nagykun-Szolnok'], 'CSOK Plusz, babaváró és lakáshitel egy helyen.'],
+  ['hitel', 'Bakonyi Hitelpartner', 'BP', 'Veszprém', ['Veszprém', 'Zala', 'Vas', 'Győr-Moson-Sopron'], 'Hitelügyintézés vevőknek, a banki értékbecsléstől a folyósításig.'],
+  ['hitel', 'Dél-Alföldi Hitelügyintézés', 'DH', 'Szeged', ['Csongrád-Csanád', 'Békés', 'Bács-Kiskun'], 'Független hitelügyintéző, több bank ajánlatával.'],
+  ['villamos', 'Védőföld Villamos Kft.', 'VV', 'Budapest', ['Budapest', 'Pest', 'Komárom-Esztergom', 'Nógrád'], 'Érintésvédelmi és villamosbiztonsági felülvizsgálat jegyzőkönyvvel.'],
+  ['villamos', 'Áramkör Ellenőr Bt.', 'ÁE', 'Miskolc', ['Borsod-Abaúj-Zemplén', 'Heves'], 'Lakások és családi házak villamos hálózatának felülvizsgálata.'],
+  ['villamos', 'Somogyi Biztonsági Mérések', 'SB', 'Kaposvár', ['Somogy', 'Baranya', 'Tolna'], 'Villamosbiztonsági felülvizsgálat eladás és bérbeadás előtt.'],
+  ['villamos', 'Kisalföldi Érintésvédelem', 'KÉ', 'Győr', ['Győr-Moson-Sopron', 'Vas', 'Veszprém'], 'Hálózatmérés, hibafeltárás és hivatalos minősítő irat.']
+];
+const PROVIDERS = RAW.map(([cat, name, initials, town, counties, desc, districts], i) => ({ id: 'p' + (i + 1), cat, catLabel: CAT[cat], name, initials, town, counties, desc, districts: districts || null, phone: '', email: '',
+  districtLabel: counties.includes('Budapest') ? (districts ? `Budapesten: ${districts.join(', ')} kerület` : 'Budapest összes kerülete') : '' }));
+const EMPTY = { cat: '', megye: '', kerulet: '', q: '' };
+const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const sortKey = (n) => n.replace(/^Dr\.\s+/, '');
+function matches(p, f) {
+  if (!f) return true;
+  if (f.cat && p.cat !== f.cat) return false;
+  if (f.megye && !p.counties.includes(f.megye)) return false;
+  if (f.megye === 'Budapest' && f.kerulet && p.districts && !p.districts.includes(f.kerulet)) return false;
+  const q = f.q ? norm(f.q.trim()) : '';
+  if (q && ![p.name, p.town, ...p.counties, ...(p.districts || []).map((d) => d + ' kerület')].some((x) => norm(x).includes(q))) return false;
+  return true;
+}
+const PAGE = 12;
+
+class Component extends DCLogic {
+  state = { applied: { ...EMPTY }, draft: null, sort: 'az', loading: false, loadingMore: false, pages: 1, mobile: false, cols: 3, barOn: false, modal: null, done: false, contact: null, counties: [], countyErr: false };
+  panelRef = React.createRef();
+  componentDidMount() {
+    this.mqM = window.matchMedia('(max-width: 767px)'); this.mqT = window.matchMedia('(max-width: 1099px)');
+    this.onMq = () => this.setState({ mobile: this.mqM.matches, cols: this.mqM.matches ? 1 : (this.mqT.matches ? 2 : 3) });
+    this.onMq(); this.mqM.addEventListener('change', this.onMq); this.mqT.addEventListener('change', this.onMq);
+    if (this.panelRef.current && 'IntersectionObserver' in window) {
+      this.io = new IntersectionObserver(([e]) => this.setState({ barOn: !e.isIntersecting && e.boundingClientRect.top < 0 }));
+      this.io.observe(this.panelRef.current);
+    }
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.modal) this.close(); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() {
+    this.mqM && this.mqM.removeEventListener('change', this.onMq); this.mqT && this.mqT.removeEventListener('change', this.onMq);
+    this.io && this.io.disconnect(); window.removeEventListener('keydown', this.onKey);
+    clearTimeout(this.t1); clearTimeout(this.t2); document.body.style.overflow = '';
+  }
+  componentDidUpdate() { const m = !!this.state.modal; if (this._lastModal !== m) { if (m || this._lastModal) document.body.style.overflow = m ? 'hidden' : ''; this._lastModal = m; } }
+  search(f) {
+    this.setState({ applied: { ...EMPTY, ...f }, draft: null, loading: true, pages: 1 });
+    clearTimeout(this.t1); this.t1 = setTimeout(() => this.setState({ loading: false }), 700);
+  }
+  close() { this.setState({ modal: null, done: false, contact: null, countyErr: false }); }
+  renderVals() {
+    const s = this.state, demo = this.props.demoState || 'auto', soon = !!this.props.comingSoon;
+    const dir = s.sort === 'za' ? -1 : 1;
+    const pool = PROVIDERS.filter((p) => matches(p, s.applied)).sort((a, b) => dir * sortKey(a.name).localeCompare(sortKey(b.name), 'hu'));
+    const loading = s.loading || demo === 'loading';
+    const empty = demo === 'empty' || (!loading && pool.length === 0);
+    const shown = pool.slice(0, PAGE * s.pages);
+    const n = demo === 'empty' ? 0 : pool.length;
+    const cc = {};
+    Object.keys(CAT).forEach((k) => { const a = s.applied.cat === k; cc[k] = { pressed: a ? 'true' : 'false', bg: a ? 'rgba(13,148,136,.06)' : '#FFFFFF', border: a ? '#0D9488' : '#E1E6E5', select: () => this.search({ ...s.applied, cat: a ? '' : k }) }; });
+    const nc = s.counties.length;
+    return {
+      showNav: !s.mobile, panelRef: this.panelRef, applied: s.applied,
+      onSearch: (f) => this.search(f), onDraft: (f) => this.setState({ draft: f }),
+      draftCount: this.props.liveCount ? PROVIDERS.filter((p) => matches(p, s.draft || s.applied)).length : '[N]',
+      showBarSlot: !s.mobile && !soon,
+      barTransform: s.barOn ? 'translate(-50%,0)' : 'translate(-50%,-140%)', barOpacity: s.barOn ? 1 : 0, barPe: s.barOn ? 'auto' : 'none', barHidden: s.barOn ? 'false' : 'true',
+      cc,
+      showResults: !soon, comingSoon: soon,
+      countLabel: loading ? 'Keresés…' : (this.props.liveCount ? `${n} szolgáltató` : '[N] szolgáltató'),
+      sort: s.sort, onSort: (e) => this.setState({ sort: e.target.value }),
+      gridCols: `repeat(${s.cols},minmax(0,1fr))`,
+      showGrid: !empty, cards: loading ? [] : shown,
+      skeletons: loading ? Array.from({ length: s.cols * 2 }, (_, i) => i) : (s.loadingMore ? Array.from({ length: s.cols }, (_, i) => i) : []),
+      showEmpty: empty,
+      showMore: !loading && !empty && !s.loadingMore && shown.length < pool.length,
+      loadMore: () => { this.setState({ loadingMore: true }); this.t2 = setTimeout(() => this.setState((st) => ({ loadingMore: false, pages: st.pages + 1 })), 900); },
+      clearFilters: () => this.search({ ...EMPTY }),
+      onContact: (p) => this.setState({ modal: 'contact', contact: p, done: false }),
+      openApply: () => this.setState({ modal: 'apply', done: false, counties: [], countyErr: false }),
+      modalOpen: !!s.modal, applyForm: s.modal === 'apply' && !s.done, contactForm: s.modal === 'contact' && !s.done, modalDone: !!s.modal && s.done,
+      closeModal: () => this.close(),
+      backdropModal: (e) => { if (e.target === e.currentTarget) this.close(); },
+      contactName: s.contact ? s.contact.name : '', contactCat: s.contact ? s.contact.catLabel : '',
+      applyCountyLabel: nc ? `${nc} kiválasztva` : 'egy vagy több',
+      applyCounties: COUNTIES.map((c) => { const a = s.counties.includes(c); return { label: c, pressed: a ? 'true' : 'false', bg: a ? '#1F2423' : '#FFFFFF', ink: a ? '#FFFFFF' : '#1F2423', border: a ? '#1F2423' : '#DCE2E1', toggle: () => this.setState({ counties: a ? s.counties.filter((x) => x !== c) : [...s.counties, c], countyErr: false }) }; }),
+      countyErr: s.countyErr,
+      submitApply: (e) => { e.preventDefault(); if (!s.counties.length) { this.setState({ countyErr: true }); return; } this.setState({ done: true }); },
+      submitContact: (e) => { e.preventDefault(); this.setState({ done: true }); },
+      doneTitle: s.modal === 'apply' ? 'Köszönjük a jelentkezést!' : 'Üzenetét elküldtük',
+      doneText: s.modal === 'apply' ? 'Átnézzük az adatait, és [N] munkanapon belül jelentkezünk.' : `${s.contact ? s.contact.name : 'A szolgáltató'} az Ön által megadott elérhetőségen keresi Önt.`
+    };
+  }
+}
+</script>
+</body>
+</html>

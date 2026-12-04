@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Közös – Ingatlanos csomagok (a Belépés és Előfizetés ablakban) – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div ref="{{ rootRef }}" style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;display:flex;flex-direction:column;gap:{{ gap }}">
+<sc-if value="{{ showIntro }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+<h2 aria-label="{{ heading }}" style="margin:0;font-size:clamp(34px,4.6vw,60px);line-height:1.02;font-weight:600;letter-spacing:-0.035em">{{ headingAnim }}</h2>
+<p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.55;color:#4A5452;text-wrap:pretty;opacity:{{ introOpacity }};filter:{{ introBlur }};transform:{{ introShift }};transition:opacity .5s ease .5s, filter .5s ease .5s, transform .5s ease .5s">Előfizetéssel látja a tulajdonosok pontos címét és elérhetőségét, és saját eseti megbízásával dolgozik. Minden csomag ugyanazt tudja, csak a számlázási időszak más.</p>
+</div>
+</sc-if>
+<sc-if value="{{ showPromo }}" hint-placeholder-val="{{ true }}">
+<div role="note" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:{{ promoPad }};border-radius:18px;background-color:#111413;background-image:radial-gradient(60% 140% at 90% 0%, rgba(17,207,190,.25), transparent 70%);color:#FFFFFF">
+<span style="flex:none;width:44px;height:44px;border-radius:50%;background:rgba(17,207,190,.14);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 3a2.5 2.5 0 000 5H12zM12 8s1.5-5 4.5-5a2.5 2.5 0 010 5H12z"></path></svg></span>
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:4px;min-width:0">
+<span style="font-size:{{ promoTitleSize }};font-weight:700;letter-spacing:-0.02em;line-height:1.2">Az első 6 hónap ingyenes ingatlanosoknak</span>
+<span style="font-size:14px;line-height:1.5;color:#A6B0AE">Bevezető ajánlat: <strong style="color:#FFFFFF">{{ promoEnd }}</strong>-ig regisztráló ingatlanosoknak. Ma nem terheljük kártyáját, a választott csomag díja a 6. hónap után indul.</span>
+</div>
+<span style="flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14)"><span style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#11CFBE">Ajánlat vége</span><span style="font-size:16px;font-weight:700">{{ promoEnd }}</span></span>
+</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,{{ minCol }}),1fr));gap:16px;align-items:stretch">
+<sc-for list="{{ plans }}" as="pl" hint-placeholder-count="3">
+<article style="position:relative;display:flex;flex-direction:column;gap:18px;padding:{{ cardPad }};border-radius:20px;background:{{ pl.bg }};background-image:{{ pl.bgImage }};color:{{ pl.ink }};border:{{ pl.border }};box-shadow:{{ pl.shadow }};opacity:{{ pl.opacity }};filter:{{ pl.blur }};transform:{{ pl.shift }};transition:opacity .5s ease {{ pl.delay }}, filter .5s ease {{ pl.delay }}, transform .5s ease {{ pl.delay }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<h3 style="margin:0;font-size:clamp(22px,2vw,26px);font-weight:600;letter-spacing:-0.02em">{{ pl.name }}</h3>
+<sc-if value="{{ pl.popular }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#11CFBE">Legnépszerűbb</span></sc-if>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:{{ pl.muted }}">{{ pl.desc }}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-if value="{{ pl.showFree }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;font-weight:600;color:{{ pl.check }}">Első 6 hónap: 0 Ft</span></sc-if>
+<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><span style="font-size:clamp(30px,3vw,38px);font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ pl.price }}</span><span style="font-size:15px;color:{{ pl.muted }}">{{ pl.per }}</span></div>
+<span style="font-size:13px;color:{{ pl.muted }}">{{ pl.note }}</span>
+</div>
+<button type="button" onClick="{{ pl.choose }}" aria-pressed="{{ pl.selectedAttr }}" style="height:52px;border-radius:999px;border:0;background:{{ pl.btnBg }};color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer;box-shadow:{{ pl.btnShadow }};transition:transform .15s" style-active="transform:scale(.98)">{{ pl.btnLabel }}</button>
+<div style="display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid {{ pl.divider }}">
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ pl.features }}" as="f" hint-placeholder-count="4"><li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45;color:{{ pl.muted }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ pl.check }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>{{ f }}</li></sc-for>
+</ul>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:900},&quot;promo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Bevezető ajánlat&quot;},&quot;promoEnd&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2027. június 30.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Bevezető ajánlat&quot;},&quot;compact&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;selected&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;h1&quot;,&quot;h3&quot;,&quot;h6&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ezt választom&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onSelect&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(plan:{id,name,months,price,promo,promoEnd}) =&gt; void&quot;}}">
+const FEATURES = ['Tulajdonosi elérhetőségek', 'Pontos címek és térkép', 'Mentett ingatlanok', 'Ajánlás ügyfeleknek'];
+const PLANS = [
+  { id: 'h1', name: 'Havi', months: 1, desc: 'Rugalmas, havonta megújuló előfizetés.', price: '12 000', per: 'Ft / hó + ÁFA', note: 'Havonta számlázva: 12 000 Ft + ÁFA.', billed: '12 000 Ft / hó + ÁFA' },
+  { id: 'h3', name: '3 hónapos', months: 3, desc: 'Kedvezményes díj, negyedévente számlázva.', price: '10 900', per: 'Ft / hó + ÁFA', note: 'Negyedévente számlázva: 32 700 Ft + ÁFA · 9% kedvezmény.', billed: '32 700 Ft / 3 hó + ÁFA', popular: true },
+  { id: 'h6', name: '6 hónapos', months: 6, desc: 'A legkedvezőbb díj, félévente számlázva.', price: '9 900', per: 'Ft / hó + ÁFA', note: 'Félévente számlázva: 59 400 Ft + ÁFA · 17% kedvezmény.', billed: '59 400 Ft / 6 hó + ÁFA' }
+];
+const HEAD = 'Válassza ki az Önnek megfelelő időszakot';
+
+class Component extends DCLogic {
+  state = { shown: false };
+  rootRef = React.createRef();
+  componentDidMount() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || this.props.compact) { this.setState({ shown: true }); return; }
+    this.io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { this.setState({ shown: true }); this.io.disconnect(); } }, { threshold: 0.15 });
+    const attach = (n) => {
+      if (this.dead || this.state.shown) return;
+      const el = this.rootRef.current;
+      if (el) this.io.observe(el);
+      else if (n < 60) this.retry = setTimeout(() => attach(n + 1), 50);
+      else this.setState({ shown: true });
+    };
+    attach(0);
+    this.fallback = setTimeout(() => { if (!this.state.shown) this.setState({ shown: true }); }, 2500);
+  }
+  componentWillUnmount() { this.dead = true; clearTimeout(this.retry); clearTimeout(this.fallback); this.io && this.io.disconnect(); }
+  renderVals() {
+    const s = this.state, compact = !!this.props.compact, sel = this.props.selected;
+    const promo = this.props.promo ?? true, promoEnd = this.props.promoEnd || '2027. június 30.';
+    const vis = (d) => ({ opacity: s.shown ? 1 : 0, blur: s.shown ? 'blur(0)' : 'blur(10px)', shift: s.shown ? 'none' : 'translateY(-20px)', delay: d + 's' });
+    const headingAnim = React.createElement('span', { 'aria-hidden': true, style: { display: 'flex', flexWrap: 'wrap', columnGap: '0.25em' } },
+      HEAD.split(' ').map((w, i) => React.createElement('span', { key: i, style: { display: 'inline-flex', overflow: 'hidden', paddingBottom: '0.08em' } },
+        React.createElement('span', { style: { display: 'inline-block', transform: s.shown ? 'translateY(0)' : 'translateY(-100%)', transition: `transform .7s cubic-bezier(.2,1.2,.3,1) ${i * 0.12}s` } }, w))));
+    const intro = vis(0.5);
+    return {
+      rootRef: this.rootRef, gap: compact ? '20px' : '32px', showIntro: !compact, heading: HEAD, headingAnim,
+      introOpacity: intro.opacity, introBlur: intro.blur, introShift: intro.shift,
+      showPromo: promo, promoEnd, promoPad: compact ? '16px' : '20px 24px', promoTitleSize: compact ? '17px' : '20px',
+      minCol: compact ? '220px' : '280px', cardPad: compact ? '20px' : '28px',
+      plans: PLANS.map((p, i) => {
+        const dark = !!p.popular, v = vis(0.7 + i * 0.25), isSel = sel === p.id;
+        return {
+          ...p, features: FEATURES, showFree: promo, opacity: v.opacity, blur: v.blur, shift: v.shift, delay: v.delay,
+          bg: dark ? '#111413' : '#FFFFFF', bgImage: dark ? 'radial-gradient(70% 60% at 85% 0%, rgba(17,207,190,.22), transparent 70%)' : 'none',
+          ink: dark ? '#FFFFFF' : '#1F2423', muted: dark ? '#A6B0AE' : '#4A5452', check: dark ? '#11CFBE' : '#0D9488', divider: dark ? 'rgba(255,255,255,.12)' : '#E1E6E5',
+          border: isSel ? '2px solid #0D9488' : (dark ? '1px solid rgba(255,255,255,.08)' : '1px solid #E1E6E5'),
+          shadow: dark ? '0 24px 60px -24px rgba(13,148,136,.55)' : '0 1px 2px rgba(13,148,136,.08)',
+          btnBg: dark ? '#0D9488' : '#111413', btnShadow: dark ? '0 12px 28px -12px rgba(0,0,0,.55)' : 'none',
+          btnLabel: isSel ? 'Kiválasztva ✓' : (this.props.ctaLabel || 'Ezt választom'), selectedAttr: isSel ? 'true' : 'false',
+          choose: () => this.props.onSelect && this.props.onSelect({ id: p.id, name: p.name, months: p.months, price: p.billed, promo, promoEnd })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

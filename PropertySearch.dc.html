@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Ingatlanok – Keresősáv és szűrők – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{ showCompact }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;padding:8px;border-radius:20px;background:#FFFFFF;border:1px solid #E1E6E5;box-shadow:0 24px 60px -24px rgba(17,20,19,.35)">
+<label style="flex:1;min-width:0;position:relative;display:flex;align-items:center">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#56605E" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:14px"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l3.5 3.5"></path></svg>
+<input type="search" aria-label="Hol keres?" placeholder="Hol keres?" value="{{ city }}" onChange="{{ onCity }}" onKeyDown="{{ onCompactKey }}" style="height:48px;padding:0 14px 0 40px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 16px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</label>
+<button type="button" onClick="{{ openSheet }}" aria-haspopup="dialog" style="flex:none;height:48px;padding:0 16px;border:0;border-radius:12px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"></path></svg>Szűrők<sc-if value="{{ hasFilterCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#11CFBE;color:#111413;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ filterCount }}</span></sc-if></button>
+</div>
+</sc-if>
+<div onClick="{{ onBackdrop }}" role="{{ sheetRole }}" aria-modal="{{ sheetModal }}" aria-label="Szűrők" style="display:{{ wrapDisplay }};position:{{ wrapPos }};inset:0;z-index:100;background:{{ wrapBg }};align-items:flex-end">
+<form onSubmit="{{ onSubmit }}" role="search" aria-label="Ingatlankeresés" style="margin:0;width:100%;max-height:{{ formMaxH }};overflow:{{ formOverflow }};border-radius:{{ formRadius }};background:#FFFFFF;border:1px solid #E1E6E5;box-shadow:0 0 0 1px rgba(17,20,19,.03), 0 24px 60px -24px rgba(17,20,19,.35);padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span aria-hidden="true" style="position:absolute;left:50%;transform:translateX(-50%);margin-top:-30px;width:40px;height:4px;border-radius:999px;background:#DCE2E1"></span>
+<h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em">Szűrők</h2>
+<button type="button" aria-label="Bezárás" onClick="{{ closeSheet }}" style="width:44px;height:44px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+<div role="radiogroup" aria-label="Hirdetés típusa" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#F2F4F4">
+<sc-for list="{{ deals }}" as="d" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ d.checked }}" onClick="{{ d.select }}" style="border:0;cursor:pointer;height:36px;padding:0 18px;border-radius:999px;font:600 14px/1 'Onest',sans-serif;background:{{ d.bg }};color:{{ d.ink }};box-shadow:{{ d.shadow }};transition:background .2s,color .2s">{{ d.label }}</button></sc-for>
+</div>
+<div role="radiogroup" aria-label="Ingatlan típusa" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{ t.checked }}" onClick="{{ t.select }}" style="cursor:pointer;height:36px;padding:0 16px;border-radius:999px;font:600 14px/1 'Onest',sans-serif;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.ink }};transition:background .2s,color .2s,border-color .2s">{{ t.label }}</button></sc-for>
+</div>
+<sc-if value="{{ agentMode }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Jutalék és Turbó szűrő" style="margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<sc-for list="{{ agentToggles }}" as="g" hint-placeholder-count="3"><button type="button" aria-pressed="{{ g.pressed }}" title="{{ g.title }}" onClick="{{ g.toggle }}" style="cursor:pointer;height:36px;padding:0 14px;border-radius:999px;font:600 14px/1 'Onest',sans-serif;border:1px solid {{ g.border }};background:{{ g.bg }};color:{{ g.ink }};display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s,border-color .2s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ g.iconInk }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:{{ g.checkOpacity }};transition:stroke .2s"><path d="{{ g.icon }}"></path></svg>{{ g.label }}</button></sc-for>
+</div>
+</sc-if>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+<div style="flex:1 1 180px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="ps-megye" style="font-size:13px;font-weight:600;color:#4A5452">Megye</label>
+<select id="ps-megye" value="{{ megye }}" onChange="{{ onMegye }}" style="height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)">
+<option value="">Összes megye</option>
+<sc-for list="{{ counties }}" as="c" hint-placeholder-count="0"><option value="{{ c }}">{{ c }}</option></sc-for>
+</select>
+</div>
+<div style="flex:1.3 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="ps-varos" style="font-size:13px;font-weight:600;color:#4A5452">Város / kerület</label>
+<input id="ps-varos" type="text" value="{{ city }}" onChange="{{ onCity }}" placeholder="pl. Debrecen, XIII. kerület" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</div>
+<fieldset style="flex:1.6 1 240px;border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<legend style="padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color:#4A5452">Ár ({{ priceUnit }})</legend>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px">
+<input type="text" inputMode="numeric" aria-label="Minimum ár" value="{{ priceMin }}" onChange="{{ onPriceMin }}" placeholder="min" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+<span aria-hidden="true" style="color:#8A9391">–</span>
+<input type="text" inputMode="numeric" aria-label="Maximum ár" value="{{ priceMax }}" onChange="{{ onPriceMax }}" placeholder="max" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</div>
+</fieldset>
+<fieldset style="flex:1.4 1 220px;border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<legend style="padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color:#4A5452">Alapterület (m²)</legend>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px">
+<input type="text" inputMode="numeric" aria-label="Minimum alapterület" value="{{ areaMin }}" onChange="{{ onAreaMin }}" placeholder="min" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+<span aria-hidden="true" style="color:#8A9391">–</span>
+<input type="text" inputMode="numeric" aria-label="Maximum alapterület" value="{{ areaMax }}" onChange="{{ onAreaMax }}" placeholder="max" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</div>
+</fieldset>
+<sc-if value="{{ showRooms }}" hint-placeholder-val="{{ true }}">
+<fieldset style="flex:0 1 auto;border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+<legend style="padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color:#4A5452">Szobák</legend>
+<div style="display:flex;height:48px;border:1px solid #DCE2E1;border-radius:12px;overflow:hidden">
+<sc-for list="{{ rooms }}" as="r" hint-placeholder-count="4"><button type="button" aria-pressed="{{ r.pressed }}" onClick="{{ r.toggle }}" style="border:0;border-left:{{ r.divider }};cursor:pointer;min-width:48px;padding:0 12px;font:600 14px/1 'Onest',sans-serif;background:{{ r.bg }};color:{{ r.ink }};transition:background .2s,color .2s">{{ r.label }}</button></sc-for>
+</div>
+</fieldset>
+</sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #EEF1F1;padding-top:16px;margin-top:-4px">
+<button type="button" aria-expanded="{{ advOpenAttr }}" aria-controls="ps-reszletes" onClick="{{ toggleAdv }}" style="border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 15px/1 'Onest',sans-serif;color:#0D9488">
+<span>Részletes keresés</span>
+<sc-if value="{{ hasAdvCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#0D9488;color:#FFFFFF;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ advCount }}</span></sc-if>
+<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="transform:{{ chevron }};transition:transform .2s"><path d="M1 1.5l5 5 5-5"></path></svg>
+</button>
+<button type="submit" style="flex:0 0 auto;margin-left:auto;height:48px;padding:0 28px;border:0;border-radius:12px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s" style-hover="background:#1F2423">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l3.5 3.5"></path></svg>Keresés</button>
+</div>
+<sc-if value="{{ advOpen }}" hint-placeholder-val="{{ false }}">
+<div id="ps-reszletes" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px 12px">
+<sc-for list="{{ advSelects }}" as="f" hint-placeholder-count="0">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="{{ f.id }}" style="font-size:13px;font-weight:600;color:#4A5452">{{ f.label }}</label>
+<select id="{{ f.id }}" value="{{ f.value }}" onChange="{{ f.onChange }}" style="height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 14px center;appearance:none;-webkit-appearance:none;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)">
+<option value="">Mindegy</option>
+<sc-for list="{{ f.options }}" as="o" hint-placeholder-count="0"><option value="{{ o }}">{{ o }}</option></sc-for>
+</select>
+</div>
+</sc-for>
+<sc-for list="{{ advRanges }}" as="f" hint-placeholder-count="0">
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<legend style="padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color:#4A5452">{{ f.label }}</legend>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px">
+<input type="text" inputMode="numeric" aria-label="{{ f.minLabel }}" value="{{ f.min }}" onChange="{{ f.onMin }}" placeholder="min" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+<span aria-hidden="true" style="color:#8A9391">–</span>
+<input type="text" inputMode="numeric" aria-label="{{ f.maxLabel }}" value="{{ f.max }}" onChange="{{ f.onMax }}" placeholder="max" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</div>
+</fieldset>
+</sc-for>
+<sc-if value="{{ showUj }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;justify-content:flex-end;min-width:0">
+<label style="height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:12px;border:1px solid {{ ujBorder }};background:{{ ujBg }};font-size:15px;font-weight:500;cursor:pointer"><input type="checkbox" checked="{{ ujChecked }}" onChange="{{ toggleUj }}" style="width:18px;height:18px;margin:0;accent-color:#0D9488;cursor:pointer"></input><span>Új építésű</span></label>
+</div>
+</sc-if>
+<sc-for list="{{ advMaxes }}" as="f" hint-placeholder-count="0">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="{{ f.id }}" style="font-size:13px;font-weight:600;color:#4A5452">{{ f.label }}</label>
+<input id="{{ f.id }}" type="{{ f.inputType }}" inputMode="{{ f.inputMode }}" value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.placeholder }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+</div>
+</sc-for>
+<sc-for list="{{ advTris }}" as="f" hint-placeholder-count="0">
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<legend style="padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color:#4A5452">{{ f.label }}</legend>
+<div style="display:flex;height:48px;border:1px solid #DCE2E1;border-radius:12px;overflow:hidden">
+<sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.select }}" style="flex:1;border:0;border-left:{{ o.divider }};cursor:pointer;padding:0 10px;font:600 14px/1 'Onest',sans-serif;background:{{ o.bg }};color:{{ o.ink }}">{{ o.label }}</button></sc-for>
+</div>
+</fieldset>
+</sc-for>
+</div>
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<legend style="padding:0;margin-bottom:10px;font-size:13px;font-weight:600;color:#4A5452">Extrák</legend>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px 16px">
+<sc-for list="{{ extras }}" as="x" hint-placeholder-count="0"><label style="display:flex;align-items:center;gap:10px;min-height:32px;font-size:15px;cursor:pointer"><input type="checkbox" checked="{{ x.checked }}" onChange="{{ x.toggle }}" style="width:18px;height:18px;margin:0;accent-color:#0D9488;cursor:pointer"></input><span>{{ x.label }}</span></label></sc-for>
+</div>
+</fieldset>
+</div>
+</sc-if>
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:sticky;bottom:-16px;margin:0 -16px -16px;padding:12px 16px 16px;background:#FFFFFF;border-top:1px solid #EEF1F1">
+<button type="button" onClick="{{ applySheet }}" style="width:100%;height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer">{{ resultCount }} találat mutatása</button>
+</div>
+</sc-if>
+</form>
+</div>
+<sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+<div aria-label="Aktív szűrők" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="0"><span style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 14px;border-radius:999px;background:#F2F4F4;border:1px solid #E1E6E5;font-size:14px;font-weight:500;color:#1F2423">{{ c.label }}<button type="button" aria-label="{{ c.removeLabel }}" onClick="{{ c.remove }}" style="width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#4A5452;cursor:pointer;display:grid;place-items:center" style-hover="background:#E1E6E5;color:#1F2423"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"></path></svg></button></span></sc-for>
+<button type="button" onClick="{{ clearAll }}" style="border:0;background:none;padding:6px 8px;cursor:pointer;font:600 14px/1 'Onest',sans-serif;color:#0D9488;text-decoration:underline;text-underline-offset:3px">Szűrők törlése</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:620},&quot;initialDeal&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;elado&quot;,&quot;kiado&quot;],&quot;default&quot;:&quot;elado&quot;,&quot;tsType&quot;:&quot;'elado'|'kiado'&quot;},&quot;initialType&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lakas&quot;,&quot;haz&quot;,&quot;telek&quot;,&quot;uzlet&quot;],&quot;default&quot;:&quot;lakas&quot;,&quot;tsType&quot;:&quot;'lakas'|'haz'|'telek'|'uzlet'&quot;},&quot;resultCount&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;[N]&quot;,&quot;tsType&quot;:&quot;number|string&quot;},&quot;resetKey&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;number&quot;},&quot;onSearch&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(filters) =&gt; void&quot;},&quot;onChange&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(filters) =&gt; void&quot;}}">
+const COUNTIES = ['Budapest','Bács-Kiskun','Baranya','Békés','Borsod-Abaúj-Zemplén','Csongrád-Csanád','Fejér','Győr-Moson-Sopron','Hajdú-Bihar','Heves','Jász-Nagykun-Szolnok','Komárom-Esztergom','Nógrád','Pest','Somogy','Szabolcs-Szatmár-Bereg','Tolna','Vas','Veszprém','Zala'];
+const DEALS = [{ id: 'elado', label: 'Eladó' }, { id: 'kiado', label: 'Kiadó' }];
+const TYPES = [{ id: 'lakas', label: 'Lakás' }, { id: 'haz', label: 'Ház' }, { id: 'telek', label: 'Telek' }, { id: 'uzlet', label: 'Üzlethelyiség' }];
+const HOME = ['lakas', 'haz'];
+const SELECTS = [
+  { key: 'epitoanyag', label: 'Építőanyag', types: HOME, options: ['tégla', 'panel', 'könnyűszerkezetes', 'kő', 'fa', 'csúsztatott zsalu'] },
+  { key: 'allapot', label: 'Állapot', types: ['lakas', 'haz', 'uzlet'], options: ['új építésű', 'újszerű', 'felújított', 'jó állapotú', 'közepes állapotú', 'felújítandó'] },
+  { key: 'futes', label: 'Fűtés', types: ['lakas', 'haz', 'uzlet'], options: ['gáz (cirkó)', 'gáz (konvektor)', 'távfűtés', 'elektromos', 'hőszivattyú', 'padlófűtés', 'vegyes tüzelésű'] },
+  { key: 'komfort', label: 'Komfort', types: HOME, options: ['luxus', 'duplakomfortos', 'összkomfortos', 'komfortos', 'félkomfortos', 'komfort nélküli'] },
+  { key: 'kilatas', label: 'Kilátás', types: HOME, options: ['utcai', 'udvari', 'kertre néző', 'panorámás'] },
+  { key: 'tajolas', label: 'Tájolás', types: HOME, options: ['észak', 'északkelet', 'kelet', 'délkelet', 'dél', 'délnyugat', 'nyugat', 'északnyugat'] },
+  { key: 'emelet', label: 'Emelet', types: HOME, options: ['földszint', '1–3. emelet', '4–6. emelet', '7. emelet felett', 'nem az utolsó emelet'] },
+  { key: 'felszoba', label: 'Félszobák száma', types: HOME, options: ['1+', '2+', '3+'] },
+  { key: 'haztipus', label: 'Háztípus', types: ['haz'], options: ['családi ház', 'ikerház', 'sorház', 'házrész', 'tanya', 'kúria'] },
+  { key: 'telektipus', label: 'Telek típusa', types: ['telek'], options: ['belterületi lakóövezeti', 'külterületi', 'üdülőtelek', 'mezőgazdasági', 'ipari'] },
+  { key: 'minBerlet', label: 'Minimum bérleti idő', deal: 'kiado', options: ['6 hónap', '12 hónap', '24 hónap'] }
+];
+const RANGES = [
+  { key: 'epitesEve', label: 'Építés éve', unit: '', types: HOME },
+  { key: 'telekterulet', label: 'Telekterület (m²)', unit: 'm²', types: ['telek'] }
+];
+const MAXES = [
+  { key: 'rezsi', label: 'Rezsi / hó max (Ft)', chip: 'Rezsi max', unit: 'Ft', deal: 'kiado' },
+  { key: 'kaucio', label: 'Kaució max (Ft)', chip: 'Kaució max', unit: 'Ft', deal: 'kiado' },
+  { key: 'bekoltozes', label: 'Beköltözhető legkésőbb', chip: 'Beköltözhető', unit: '', deal: 'kiado', date: true }
+];
+const TRIS = [{ key: 'haziallat', label: 'Háziállat hozható', deal: 'kiado' }, { key: 'dohanyzas', label: 'Dohányzás', deal: 'kiado' }];
+const TRI_OPTS = [{ v: 'igen', l: 'Igen' }, { v: 'nem', l: 'Nem' }, { v: '', l: 'Mindegy' }];
+const TAJOLAS = ['észak', 'dél', 'kelet', 'nyugat'];
+const EXTRAS = ['víz', 'gáz', 'villany', 'csatorna', 'kerítés', 'erkély', 'terasz', 'lift', 'klíma', 'parkolóhely', 'garázs', 'tároló', 'pince', 'medence', 'riasztó', 'bútorozott', 'gépesített'];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const fmt = (v) => v ? String(v).replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+const digits = (e) => e.target.value.replace(/[^\d\s]/g, '');
+const AGENT_ALL = { c3: true, c2: true, turbo: true };
+const AGENT_TOGGLES = [{ key: 'c3', label: '3%', title: 'Magánszemély tulajdonosok hirdetései (3% + ÁFA jutalék)' }, { key: 'c2', label: '2%', title: 'Befektetők hirdetései (2% + ÁFA jutalék)' }, { key: 'turbo', label: 'Turbó', title: 'Turbó módú hirdetések, amelyeket más portálokon is hirdethet' }];
+const EMPTY = { comm: AGENT_ALL, megye: '', city: '', priceMin: '', priceMax: '', areaMin: '', areaMax: '', rooms: 0, adv: {}, tajolas: [], extras: [] };
+
+class Component extends DCLogic {
+  state = { deal: this.props.initialDeal || 'elado', type: this.props.initialType || 'lakas', advOpen: false, mobile: false, sheet: false, ...EMPTY };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches, sheet: this.mq.matches && this.state.sheet });
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+    this._resetKey = this.props.resetKey; this._sheet = this.state.sheet;
+  }
+  componentWillUnmount() { this.mq && this.mq.removeEventListener('change', this.onMq); document.body.style.overflow = ''; }
+  componentDidUpdate(prev, prevState) {
+    if (this._resetKey !== this.props.resetKey) { const first = this._resetKey === undefined; this._resetKey = this.props.resetKey; if (!first) this.set({ ...EMPTY }); }
+    if (this._sheet !== this.state.sheet) { this._sheet = this.state.sheet; document.body.style.overflow = this.state.sheet ? 'hidden' : ''; }
+  }
+  search(instant) { this.props.onSearch && this.props.onSearch(this.filters(), !!instant); }
+  applies(f) {
+    const { deal, type } = this.state;
+    return (!f.types || f.types.includes(type)) && (!f.deal || f.deal === deal);
+  }
+  set(patch) { this.setState(patch, () => this.props.onChange && this.props.onChange(this.filters())); }
+  setNow(patch) { this.setState(patch, () => { this.props.onChange && this.props.onChange(this.filters()); this.search(true); }); }
+  setAdv(key, v) { this.set({ adv: { ...this.state.adv, [key]: v } }); }
+  filters() {
+    const s = this.state, adv = {};
+    Object.keys(s.adv).forEach((k) => { if (s.adv[k] !== '' && s.adv[k] != null) adv[k] = s.adv[k]; });
+    return { comm: this.props.agentMode ? s.comm : null, deal: s.deal, type: s.type, megye: s.megye, city: s.city, priceMin: s.priceMin, priceMax: s.priceMax, areaMin: s.areaMin, areaMax: s.areaMax, rooms: s.rooms, adv, tajolas: s.tajolas, extras: s.extras };
+  }
+  chipsList() {
+    const s = this.state, out = [], unit = s.deal === 'kiado' ? 'Ft/hó' : 'Ft';
+    const range = (a, b, u) => `${fmt(a) || '0'} – ${b ? fmt(b) : '∞'}${u ? ' ' + u : ''}`;
+    if (s.megye) out.push({ label: s.megye, clear: () => this.set({ megye: '' }) });
+    if (s.city) out.push({ label: s.city, clear: () => this.set({ city: '' }) });
+    if (s.priceMin || s.priceMax) out.push({ label: range(s.priceMin, s.priceMax, unit), clear: () => this.set({ priceMin: '', priceMax: '' }) });
+    if (s.areaMin || s.areaMax) out.push({ label: range(s.areaMin, s.areaMax, 'm²'), clear: () => this.set({ areaMin: '', areaMax: '' }) });
+    if (s.rooms && s.type !== 'telek') out.push({ label: `${s.rooms}+ szoba`, clear: () => this.set({ rooms: 0 }) });
+    SELECTS.filter((f) => this.applies(f) && s.adv[f.key]).forEach((f) => out.push({ label: `${f.label}: ${s.adv[f.key]}`, clear: () => this.setAdv(f.key, '') }));
+    RANGES.filter((f) => this.applies(f) && (s.adv[f.key + 'Min'] || s.adv[f.key + 'Max'])).forEach((f) => out.push({ label: `${f.label.replace(/ \(.*\)/, '')}: ${range(s.adv[f.key + 'Min'], s.adv[f.key + 'Max'], f.unit)}`, clear: () => this.set({ adv: { ...s.adv, [f.key + 'Min']: '', [f.key + 'Max']: '' } }) }));
+    MAXES.filter((f) => this.applies(f) && s.adv[f.key]).forEach((f) => out.push({ label: `${f.chip}: ${f.date ? s.adv[f.key] : fmt(s.adv[f.key]) + ' ' + f.unit}`, clear: () => this.setAdv(f.key, '') }));
+    TRIS.filter((f) => this.applies(f) && s.adv[f.key]).forEach((f) => out.push({ label: `${f.label}: ${s.adv[f.key]}`, clear: () => this.setAdv(f.key, '') }));
+    if (HOME.includes(s.type) && s.adv.ujepitesu) out.push({ label: 'Új építésű', clear: () => this.setAdv('ujepitesu', '') });
+    s.extras.forEach((x) => out.push({ label: cap(x), clear: () => this.set({ extras: this.state.extras.filter((y) => y !== x) }) }));
+    return out;
+  }
+  renderVals() {
+    const s = this.state;
+    const chips = this.chipsList();
+    const basicKeys = ['megye', 'city', 'priceMin', 'priceMax', 'areaMin', 'areaMax'];
+    const basicCount = (s.megye ? 1 : 0) + (s.city ? 1 : 0) + ((s.priceMin || s.priceMax) ? 1 : 0) + ((s.areaMin || s.areaMax) ? 1 : 0) + ((s.rooms && s.type !== 'telek') ? 1 : 0);
+    const advCount = chips.length - basicCount;
+    const on = (active) => active ? { bg: '#0D9488', ink: '#FFFFFF', border: '#0D9488' } : { bg: '#FFFFFF', ink: '#1F2423', border: '#DCE2E1' };
+    return {
+      counties: COUNTIES,
+      agentMode: !!this.props.agentMode,
+      agentToggles: AGENT_TOGGLES.map((g) => { const a = !!s.comm[g.key]; return { label: g.label, title: g.title, pressed: a ? 'true' : 'false', bg: a ? '#111413' : '#FFFFFF', ink: a ? '#FFFFFF' : '#1F2423', border: a ? '#111413' : '#DCE2E1', iconInk: a ? '#11CFBE' : '#1F2423', checkOpacity: '1', icon: g.key === 'turbo' ? 'M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z' : (a ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14'), toggle: () => this.setNow({ comm: { ...s.comm, [g.key]: !a } }) }; }),
+      deals: DEALS.map((d) => { const a = s.deal === d.id; return { label: d.label, checked: a ? 'true' : 'false', bg: a ? '#FFFFFF' : 'transparent', ink: a ? '#111413' : '#4A5452', shadow: a ? '0 1px 3px rgba(17,20,19,.12)' : 'none', select: () => this.setNow({ deal: d.id }) }; }),
+      types: TYPES.map((t) => { const a = s.type === t.id; return { label: t.label, checked: a ? 'true' : 'false', ...(a ? { bg: '#1F2423', ink: '#FFFFFF', border: '#1F2423' } : { bg: '#FFFFFF', ink: '#1F2423', border: '#DCE2E1' }), select: () => this.setNow({ type: t.id }) }; }),
+      megye: s.megye, city: s.city, priceMin: s.priceMin, priceMax: s.priceMax, areaMin: s.areaMin, areaMax: s.areaMax,
+      priceUnit: s.deal === 'kiado' ? 'Ft/hó' : 'Ft',
+      onMegye: (e) => this.set({ megye: e.target.value }),
+      onCity: (e) => this.set({ city: e.target.value }),
+      onPriceMin: (e) => this.set({ priceMin: digits(e) }), onPriceMax: (e) => this.set({ priceMax: digits(e) }),
+      onAreaMin: (e) => this.set({ areaMin: digits(e) }), onAreaMax: (e) => this.set({ areaMax: digits(e) }),
+      showRooms: s.type !== 'telek',
+      rooms: [1, 2, 3, 4].map((n, i) => { const a = s.rooms === n; const c = on(a); return { label: `${n}+`, pressed: a ? 'true' : 'false', bg: c.bg, ink: c.ink, divider: i ? '1px solid #DCE2E1' : '0', toggle: () => this.set({ rooms: a ? 0 : n }) }; }),
+      onSubmit: (e) => { e.preventDefault(); this.search(); if (s.sheet) this.setState({ sheet: false }); },
+      showCompact: s.mobile, sheetOpen: s.sheet,
+      sheetRole: s.sheet ? 'dialog' : undefined, sheetModal: s.sheet ? 'true' : undefined,
+      wrapDisplay: !s.mobile ? 'block' : (s.sheet ? 'flex' : 'none'), wrapPos: s.sheet ? 'fixed' : 'static', wrapBg: s.sheet ? 'rgba(17,20,19,.55)' : 'transparent',
+      formMaxH: s.sheet ? '92vh' : 'none', formOverflow: s.sheet ? 'auto' : 'visible', formRadius: s.sheet ? '24px 24px 0 0' : '24px',
+      openSheet: () => this.setState({ sheet: true, advOpen: true }),
+      closeSheet: () => this.setState({ sheet: false }),
+      onBackdrop: (e) => { if (s.sheet && e.target === e.currentTarget) this.setState({ sheet: false }); },
+      applySheet: () => { this.search(); this.setState({ sheet: false }); },
+      onCompactKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.search(); } },
+      resultCount: this.props.resultCount ?? '[N]',
+      hasFilterCount: chips.length > 0, filterCount: chips.length,
+      advOpen: s.advOpen, advOpenAttr: s.advOpen ? 'true' : 'false', chevron: s.advOpen ? 'rotate(180deg)' : 'none',
+      toggleAdv: () => this.setState({ advOpen: !s.advOpen }),
+      hasAdvCount: advCount > 0, advCount,
+      advSelects: SELECTS.filter((f) => this.applies(f)).map((f) => ({ id: 'ps-' + f.key, label: f.label, options: f.options, value: s.adv[f.key] || '', onChange: (e) => this.setAdv(f.key, e.target.value) })),
+      advRanges: RANGES.filter((f) => this.applies(f)).map((f) => ({ label: f.label, minLabel: f.label + ' minimum', maxLabel: f.label + ' maximum', min: s.adv[f.key + 'Min'] || '', max: s.adv[f.key + 'Max'] || '', onMin: (e) => this.setAdv(f.key + 'Min', digits(e)), onMax: (e) => this.setAdv(f.key + 'Max', digits(e)) })),
+      advMaxes: MAXES.filter((f) => this.applies(f)).map((f) => ({ id: 'ps-' + f.key, label: f.label, inputType: f.date ? 'date' : 'text', inputMode: f.date ? 'none' : 'numeric', placeholder: f.date ? '' : 'pl. 50 000', value: s.adv[f.key] || '', onChange: (e) => this.setAdv(f.key, f.date ? e.target.value : digits(e)) })),
+      advTris: TRIS.filter((f) => this.applies(f)).map((f) => ({ label: f.label, opts: TRI_OPTS.map((o, i) => { const a = (s.adv[f.key] || '') === o.v; const c = on(a); return { label: o.l, pressed: a ? 'true' : 'false', bg: c.bg, ink: c.ink, divider: i ? '1px solid #DCE2E1' : '0', select: () => this.setAdv(f.key, o.v) }; }) })),
+      showTajolas: HOME.includes(s.type),
+      showUj: HOME.includes(s.type), ujChecked: !!s.adv.ujepitesu, toggleUj: () => this.setAdv('ujepitesu', s.adv.ujepitesu ? '' : true),
+      ujBorder: s.adv.ujepitesu ? '#0D9488' : '#DCE2E1', ujBg: s.adv.ujepitesu ? 'rgba(13,148,136,.06)' : '#FFFFFF',
+      tajolas: TAJOLAS.map((t) => { const a = s.tajolas.includes(t); return { label: cap(t), pressed: a ? 'true' : 'false', ...on(a), toggle: () => this.set({ tajolas: a ? s.tajolas.filter((x) => x !== t) : [...s.tajolas, t] }) }; }),
+      extras: EXTRAS.map((x) => { const a = s.extras.includes(x); return { label: cap(x), checked: a, toggle: () => this.set({ extras: a ? s.extras.filter((y) => y !== x) : [...s.extras, x] }) }; }),
+      hasChips: chips.length > 0,
+      chips: chips.map((c) => ({ label: c.label, removeLabel: `Szűrő eltávolítása: ${c.label}`, remove: c.clear })),
+      clearAll: () => this.set({ ...EMPTY })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tulajdonosoknak</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:420px){[data-eseti-logo]{height:34px !important}}[data-eseti-hero]{display:flex;flex-direction:column;min-height:460px}[data-eseti-hero-body]{flex:1 1 auto;justify-content:center;width:100%;box-sizing:border-box}@media (max-width:767px){[data-eseti-hero]{min-height:360px}}@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}[data-eseti-cta]{padding:0 14px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=radio]:focus-visible,[role=menuitem]:focus-visible,[role=tab]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}@media (max-width:420px){[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}[data-eseti-cta]{padding:0 12px !important;font-size:13px !important}[data-eseti-word]{font-size:16px !important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0D9488}a:hover{color:#0B7A70}*{box-sizing:border-box}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}details[open] .gyik-plus{transform:rotate(45deg)}
+#hogyan,#csomagok,#elonyok,#gyik{scroll-margin-top:24px}
+.ss{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:40px;height:30rem;overflow-y:auto;border-radius:24px;padding:40px;background-color:#111413;background-image:radial-gradient(55% 90% at 50% 50%, rgba(17,207,190,.26), transparent 70%),radial-gradient(45% 80% at 50% 50%, rgba(13,148,136,.2), transparent 70%);background-size:180% 180%,160% 160%;background-repeat:no-repeat;background-position:100% 0%,0% 100%;animation:ss-glow 16s ease-in-out infinite;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.ss-text{position:relative;display:flex;align-items:flex-start;padding:0 16px}
+.ss-item{margin:80px 0}
+.ss-item h3,.ss-item p{transition:opacity .4s ease}
+.ss-card{position:sticky;top:calc(15rem - 160px);margin-top:calc(15rem - 160px);justify-self:center;align-self:start;display:none;width:320px;height:240px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 45%,rgba(17,207,190,.08) 100%);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 24px 60px -24px rgba(0,0,0,.7)}
+.ss-card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 20% 0%, rgba(255,255,255,.22), transparent 55%)}
+.ss-card>*{position:relative}
+@keyframes ss-glow{0%{background-position:100% 0%,0% 100%}33%{background-position:60% 30%,25% 70%}66%{background-position:85% 55%,10% 40%}100%{background-position:100% 0%,0% 100%}}
+@media (min-width:1024px){.ss{grid-template-columns:minmax(0,1fr) minmax(0,1fr);scroll-snap-type:y mandatory;scroll-padding-top:calc(15rem - 120px)}.ss-item{scroll-snap-align:start}.ss-card{display:block}}
+@media (max-width:767px){.ss{padding:24px 16px;height:26rem}.ss-item{margin:56px 0}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.ss{animation:none}.ss-item h3,.ss-item p{transition:none}}
+</style>
+</helmet>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;background:#FFFFFF;min-height:100vh;display:flex;flex-direction:column">
+<section data-eseti-hero="" data-screen-label="Tulajdonosoknak intro" style="isolation:isolate;position:relative;z-index:1;background-color:#111413;background-image:radial-gradient(55% 90% at 78% 0%, rgba(17,207,190,.18), transparent 70%), radial-gradient(45% 80% at 0% 100%, rgba(13,148,136,.12), transparent 70%);color:#FFFFFF;box-shadow:0 18px 40px -18px rgba(17,20,19,.45)">
+<dc-import name="HeroShader" hint-size="0px,0px"></dc-import>
+<header data-eseti-hdr="" style="position:relative;display:flex;align-items:center;gap:24px;padding:24px clamp(20px,3vw,32px)">
+<a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none">
+<img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none">
+</a>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav data-eseti-nav="" aria-label="Fő navigáció" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;white-space:nowrap;background:linear-gradient(145deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 45%, rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(255,255,255,.06), 0 16px 40px -18px rgba(0,0,0,.55)">
+<a href="Ingatlanok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanok</a>
+<a href="Tulajdonosoknak.dc.html" data-guest-only="" aria-current="page" style="color:#FFFFFF;background:rgba(255,255,255,.1);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px">Tulajdonosoknak</a>
+<a href="Ingatlanosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanosoknak</a>
+<a href="Szolgaltatok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Szolgáltatók</a>
+<a href="Kapcsolat.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Kapcsolat</a>
+</nav>
+</sc-if>
+<div data-eseti-right="" style="margin-left:auto;display:flex;align-items:center;gap:12px">
+<dc-import name="MobileNav" current="Tulajdonosoknak.dc.html" hint-size="0px,36px"></dc-import>
+<dc-import name="AccountMenu" hint-size="80px,36px"></dc-import>
+</div>
+</header>
+<div data-eseti-hero-body="" style="max-width:1320px;margin:0 auto;padding:clamp(16px,2vw,24px) clamp(20px,3vw,32px) clamp(24px,3vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+<h1 style="margin:0;max-width:22ch;font-size:clamp(34px,3.8vw,56px);line-height:1.02;font-weight:700;letter-spacing:-0.04em;text-wrap:balance">Hirdessen ingyen, kizárólagos szerződés nélkül.</h1>
+<p style="margin:0;max-width:600px;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#A6B0AE;text-wrap:pretty">Magánszemélyként a saját otthonát, cégként a teljes állományát hirdetheti, fix jutalékkal.</p>
+<ul aria-label="Előnyök" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:500;color:rgba(255,255,255,.82)">
+<li style="display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Ingyenes hirdetés</li>
+<li style="display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Nincs kizárólagos szerződés</li>
+<li style="display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Jutalék csak eredményért</li>
+</ul>
+</div>
+</section>
+<main style="flex:1">
+
+<section id="hogyan" aria-labelledby="hogyan-cim" style="max-width:calc(1200px + 2 * clamp(20px,4vw,48px));margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,4vw,48px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:start">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 id="hogyan-cim" style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-0.03em;text-wrap:balance">Négy lépés, és csak eredmény után fizet.</h2>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#4A5452;text-wrap:pretty">Magánszemélyként és cégként is így működik: Ön feladja a hirdetést, az ingatlanosok a saját vevőiknek ajánlják, és csak az keresi, akinek konkrét vevője van.</p>
+</div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+<li style="display:flex;align-items:flex-start;gap:14px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#0D9488;color:#FFFFFF;font-size:15px;font-weight:700;display:grid;place-items:center">1</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;background:#F2F4F4"><h3 style="margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.01em">Regisztráljon</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4A5452;text-wrap:pretty">Pár perc, magánszemélyként vagy cégként. E-mail címét egy linkkel erősíti meg.</p></div></li>
+<li style="display:flex;align-items:flex-start;gap:14px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#0D9488;color:#FFFFFF;font-size:15px;font-weight:700;display:grid;place-items:center">2</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;background:#F2F4F4"><h3 style="margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.01em">Töltse fel az ingatlant</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4A5452;text-wrap:pretty">Egyenként vagy tömegesen, fotókkal és irányárral. A jutalék fix, és benne van az árban.</p></div></li>
+<li style="display:flex;align-items:flex-start;gap:14px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#0D9488;color:#FFFFFF;font-size:15px;font-weight:700;display:grid;place-items:center">3</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;background:#F2F4F4"><h3 style="margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.01em">Sok ingatlanos látja</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4A5452;text-wrap:pretty">Az előfizető ingatlanosok a saját vevőiknek ajánlják. Elérhetősége nyilvánosan rejtve marad.</p></div></li>
+<li style="display:flex;align-items:flex-start;gap:14px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#0D9488;color:#FFFFFF;font-size:15px;font-weight:700;display:grid;place-items:center">4</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;background:#F2F4F4"><h3 style="margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.01em">Csak vevőjelölttel keresik</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4A5452;text-wrap:pretty">Ha egy ingatlanosnak konkrét vevője van, eseti szerződést köt Önnel arra az egy vevőre.</p></div></li>
+<li style="display:flex;align-items:flex-start;gap:14px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:#111413;color:#11CFBE;font-size:15px;font-weight:700;display:grid;place-items:center">✓</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;background:#111413;color:#FFFFFF"><h3 style="margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.01em">Jutalék csak eredményért</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#C9D1CF;text-wrap:pretty">Ha a bemutatott vevő megveszi vagy kibérli, jár az előre ismert jutalék. Ha nem, nincs fizetnivaló.</p></div></li>
+</ol>
+</section>
+
+<section id="csomagok" aria-label="Mit kap tulajdonosként és befektetőként" style="margin-top:clamp(56px,8vw,104px);background:#F2F4F4;padding:clamp(48px,6vw,80px) clamp(20px,4vw,48px)">
+<div style="max-width:1200px;margin:0 auto 32px"><h2 style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-0.03em">Hogyan hirdetsz?</h2></div>
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;align-items:stretch">
+<article aria-labelledby="cs-tul" style="display:flex;flex-direction:column;gap:20px;padding:10px 10px 24px;border-radius:24px;background:#FFFFFF;border:1px solid #E1E6E5;box-shadow:0 1px 2px rgba(13,148,136,.08)">
+<div style="display:flex;flex-direction:column;gap:28px;padding:22px;border-radius:18px;background:#F2F4F4">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span style="font-size:15px;font-weight:500;color:#1F2423">Magánszemélyeknek</span><span style="height:28px;padding:0 12px;border-radius:999px;background:rgba(13,148,136,.12);color:#0B6F66;font-size:13px;font-weight:600;display:inline-flex;align-items:center">Ingyenes hirdetés</span></div>
+<h2 id="cs-tul" style="margin:0;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-0.02em">Saját otthona eladásához<br><span style="color:#56605E;font-weight:500">vagy kiadásához, szerződés nélkül</span></h2>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:15px;color:#4A5452"><strong style="font-size:34px;font-weight:700;letter-spacing:-0.03em;color:#1F2423">3%</strong> + ÁFA jutalék</span>
+<a href="#hirdetesfeladas" style="height:40px;padding:0 14px 0 4px;border-radius:10px;background:#111413;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;align-self:flex-start" style-hover="background:#1F2423;color:#FFFFFF"><span aria-hidden="true" style="width:32px;height:32px;border-radius:7px;background:#11CFBE;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"></path></svg></span>Hirdetést adok fel</a>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#FFFFFF;border:1px solid #E1E6E5"><span style="font-size:24px;font-weight:700;letter-spacing:-0.03em;color:#0D9488">5</span><span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.3"><strong style="font-weight:600;color:#1F2423">hirdetés ingyen</strong><span style="color:#56605E">egyszerre, magánszemélyként</span></span></div>
+</div>
+</div>
+<ul style="list-style:none;margin:0;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 24px;font-size:14px;color:#4A5452">
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#0D9488"></span>Jutalékkalkulátor</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#0D9488"></span>Bármikor törölhető hirdetés</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#0D9488"></span>Turbó mód</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#0D9488"></span>Rejtett elérhetőség</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#0D9488"></span>Nincs kizárólagosság</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#0D9488"></span>Jutalék csak eredmény után</li>
+</ul>
+</article>
+<article aria-labelledby="cs-bef" style="display:flex;flex-direction:column;gap:20px;padding:10px 10px 24px;border-radius:24px;background:#111413;color:#FFFFFF;box-shadow:0 24px 60px -28px rgba(17,20,19,.5)">
+<div style="display:flex;flex-direction:column;gap:28px;padding:22px;border-radius:18px;background-color:#1A201F;background-image:radial-gradient(70% 90% at 15% 0%, rgba(17,207,190,.16), transparent 70%);border:1px solid rgba(255,255,255,.06)">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span style="font-size:15px;font-weight:500;color:#F2F4F4">Befektetőknek</span><span style="height:28px;padding:0 12px;border-radius:999px;background:rgba(17,207,190,.16);color:#11CFBE;font-size:13px;font-weight:600;display:inline-flex;align-items:center">Cégeknek</span></div>
+<h2 id="cs-bef" style="margin:0;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-0.02em">Teljes állománya egy fiókban<br><span style="color:#A6B0AE;font-weight:500">tömeges feltöltéssel</span></h2>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:15px;color:#A6B0AE"><strong style="font-size:34px;font-weight:700;letter-spacing:-0.03em;color:#FFFFFF">2%</strong> + ÁFA jutalék</span>
+<sc-if value="{{ notInvestor }}" hint-placeholder-val="{{ true }}"><a href="#befektetok-regisztracio" style="height:40px;padding:0 14px 0 4px;border-radius:10px;background:#FFFFFF;color:#111413;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;align-self:flex-start" style-hover="background:#F2F4F4;color:#111413"><span aria-hidden="true" style="width:32px;height:32px;border-radius:7px;background:#11CFBE;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 011-1h9a1 1 0 011 1v16 M15 9h4a1 1 0 011 1v11 M3 21h18"></path></svg></span>Befektetői regisztráció</a></sc-if>
+<sc-if value="{{ investor }}" hint-placeholder-val="{{ false }}"><a href="Tomeges feltoltes.dc.html" style="height:40px;padding:0 14px 0 4px;border-radius:10px;background:#FFFFFF;color:#111413;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;align-self:flex-start" style-hover="background:#F2F4F4;color:#111413"><span aria-hidden="true" style="width:32px;height:32px;border-radius:7px;background:#11CFBE;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M4 10h16 M10 4v16"></path></svg></span>Tömeges feltöltés</a></sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)"><span style="font-size:24px;font-weight:700;letter-spacing:-0.03em;color:#11CFBE">5+</span><span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.3"><strong style="font-weight:600;color:#FFFFFF">hirdetés</strong><span style="color:#A6B0AE">a befektetői fiókhoz</span></span></div>
+</div>
+</div>
+<ul style="list-style:none;margin:0;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 24px;font-size:14px;color:#C9D1CF">
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#11CFBE"></span>Tömeges feltöltés</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#11CFBE"></span>Korlátlan hirdetés</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#11CFBE"></span>Számlázás a cég nevére</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#11CFBE"></span>Turbó hirdetésenként</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#11CFBE"></span>Rejtett elérhetőség</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#11CFBE"></span>Jutalék csak eredmény után</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="elonyok" aria-labelledby="elony-cim" style="max-width:calc(1200px + 2 * clamp(20px,4vw,48px));margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,4vw,48px) 0;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+<h2 id="elony-cim" style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-0.03em">Előnyeink</h2>
+</div>
+<div class="ss" onScroll="{{ onScrollList }}" tabIndex="0" aria-label="Előnyeink: görgethető lista">
+<div class="ss-text">
+<div style="max-width:640px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+<div class="ss-item">
+<h3 style="margin:0;font-size:clamp(28px,3vw,40px);line-height:1.08;font-weight:700;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance;opacity:{{ it.op }}">{{ it.title }}</h3>
+<p style="margin:20px 0 0;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:#C9D1CF;text-wrap:pretty;opacity:{{ it.op }}">{{ it.text }}</p>
+</div>
+</sc-for>
+<div style="height:160px"></div>
+</div>
+</div>
+<div class="ss-card" aria-hidden="true">
+<sc-if value="{{ c0 }}" hint-placeholder-val="{{ true }}">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;color:#FFFFFF">
+<span style="display:flex"><span style="width:52px;height:52px;border-radius:50%;background:#111413;border:3px solid rgba(255,255,255,.9);display:grid;place-items:center;font-size:15px;font-weight:700">KA</span><span style="width:52px;height:52px;margin-left:-12px;border-radius:50%;background:#0B3B37;border:3px solid rgba(255,255,255,.9);display:grid;place-items:center;font-size:15px;font-weight:700">NB</span><span style="width:52px;height:52px;margin-left:-12px;border-radius:50%;background:#FFFFFF;color:#111413;border:3px solid rgba(255,255,255,.9);display:grid;place-items:center;font-size:15px;font-weight:700">+5</span></span>
+<span style="font-size:15px;font-weight:600;text-align:center">Annyi ingatlanos, ahány csak hoz vevőt</span>
+</div>
+</sc-if>
+<sc-if value="{{ c1 }}" hint-placeholder-val="{{ false }}">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:#FFFFFF">
+<span style="width:64px;height:64px;border-radius:50%;background:#111413;display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A1.5 1.5 0 014.5 4h2l1.5 4-2 1.5a10 10 0 005 5L12.5 12.5l4 1.5v2a1.5 1.5 0 01-1.5 1.5A13.5 13.5 0 013 5.5z"></path></svg></span>
+<span style="font-size:56px;font-weight:700;line-height:1;letter-spacing:-0.04em">0</span>
+<span style="font-size:15px;font-weight:600">felesleges telefonhívás</span>
+</div>
+</sc-if>
+<sc-if value="{{ c2 }}" hint-placeholder-val="{{ false }}">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#FFFFFF">
+<span style="font-size:96px;font-weight:700;line-height:1;letter-spacing:-0.05em">%</span>
+<span style="height:30px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#111413;font-size:13px;font-weight:700;display:inline-flex;align-items:center">Fix · csak eredmény után</span>
+</div>
+</sc-if>
+<sc-if value="{{ c3 }}" hint-placeholder-val="{{ false }}">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;color:#FFFFFF">
+<span style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,.16)"><span style="width:40px;height:40px;border-radius:50%;background:#111413;display:grid;place-items:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5z M8 11V7a4 4 0 018 0v4"></path></svg></span><span style="display:flex;flex-direction:column;gap:3px"><strong style="font-size:14px">Tulajdonos elérhetősége</strong><span style="font-size:13px;opacity:.9">Rejtett · +36 •• ••• ••••</span></span></span>
+<span style="font-size:14px;font-weight:600;text-align:center">Nyilvánosan senki sem látja</span>
+</div>
+</sc-if>
+<sc-if value="{{ c4 }}" hint-placeholder-val="{{ false }}">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;color:#FFFFFF">
+<span style="width:64px;height:64px;border-radius:50%;background:#111413;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#11CFBE" stroke="#11CFBE" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"></path></svg></span>
+<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><span style="height:26px;padding:0 10px;border-radius:999px;background:#FFFFFF;color:#111413;font-size:12px;font-weight:700;display:inline-flex;align-items:center">eseti.net</span><span style="height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12px;font-weight:600;display:inline-flex;align-items:center">+ más portálok</span></span>
+</div>
+</sc-if>
+<sc-if value="{{ c5 }}" hint-placeholder-val="{{ false }}">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;color:#FFFFFF">
+<span style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.14)"><span style="width:44px;height:34px;border-radius:8px;background:rgba(255,255,255,.25);flex:none"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><strong style="font-size:14px">Eladó lakás</strong><span style="font-size:12px;opacity:.85">Budapest, XIII.</span></span><span style="width:32px;height:32px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></span><span style="width:32px;height:32px;border-radius:50%;background:#C53030;display:grid;place-items:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg></span></span>
+<span style="font-size:14px;font-weight:600;text-align:center">Módosítás vagy törlés egy kattintással</span>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="gyik" aria-labelledby="gyik-cim" style="margin-top:clamp(56px,8vw,104px);background:#F2F4F4;border-top:1px solid #E1E6E5;padding:clamp(56px,8vw,104px) clamp(20px,4vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+<h2 id="gyik-cim" style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-0.03em">Gyakori kérdések</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px;align-items:start">
+<details style="border-radius:16px;background:#FFFFFF;border:1px solid #E1E6E5;padding:0 20px"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:17px;font-weight:600;cursor:pointer">Mi történik, ha én magam adom el az ingatlant?<span class="gyik-plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0D9488;transition:transform .2s">+</span></summary><p style="margin:0;padding:0 0 18px;font-size:16px;line-height:1.6;color:#4A5452">Ilyenkor nincs jutalék. Az eseti szerződés csak arra a vevőre szól, akit az ingatlanos bemutatott.</p></details>
+<details style="border-radius:16px;background:#FFFFFF;border:1px solid #E1E6E5;padding:0 20px"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:17px;font-weight:600;cursor:pointer">Ki látja a telefonszámomat?<span class="gyik-plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0D9488;transition:transform .2s">+</span></summary><p style="margin:0;padding:0 0 18px;font-size:16px;line-height:1.6;color:#4A5452">Nyilvánosan senki. Csak az előfizető ingatlanosok kérhetik le, ha az ingatlan érdekli őket egy vevőjük számára.</p></details>
+<details style="border-radius:16px;background:#FFFFFF;border:1px solid #E1E6E5;padding:0 20px"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:17px;font-weight:600;cursor:pointer">Dolgozhatok egyszerre több ingatlanossal?<span class="gyik-plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0D9488;transition:transform .2s">+</span></summary><p style="margin:0;padding:0 0 18px;font-size:16px;line-height:1.6;color:#4A5452">Igen. Bármennyi ingatlanos hozhat vevőt, mindegyikkel külön eseti szerződést köt a saját vevőjére.</p></details>
+<details style="border-radius:16px;background:#FFFFFF;border:1px solid #E1E6E5;padding:0 20px"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:17px;font-weight:600;cursor:pointer">Pontosan mit írok alá?<span class="gyik-plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0D9488;transition:transform .2s">+</span></summary><p style="margin:0;padding:0 0 18px;font-size:16px;line-height:1.6;color:#4A5452">Egy rövid eseti szerződést, amely egyetlen bemutatott vevőre szól, és az adott ügyletig érvényes. Nincs kizárólagosság.</p></details>
+<details style="border-radius:16px;background:#FFFFFF;border:1px solid #E1E6E5;padding:0 20px"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:17px;font-weight:600;cursor:pointer">Turbó módban elveszítem az irányítást?<span class="gyik-plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0D9488;transition:transform .2s">+</span></summary><p style="margin:0;padding:0 0 18px;font-size:16px;line-height:1.6;color:#4A5452">Nem. Csak az eseti.net-en regisztrált ingatlanosok hirdethetik más portálokon, ugyanazzal a jutalékkal és eseti szerződéssel.</p></details>
+<details style="border-radius:16px;background:#FFFFFF;border:1px solid #E1E6E5;padding:0 20px"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:17px;font-weight:600;cursor:pointer">Magánszemélyként vagy befektetőként regisztráljak?<span class="gyik-plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0D9488;transition:transform .2s">+</span></summary><p style="margin:0;padding:0 0 18px;font-size:16px;line-height:1.6;color:#4A5452">Magánszemélyként legfeljebb 5 ingatlant hirdethet ingyen, fix 3% + ÁFA jutalékkal. Befektetőként cégként regisztrál, legalább 5 hirdetéssel, tömeges feltöltéssel és fix 2% + ÁFA jutalékkal.</p></details>
+</div>
+</div>
+</section>
+</main>
+<footer style="margin-top:auto;background:#F2F4F4;padding:48px clamp(20px,4vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px">
+<a href="Eseti Homepage.dc.html" style="display:flex;align-items:center;gap:10px;color:#1F2423;text-decoration:none"><img src="assets/eseti-logo-light.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none"></a>
+<nav aria-label="Lábléc" style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px">
+<a href="#aszf" style="color:#1F2423;text-decoration:none">ÁSZF</a>
+<a href="#adatvedelem" style="color:#1F2423;text-decoration:none">Adatvédelem</a>
+<a href="Kapcsolat.dc.html" style="color:#1F2423;text-decoration:none">Kapcsolat</a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:#4A5452"><span>© 2026 eseti.net</span></div>
+</div>
+</footer>
+</div>
+<dc-import name="LoginModal" hint-size="0px,0px"></dc-import>
+<dc-import name="SubscribeModal" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ITEMS = [
+  { title: 'Nincs kizárólagos szerződés', text: 'Nem köti magát hónapokra egyetlen irodához. Annyi ingatlanossal dolgozik, ahány vevőt hoz, és közben maga is eladhat.' },
+  { title: 'Csak valós vevőjelöltek', text: 'Csak az az ingatlanos keresi meg, akinek konkrét vevője vagy bérlője van az ingatlanára. Nincs felesleges telefonhívás és nincs nézelődő érdeklődő.' },
+  { title: 'Fix jutalék, csak eredményért', text: 'A jutalék mértéke fix és előre ismert, már benne van a hirdetésben. Csak akkor jár, ha az ingatlanos által bemutatott vevő veszi meg vagy bérli ki az ingatlant.' },
+  { title: 'Védett elérhetőség', text: 'Telefonszáma és e-mail címe nyilvánosan nem jelenik meg. Csak az előfizető ingatlanosok kérhetik le, amikor vevőjük van.' },
+  { title: 'Turbó mód: több portál, több vevő', text: 'Feladáskor bekapcsolhatja, és az eseti.net regisztrált ingatlanosai más ingatlanportálokon is hirdethetik az ingatlant. A jutalék és az eseti szerződés ugyanaz marad.' },
+  { title: 'Bármikor módosítható', text: 'Az árat, a leírást és a fotókat bármikor módosíthatja, a hirdetést szüneteltetheti vagy törölheti. Nincs felmondási idő és nincs kötöttség.' }
+];
+const BG = ['#111413', '#0B1A18', '#161B1A'];
+const GRAD = [
+  'linear-gradient(to bottom right, #11CFBE, #0D9488)',
+  'linear-gradient(to bottom right, #0D9488, #0B3B37)',
+  'linear-gradient(to bottom right, #0B7A70, #11CFBE)'
+];
+const pick = (el, n) => {
+  const items = el.querySelectorAll('.ss-item');
+  const line = el.getBoundingClientRect().top + Math.min(120, el.clientHeight / 4);
+  let best = 0, bestD = Infinity;
+  items.forEach((it, i) => { const d = Math.abs(it.getBoundingClientRect().top - line); if (d < bestD) { bestD = d; best = i; } });
+  return Math.min(best, n - 1);
+};
+const read = () => { try { return JSON.parse(localStorage.getItem('eseti-auth') || 'null'); } catch (e) { return null; } };
+class Component extends DCLogic {
+  state = { mobile: false, auth: null, act: 0 };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches });
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+    this.sync = () => this.setState({ auth: read() }); this.sync();
+    window.addEventListener('eseti-auth-change', this.sync); window.addEventListener('storage', this.sync);
+  }
+  componentWillUnmount() {
+    this.mq && this.mq.removeEventListener('change', this.onMq);
+    window.removeEventListener('eseti-auth-change', this.sync); window.removeEventListener('storage', this.sync);
+  }
+  renderVals() {
+    const s = this.state, a = s.auth, investor = !!(a && a.role === 'owner' && a.sub === 'befekteto');
+    const k = s.act;
+    return {
+      showNav: !s.mobile, investor, notInvestor: !investor,
+      items: ITEMS.map((x, i) => ({ ...x, op: i === k ? 1 : 0.3 })),
+      ssBg: BG[k % BG.length], ssGrad: GRAD[k % GRAD.length],
+      c0: k === 0, c1: k === 1, c2: k === 2, c3: k === 3, c4: k === 4, c5: k === 5,
+      onScrollList: (e) => { const i = pick(e.currentTarget, ITEMS.length); if (i !== this.state.act) this.setState({ act: i }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

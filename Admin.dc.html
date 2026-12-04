@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Admin – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:420px){[data-eseti-logo]{height:34px !important}}@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}[data-eseti-cta]{padding:0 14px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=radio]:focus-visible,[role=menuitem]:focus-visible,[role=tab]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}@media (max-width:420px){[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}[data-eseti-cta]{padding:0 12px !important;font-size:13px !important}[data-eseti-word]{font-size:16px !important}}body{margin:0;background:#F2F4F4;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0D9488}a:hover{color:#0B7A70}*{box-sizing:border-box}</style>
+<script src="./eseti-store.js"></script>
+<script src="./eseti-chat.js"></script>
+</helmet>
+<sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Admin belépés" style="min-height:100vh;display:grid;place-items:center;padding:24px;font-family:'Onest',system-ui,sans-serif;color:#FFFFFF;background-color:#111413;background-image:radial-gradient(55% 70% at 80% 0%, rgba(17,207,190,.2), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(13,148,136,.14), transparent 70%)">
+<form onSubmit="{{ login }}" style="margin:0;width:100%;max-width:420px;display:flex;flex-direction:column;gap:20px;padding:clamp(24px,5vw,40px);border-radius:24px;background:#FFFFFF;color:#1F2423;box-shadow:0 30px 80px -24px rgba(0,0,0,.6)">
+<div style="display:flex;align-items:center;gap:10px"><a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#1F2423;text-decoration:none"><img src="assets/eseti-logo-light.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none"></a><span style="height:24px;padding:0 10px;border-radius:999px;background:#111413;color:#FFFFFF;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center">Admin</span></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-0.03em">Admin belépés</h1>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#4A5452">Csak az eseti.net munkatársainak.</p>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">E-mail cím<input name="email" type="email" autoComplete="username" required style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Jelszó<input name="jelszo" type="password" autoComplete="current-password" required style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:12px 14px;border-radius:12px;background:#FFF5F5;border:1px solid #F3C4C4;font-size:14px;font-weight:600;color:#8A2424">Hibás e-mail cím vagy jelszó.</p></sc-if>
+<button type="submit" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#0B7A70">Belépés</button>
+<sc-if value="{{ testMode }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ testLogin }}" style="padding:12px 14px;border-radius:12px;border:1px dashed #C9D2D0;background:#FFFFFF;color:#4A5452;font:500 13px/1.5 'Onest',sans-serif;cursor:pointer;text-align:left">Tesztmód · admin@eseti.net / Admin1234 · kattintásra belép</button></sc-if>
+</form>
+</div>
+</sc-if>
+<sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;display:flex;flex-direction:{{ shellDir }};font-family:'Onest',system-ui,sans-serif;color:#1F2423;background:#F2F4F4">
+<aside style="flex:none;width:{{ sideW }};display:flex;flex-direction:column;gap:20px;padding:{{ sidePad }};color:#FFFFFF;background-color:#111413;background-image:radial-gradient(90% 40% at 100% 0%, rgba(17,207,190,.16), transparent 70%)">
+<div style="display:flex;align-items:center;gap:10px"><a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none"><img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:36px;width:auto;flex:none"></a><span style="height:22px;padding:0 8px;border-radius:999px;background:rgba(17,207,190,.14);color:#11CFBE;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center">Admin</span></div>
+<nav aria-label="Admin menü" style="display:flex;flex-direction:{{ navDir }};gap:4px;overflow-x:auto">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="9"><button type="button" aria-current="{{ n.current }}" onClick="{{ n.go }}" style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;height:40px;padding:0 12px;border:0;border-radius:10px;background:{{ n.bg }};color:{{ n.ink }};font:600 14px/1 'Onest',sans-serif;white-space:nowrap;cursor:pointer;text-align:left"><span>{{ n.label }}</span><sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#11CFBE;color:#111413;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ n.badge }}</span></sc-if></button></sc-for>
+</nav>
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)">
+<sc-if value="{{ demoData }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;line-height:1.45;color:#A6B0AE">Minta adatok: az üzenetek, a pénzügyek, a szolgáltatók és a saját ingatlanosok kitalált példák.</span></sc-if>
+<button type="button" onClick="{{ demoCash }}" title="Ideiglenes: a bevétel-értesítő bemutatásához" style="height:40px;border:1px dashed rgba(17,207,190,.6);border-radius:999px;background:rgba(17,207,190,.08);color:#11CFBE;font:600 13px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:rgba(17,207,190,.16)">Bevétel-értesítő · demó</button>
+<button type="button" onClick="{{ logout }}" style="height:40px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#FFFFFF;font:600 14px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:rgba(255,255,255,.1)">Kilépés</button>
+</div>
+</sc-if>
+</aside>
+<main data-screen-label="{{ v.title }}" style="flex:1;min-width:0;padding:clamp(16px,3vw,36px);display:flex;flex-direction:column;gap:24px">
+<header data-eseti-hdr="" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<h1 style="margin:0;font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:700;letter-spacing:-0.03em">{{ v.title }}</h1>
+<p style="margin:0;max-width:720px;font-size:15px;line-height:1.5;color:#4A5452;text-wrap:pretty">{{ v.sub }}</p>
+</div>
+<sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ logout }}" style="height:40px;padding:0 18px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 14px/1 'Onest',sans-serif;cursor:pointer">Kilépés</button></sc-if>
+</header>
+<sc-if value="{{ v.hasStats }}" hint-placeholder-val="{{ true }}">
+<dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px">
+<sc-for list="{{ v.stats }}" as="st" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;background:{{ st.bg }};color:{{ st.ink }};border:1px solid {{ st.border }}"><dt style="font-size:13px;font-weight:500;color:{{ st.labelInk }}">{{ st.k }}</dt><dd style="margin:0;font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ st.v }}</dd><sc-if value="{{ st.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:{{ st.labelInk }}">{{ st.s }}</span></sc-if></div></sc-for>
+</dl>
+</sc-if>
+<sc-if value="{{ v.hasBars }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">
+<sc-for list="{{ v.bars }}" as="b" hint-placeholder-count="2">
+<section style="display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5">
+<h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em">{{ b.title }}</h2>
+<sc-for list="{{ b.items }}" as="i" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span style="color:#4A5452">{{ i.label }}</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{ i.value }}</span></div><div style="height:8px;border-radius:999px;background:#EEF1F1;overflow:hidden"><div style="height:100%;width:{{ i.pct }};border-radius:999px;background:#0D9488"></div></div></div></sc-for>
+<sc-if value="{{ b.empty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#56605E">Még nincs adat.</p></sc-if>
+</section>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ v.showMap }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="terkep-cim" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;padding:20px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5">
+<div style="grid-column:span {{ mapSpan }};display:flex;flex-direction:column;gap:12px;min-width:0">
+<h2 id="terkep-cim" style="margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em">Megyei lefedettség</h2>
+<iframe ref="{{ mapRef }}" src="Admin megyeterkep.html" title="Magyarország megyéi, saját ingatlanosok lefedettsége" style="width:100%;aspect-ratio:5 / 3;border:0;display:block"></iframe>
+<div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#4A5452">
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#E1E6E5"></span>Nincs ingatlanos</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#0D9488,#0B3B37)"></span>1 ingatlanos</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#0B3B37,#111413)"></span>Cél elérve (2+)</span>
+<span>Megyehatárok: geoBoundaries</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;background:#F2F4F4;align-self:start">
+<span style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#0B6F66">{{ v.mapEyebrow }}</span>
+<span style="font-size:22px;font-weight:700;letter-spacing:-0.02em">{{ v.mapTitle }}</span>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4A5452;text-wrap:pretty">{{ v.mapText }}</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ v.mapNames }}" as="m" hint-placeholder-count="0"><li style="display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:10px;background:#FFFFFF;font-size:14px"><span style="font-weight:600">{{ m.name }}</span><span style="color:#56605E">{{ m.meta }}</span></li></sc-for>
+</ul>
+<sc-if value="{{ v.mapSelected }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clearMegye }}" style="align-self:flex-start;height:36px;padding:0 14px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 13px/1 'Onest',sans-serif;cursor:pointer">Összes megye mutatása</button></sc-if>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ v.hasForm }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ v.form.submit }}" style="margin:0;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5">
+<h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em">{{ v.form.title }}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px">
+<sc-for list="{{ v.form.fields }}" as="f" hint-placeholder-count="4">
+<label style="grid-column:{{ f.col }};display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">{{ f.label }}
+<sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}"><input name="{{ f.name }}" type="{{ f.type }}" required="{{ f.req }}" placeholder="{{ f.ph }}" style="height:44px;padding:0 12px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></sc-if>
+<sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}"><select name="{{ f.name }}" required="{{ f.req }}" style="height:44px;padding:0 12px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0;cursor:pointer"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="0"><option value="{{ o }}">{{ o }}</option></sc-for></select></sc-if>
+<sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}"><textarea name="{{ f.name }}" rows="5" required="{{ f.req }}" placeholder="{{ f.ph }}" style="padding:12px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1.5 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical;width:100%" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea></sc-if>
+</label>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px">
+<button type="submit" style="height:44px;padding:0 22px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#0B7A70">{{ v.form.cta }}</button>
+<span style="font-size:13px;line-height:1.45;color:#56605E">{{ v.form.hint }}</span>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{ v.hasNote }}" hint-placeholder-val="{{ false }}">
+<p role="note" style="margin:0;padding:14px 16px;border-radius:14px;background:rgba(13,148,136,.08);border:1px solid rgba(13,148,136,.3);font-size:14px;line-height:1.5;color:#1F2423;text-wrap:pretty">{{ v.note }}</p>
+</sc-if>
+<sc-if value="{{ v.hasDetail }}" hint-placeholder-val="{{ false }}">
+<article style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;background:#FFFFFF;border:1px solid #0D9488">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><h2 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-0.01em">{{ v.detail.title }}</h2><span style="font-size:14px;color:#56605E">{{ v.detail.meta }}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="{{ v.detail.mailto }}" style="height:36px;padding:0 14px;border-radius:999px;background:#111413;color:#FFFFFF;font:600 13px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#1F2423;color:#FFFFFF">Válasz e-mailben</a>
+<button type="button" onClick="{{ v.detail.close }}" style="height:36px;padding:0 14px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 13px/1 'Onest',sans-serif;cursor:pointer">Bezárás</button>
+</div>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#1F2423;white-space:pre-wrap;text-wrap:pretty">{{ v.detail.body }}</p>
+</article>
+</sc-if>
+<sc-if value="{{ v.hasTable }}" hint-placeholder-val="{{ false }}">
+<section style="display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em">{{ v.tableTitle }}</h2>
+<sc-if value="{{ v.search }}" hint-placeholder-val="{{ false }}"><input type="search" aria-label="Keresés" placeholder="Keresés név vagy e-mail alapján" value="{{ q }}" onChange="{{ onQ }}" style="flex:0 1 280px;height:40px;padding:0 12px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 14px/1 'Onest',sans-serif;color:#1F2423;outline:none;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></sc-if>
+</div>
+<sc-if value="{{ v.hasFilters }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Szűrők" style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ v.filters }}" as="f" hint-placeholder-count="4"><button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid {{ f.border }};background:{{ f.bg }};color:{{ f.ink }};font:600 13px/1 'Onest',sans-serif;cursor:pointer">{{ f.label }}</button></sc-for>
+</div>
+</sc-if>
+<div style="overflow-x:auto">
+<div style="min-width:{{ v.minW }}">
+<div style="display:grid;grid-template-columns:{{ v.grid }};gap:12px;padding:10px 0;border-bottom:1px solid #E1E6E5;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#56605E">
+<sc-for list="{{ v.cols }}" as="c" hint-placeholder-count="4"><span>{{ c }}</span></sc-for>
+</div>
+<sc-for list="{{ v.rows }}" as="r" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:{{ v.grid }};gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF1F1;font-size:14px;background:{{ r.bg }}">
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0"><sc-if value="{{ c.hasT }}" hint-placeholder-val="{{ true }}"><span style="font-weight:{{ c.w }};overflow-wrap:anywhere;font-variant-numeric:tabular-nums">{{ c.t }}</span></sc-if><sc-if value="{{ c.hasS }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#56605E;overflow-wrap:anywhere">{{ c.s }}</span></sc-if><sc-if value="{{ c.hasPill }}" hint-placeholder-val="{{ false }}"><span style="height:24px;padding:0 10px;border-radius:999px;background:{{ c.pillBg }};color:{{ c.pillInk }};font-size:12px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">{{ c.pill }}</span></sc-if></div></sc-for>
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px"><sc-for list="{{ r.actions }}" as="a" hint-placeholder-count="2"><button type="button" onClick="{{ a.run }}" style="height:32px;padding:0 12px;border:1px solid {{ a.border }};border-radius:999px;background:#FFFFFF;color:{{ a.ink }};font:600 13px/1 'Onest',sans-serif;cursor:pointer;white-space:nowrap" style-hover="background:#F2F4F4">{{ a.label }}</button></sc-for></div>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ v.isEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:20px;border-radius:14px;border:1px dashed #D3DAD9;font-size:14px;color:#4A5452">{{ v.empty }}</p></sc-if>
+</section>
+</sc-if>
+</main>
+</div>
+<sc-if value="{{ cashOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ cashBackdrop }}" style="position:fixed;inset:0;z-index:210;background:rgba(17,20,19,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Onest',system-ui,sans-serif">
+<div role="dialog" aria-modal="true" aria-labelledby="cash-cim" style="width:100%;max-width:420px;max-height:92vh;overflow:auto;border-radius:24px;background-color:#111413;background-image:radial-gradient(90% 60% at 50% 0%, rgba(17,207,190,.22), transparent 70%);color:#FFFFFF;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);display:flex;flex-direction:column">
+<img src="assets/i-look-good.gif" alt="Elégedett férfi a kamerába néz: I look good." style="display:block;width:100%;height:auto;border-radius:24px 24px 0 0"></img>
+<div style="display:flex;flex-direction:column;gap:16px;padding:22px 24px 24px">
+<div style="display:flex;flex-direction:column;gap:4px;text-align:center">
+<h2 id="cash-cim" style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.02em">Bevétel érkezett!</h2>
+<span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#11CFBE">{{ cashEyebrow }}</span>
+<span style="font-size:34px;font-weight:800;letter-spacing:-0.03em;color:#11CFBE;font-variant-numeric:tabular-nums">{{ cashTotal }}</span>
+</div>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ cashItems }}" as="c" hint-placeholder-count="2"><li style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)"><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:600;overflow-wrap:anywhere">{{ c.label }}</span><span style="font-size:12px;color:#A6B0AE">{{ c.date }}</span></span><span style="flex:none;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums">{{ c.amount }}</span></li></sc-for>
+</ul>
+<sc-if value="{{ cashMore }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#A6B0AE;text-align:center">{{ cashMoreLabel }}</span></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{ cashFinance }}" style="flex:1 1 160px;height:46px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:rgba(255,255,255,.1)">Pénzügyek</button>
+<button type="button" onClick="{{ cashClose }}" style="flex:1 1 160px;height:46px;border:0;border-radius:999px;background:#11CFBE;color:#111413;font:700 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#3EDCCD">Szuper!</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ dlgOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:200;background:rgba(17,20,19,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Onest',system-ui,sans-serif;color:#1F2423">
+<div role="alertdialog" aria-modal="true" aria-labelledby="adm-dlg" style="width:100%;max-width:460px;padding:28px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 80px -24px rgba(17,20,19,.5)">
+<h2 id="adm-dlg" style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em">{{ dlg.title }}</h2>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#4A5452;text-wrap:pretty">{{ dlg.text }}</p>
+<sc-if value="{{ dlg.reason }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Tiltás oka<textarea rows="3" value="{{ reason }}" onChange="{{ onReason }}" placeholder="pl. Megszerzési célú megkeresések tulajdonosoknál" style="padding:12px;border-radius:12px;border:1px solid #DCE2E1;font:500 15px/1.5 'Onest',sans-serif;color:#1F2423;outline:none;resize:vertical;width:100%" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></textarea></label></sc-if>
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px">
+<button type="button" onClick="{{ dlgCancel }}" style="height:44px;padding:0 20px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer">Mégse</button>
+<button type="button" onClick="{{ dlgConfirm }}" style="height:44px;padding:0 20px;border:0;border-radius:999px;background:#B42318;color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#8E1C13">{{ dlg.cta }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-if>
+<dc-import name="TestPanel" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;testMode&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Teszt&quot;},&quot;demoData&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Teszt&quot;},&quot;previewTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;attekintes&quot;,&quot;felhasznalok&quot;,&quot;elofizetesek&quot;,&quot;hirdetesek&quot;,&quot;uzenetek&quot;,&quot;hirlevel&quot;,&quot;penzugyek&quot;,&quot;szolgaltatok&quot;,&quot;sajat&quot;],&quot;default&quot;:&quot;attekintes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Teszt&quot;}}">
+const COUNTIES = ['Budapest','Bács-Kiskun','Baranya','Békés','Borsod-Abaúj-Zemplén','Csongrád-Csanád','Fejér','Győr-Moson-Sopron','Hajdú-Bihar','Heves','Jász-Nagykun-Szolnok','Komárom-Esztergom','Nógrád','Pest','Somogy','Szabolcs-Szatmár-Bereg','Tolna','Vas','Veszprém','Zala'];
+const TABS = [['attekintes', 'Áttekintés'], ['felhasznalok', 'Felhasználók'], ['elofizetesek', 'Előfizetések'], ['hirdetesek', 'Hirdetések'], ['uzenetek', 'Üzenetek'], ['chatnaplo', 'Chat napló'], ['hirlevel', 'Hírlevél'], ['penzugyek', 'Pénzügyek'], ['szolgaltatok', 'Szolgáltatók'], ['sajat', 'Saját ingatlanosok']];
+const CASH_SEEN = 'eseti-admin-income-seen';
+const KEY = 'eseti-admin', SKEY = 'eseti-admin-session', TARGET = 2, DAY = 86400000;
+const ADMIN = { email: 'admin@eseti.net', pw: 'Admin1234' };
+const TEST_USERS = [
+  { role: 'owner', sub: 'befekteto', name: 'Nagy Péter', email: 'befekteto@teszt.hu', phone: '+36 20 555 0148', company: 'Példa Ingatlanbefektető Kft.' },
+  { role: 'owner', sub: 'maganszemely', name: 'Kovács Anna', email: 'tulajdonos@teszt.hu', phone: '+36 30 123 4567' },
+  { role: 'agent', sub: 'ingatlanos', subscription: 'active', plan: { id: 'h3', name: '3 hónapos', months: 3, price: '32 700 Ft / 3 hó + ÁFA', promo: true }, cardLast4: '4242', name: 'Szabó Judit', email: 'ingatlanos@teszt.hu', phone: '+36 70 222 3190' },
+  { role: 'agent', sub: 'ingatlanos', subscription: 'active', plan: { id: 'h1', name: 'Havi', months: 1, price: '12 000 Ft / hó + ÁFA', promo: true }, cardLast4: '4242', name: 'Horváth Bence', email: 'ingatlanos2@teszt.hu', phone: '+36 20 731 5524' },
+  { role: 'agent', sub: 'sajat', inHouse: true, subscription: 'active', plan: { id: 'h1', name: 'Havi', months: 1, price: '12 000 Ft / hó + ÁFA', promo: true }, cardLast4: '4242', name: 'Varga Dániel', email: 'esetiingatlanos@teszt.hu', phone: '+36 30 905 1172' },
+  { role: 'agent', sub: 'ingatlanos', subscription: 'inactive', name: 'Tóth Gábor', email: 'inaktiv@teszt.hu', phone: '+36 30 418 2290' }
+];
+const PLAN_MONTHLY = { h1: 12000, h3: 10900, h6: 9900 };
+const PROVIDER_CATS = ['Ügyvéd', 'Energetikai tanúsító', 'Értékbecslő', 'Hitelügyintéző', 'Költöztető', 'Felújító', 'Ingatlanfotós'];
+const AUDIENCES = ['Minden felhasználó', 'Tulajdonosok (magánszemély)', 'Befektetők', 'Ingatlanosok', 'Aktív előfizetők'];
+const LEDGER_CATS = ['Előfizetés', 'Jutalék', 'Marketing', 'Bér', 'Szoftver', 'Iroda', 'Egyéb'];
+const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const ft = (n) => Math.round(n).toLocaleString('hu-HU').replace(/\u00a0|,/g, ' ') + ' Ft';
+const dt = (t) => new Date(t).toLocaleDateString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric' });
+const dtm = (t) => new Date(t).toLocaleString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const low = (s) => String(s || '').toLowerCase();
+const TONE = { ok: ['rgba(13,148,136,.1)', '#0B6F66'], mute: ['#F2F4F4', '#4A5452'], bad: ['rgba(217,63,63,.1)', '#8A2424'], dark: ['#111413', '#FFFFFF'] };
+const cell = (t, s, pill, tone, bold) => ({ t: t == null ? '' : String(t), hasT: t != null && t !== '', s: s || '', hasS: !!s, pill: pill || '', hasPill: !!pill, pillBg: TONE[tone || 'mute'][0], pillInk: TONE[tone || 'mute'][1], w: bold ? '600' : '500' });
+const act = (label, run, danger) => ({ label, run, ink: danger ? '#8A2424' : '#1F2423', border: danger ? '#E0A8A8' : '#D3DAD9' });
+const stat = (k, v, s, dark) => ({ k, v: String(v), s: s || '', hasSub: !!s, bg: dark ? '#111413' : '#FFFFFF', ink: dark ? '#FFFFFF' : '#1F2423', border: dark ? '#111413' : '#E1E6E5', labelInk: dark ? '#A6B0AE' : '#56605E' });
+const field = (name, label, o) => { o = o || {}; const kind = o.options ? 'select' : o.area ? 'area' : 'input'; return { name, label, type: o.type || 'text', ph: o.ph || '', req: o.req !== false, options: o.options || [], isSelect: kind === 'select', isArea: kind === 'area', isInput: kind === 'input', col: o.wide ? '1 / -1' : 'auto' }; };
+function seed() {
+  const now = Date.now(), ag = (name, megye, deals, revenue, viewings, open, phone) => ({ id: id(), name, megye, deals, revenue, viewings, open, phone, email: '', active: true, since: now - (120 + deals * 9) * DAY });
+  return {
+    blocked: {},
+    providers: [
+      { id: id(), name: 'Dr. Balogh Ügyvédi Iroda', cat: 'Ügyvéd', town: 'Budapest', megye: 'Budapest', phone: '[TELEFONSZÁM]', email: '[E-MAIL]' },
+      { id: id(), name: 'Zöld Tanúsítvány Kft.', cat: 'Energetikai tanúsító', town: 'Debrecen', megye: 'Hajdú-Bihar', phone: '[TELEFONSZÁM]', email: '[E-MAIL]' },
+      { id: id(), name: 'Kőrösi Költöztető', cat: 'Költöztető', town: 'Szolnok', megye: 'Jász-Nagykun-Szolnok', phone: '[TELEFONSZÁM]', email: '[E-MAIL]' }
+    ],
+    agents: [
+      ag('Varga Dániel', 'Budapest', 14, 9800000, 61, 5, '+36 30 555 0101'), ag('Kiss Réka', 'Budapest', 11, 7400000, 48, 4, '+36 20 555 0102'),
+      ag('Molnár Ádám', 'Pest', 9, 5100000, 44, 3, '+36 70 555 0103'), ag('Farkas Nóra', 'Pest', 6, 3300000, 29, 2, '+36 30 555 0104'),
+      ag('Papp Zsolt', 'Győr-Moson-Sopron', 8, 4200000, 31, 3, '+36 20 555 0105'), ag('Lakatos Emese', 'Győr-Moson-Sopron', 5, 2600000, 27, 2, '+36 70 555 0106'),
+      ag('Simon Bence', 'Hajdú-Bihar', 7, 3100000, 30, 4, '+36 30 555 0107'), ag('Fekete Lilla', 'Csongrád-Csanád', 6, 2700000, 22, 2, '+36 20 555 0108'),
+      ag('Oláh Márton', 'Baranya', 4, 1800000, 21, 1, '+36 70 555 0109'), ag('Bíró Kata', 'Borsod-Abaúj-Zemplén', 3, 1200000, 19, 2, '+36 30 555 0110'),
+      ag('Sipos Gergő', 'Fejér', 5, 2400000, 20, 2, '+36 20 555 0111'), ag('Vincze Dóra', 'Veszprém', 2, 900000, 12, 1, '+36 70 555 0112')
+    ],
+    messages: [
+      { id: id(), role: 'Tulajdonos', name: 'Kovács Anna', email: 'tulajdonos@teszt.hu', subject: 'Hogyan módosíthatom az árat?', body: 'Jó napot! Feladtam egy hirdetést, de szeretném csökkenteni az árat. Hol tudom ezt megtenni, és a jutalék is újraszámolódik?', at: now - 2 * 3600000, read: false },
+      { id: id(), role: 'Ingatlanos', name: 'Tóth Gábor', email: 'inaktiv@teszt.hu', subject: 'Előfizetés aktiválása', body: 'Üdvözlöm! Regisztráltam, de a kártyás fizetés nem ment át. Tudnak segíteni az előfizetés aktiválásában?', at: now - 26 * 3600000, read: false },
+      { id: id(), role: 'Szolgáltató', name: 'Horváth Tamás', email: 'horvath.tamas@pelda.hu', subject: 'Szeretnék felkerülni a szolgáltatók közé', body: 'Tisztelt eseti.net! Értékbecslőként dolgozom Győrben. Hogyan kerülhetek fel a szolgáltatók listájára?', at: now - 3 * DAY, read: true },
+      { id: id(), role: 'Tulajdonos', name: 'Nagy Péter', email: 'befekteto@teszt.hu', subject: 'Bejelentés: ingatlanos kizárólagosságot kért', body: 'Egy ingatlanos kizárólagos megbízást akart velem aláíratni, konkrét vevő nélkül. Kérem, vizsgálják ki.', at: now - 5 * DAY, read: true }
+    ],
+    ledger: [
+      { id: id(), date: now - 3 * DAY, type: 'koltseg', label: 'Google Ads kampány', cat: 'Marketing', amount: 180000 },
+      { id: id(), date: now - 9 * DAY, type: 'koltseg', label: 'Tárhely és domain', cat: 'Szoftver', amount: 24000 },
+      { id: id(), date: now - 12 * DAY, type: 'bevetel', label: 'Saját ingatlanos jutalék – Varga Dániel', cat: 'Jutalék', amount: 1450000 },
+      { id: id(), date: now - 20 * DAY, type: 'koltseg', label: 'Könyvelő', cat: 'Egyéb', amount: 60000 }
+    ],
+    stripe: [['Szalai Iroda', 'Havi', 12000, 4], ['Barta Ingatlan', '6 hónapos', 59400, 11], ['Kelemen Zita', '3 hónapos', 32700, 17], ['Németh Home', 'Havi', 12000, 34], ['Szalai Iroda', 'Havi', 12000, 35], ['Pintér Roland', '3 hónapos', 32700, 52], ['Németh Home', 'Havi', 12000, 64], ['Szalai Iroda', 'Havi', 12000, 66]].map(([name, plan, net, d]) => ({ id: id(), name, plan, gross: Math.round(net * 1.27), date: now - d * DAY })),
+    campaigns: [
+      { id: id(), subject: 'Új funkció: Turbó mód', audience: 'Minden felhasználó', body: '', status: 'sent', count: 0, at: now - 14 * DAY },
+      { id: id(), subject: 'Havi piaci összefoglaló', audience: 'Ingatlanosok', body: '', status: 'scheduled', count: 0, at: now + 5 * DAY }
+    ]
+  };
+}
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.agents) return v; } catch (e) {} return seed(); };
+
+class Component extends DCLogic {
+  mapRef = React.createRef();
+  state = { authed: false, loginError: false, tab: this.props.previewTab || 'attekintes', db: load(), users: [], listings: [], q: '', filter: 'mind', megye: '', msgId: '', dlg: null, reason: '', mobile: false };
+  componentDidMount() {
+    try { if (sessionStorage.getItem(SKEY) === '1') { this.setState({ authed: true }); setTimeout(() => this.checkCash(), 400); } } catch (e) {}
+    this.onCashKey = (e) => { if (e.key === 'Escape' && this.state.cash) this.closeCash(); }; window.addEventListener('keydown', this.onCashKey);
+    this.sync = () => { const U = window.EsetiUsers, S = window.EsetiStore; if (U && !U.all().length) U.seed(TEST_USERS, 'Teszt1234'); this.setState({ users: U ? U.all() : [], listings: S ? S.all() : [] }); };
+    this.sync();
+    ['eseti-users-change', 'eseti-listings-change', 'storage', 'eseti-chat-change'].forEach((ev) => window.addEventListener(ev, this.sync));
+    this.onMsg = (e) => { const d = e.data; if (!d) return; if (d.type === 'eseti-map-ready') this.postMap(); if (d.type === 'eseti-map-select') this.setState((s) => ({ megye: s.megye === d.megye ? '' : d.megye })); };
+    window.addEventListener('message', this.onMsg);
+    this.mq = window.matchMedia('(max-width: 860px)'); this.onMq = () => this.setState({ mobile: this.mq.matches }); this.onMq(); this.mq.addEventListener('change', this.onMq);
+    const now = Date.now(), due = this.state.db.campaigns.some((c) => c.status === 'scheduled' && c.at <= now);
+    if (due) this.save({ campaigns: this.state.db.campaigns.map((c) => c.status === 'scheduled' && c.at <= now ? { ...c, status: 'sent' } : c) });
+  }
+  componentWillUnmount() { ['eseti-users-change', 'eseti-listings-change', 'storage', 'eseti-chat-change'].forEach((ev) => window.removeEventListener(ev, this.sync)); window.removeEventListener('message', this.onMsg); window.removeEventListener('keydown', this.onCashKey); this.mq && this.mq.removeEventListener('change', this.onMq); }
+  componentDidUpdate() { this.postMap(); }
+  counts() { const c = {}; this.state.db.agents.filter((a) => a.active).forEach((a) => { c[a.megye] = (c[a.megye] || 0) + 1; }); return c; }
+  postMap() { const w = this.mapRef.current && this.mapRef.current.contentWindow; if (w) w.postMessage({ type: 'eseti-map-data', counts: this.counts(), selected: this.state.megye, target: TARGET }, '*'); }
+  save(patch) { const db = { ...this.state.db, ...patch }; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} this.setState({ db }); }
+  ask(dlg) { this.setState({ dlg, reason: '' }); }
+  incomes() {
+    const db = this.state.db, stripe = this.props.demoData === false ? [] : (db.stripe || []);
+    return [...stripe.map((p) => ({ label: `${p.name} · ${p.plan} előfizetés`, amount: p.gross, date: p.date })), ...db.ledger.filter((x) => x.type === 'bevetel').map((x) => ({ label: x.label, amount: x.amount, date: x.date }))].sort((a, b) => b.date - a.date);
+  }
+  /* Belépéskor: ha az utolsó megtekintés óta bevétel érkezett, felugrik az értesítő. Élesben a backend jelez. */
+  checkCash() {
+    let seen = 0; try { seen = parseInt(localStorage.getItem(CASH_SEEN) || '0', 10) || 0; } catch (e) {}
+    if (!seen) seen = Date.now() - 7 * DAY;
+    const items = this.incomes().filter((x) => x.date > seen);
+    if (items.length) this.setState({ cash: { items, demo: false } });
+  }
+  closeCash(tab) { if (this.state.cash && !this.state.cash.demo) { try { localStorage.setItem(CASH_SEEN, String(Date.now())); } catch (e) {} } this.setState(tab ? { cash: null, tab, filter: 'mind', q: '', msgId: '' } : { cash: null }); }
+  form(e) { e.preventDefault(); const d = Object.fromEntries(new FormData(e.currentTarget)); e.currentTarget.reset(); return d; }
+  cat(u) { return u.role === 'agent' ? (u.subscription === 'active' ? 'Ingatlanos · aktív' : 'Ingatlanos · inaktív') : (u.sub === 'befekteto' ? 'Befektető' : 'Magánszemély'); }
+  audience(name) { const u = this.state.users; return u.filter((x) => name === AUDIENCES[0] || (name === AUDIENCES[1] && x.role === 'owner' && x.sub !== 'befekteto') || (name === AUDIENCES[2] && x.sub === 'befekteto') || (name === AUDIENCES[3] && x.role === 'agent') || (name === AUDIENCES[4] && x.role === 'agent' && x.subscription === 'active')).length; }
+  chips(list) { const f = this.state.filter; return list.map(([k, label]) => { const on = f === k; return { label, pressed: on ? 'true' : 'false', bg: on ? '#111413' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2423', border: on ? '#111413' : '#DCE2E1', pick: () => this.setState({ filter: k }) }; }); }
+  view() {
+    const s = this.state, db = s.db, users = s.users, L = s.listings, S = window.EsetiStore, U = window.EsetiUsers, f = s.filter, q = low(s.q);
+    const agents = users.filter((u) => u.role === 'agent'), activeSubs = agents.filter((u) => u.subscription === 'active');
+    const mrr = activeSubs.reduce((n, u) => n + (PLAN_MONTHLY[(u.plan && u.plan.id) || 'h3'] || 0), 0);
+    const blockedN = users.filter((u) => db.blocked[u.uid]).length, unread = db.messages.filter((m) => !m.read).length;
+    const counts = this.counts(), covered = COUNTIES.filter((c) => counts[c]).length;
+    const stripe = this.props.demoData === false ? [] : db.stripe;
+    const bar = (title, pairs) => { const max = Math.max(1, ...pairs.map((p) => p[1])); return { title, empty: pairs.length === 0, items: pairs.map(([label, value]) => ({ label, value: String(value), pct: Math.round(value / max * 100) + '%' })) }; };
+    const byCat = ['Magánszemély', 'Befektető', 'Ingatlanos · aktív', 'Ingatlanos · inaktív'].map((c) => [c, users.filter((u) => this.cat(u) === c).length]);
+    if (s.tab === 'attekintes') {
+      const perMegye = {}; L.forEach((l) => { if (l.megye) perMegye[l.megye] = (perMegye[l.megye] || 0) + 1; });
+      return { title: 'Áttekintés', sub: 'A platform legfontosabb számai egy helyen.',
+        stats: [stat('Összes felhasználó', users.length, `${blockedN} tiltva`, true), ...byCat.map(([k, n]) => stat(k, n)), stat('Összes hirdetés', L.length, `${L.filter((l) => (l.status || 'aktiv') === 'aktiv').length} aktív`, true), stat('Eladó / kiadó', `${L.filter((l) => l.deal !== 'kiado').length} / ${L.filter((l) => l.deal === 'kiado').length}`), stat('Turbó hirdetés', L.filter((l) => l.turbo).length), stat('Havi előfizetési bevétel', ft(mrr), 'nettó, listaáron'), stat('Olvasatlan üzenet', unread), stat('Saját ingatlanos', db.agents.filter((a) => a.active).length, `${covered} / ${COUNTIES.length} megye lefedve`), stat('Szolgáltató', db.providers.length), stat('Ütemezett hírlevél', db.campaigns.filter((c) => c.status === 'scheduled').length)],
+        bars: [bar('Regisztrált felhasználók kategóriánként', byCat), bar('Hirdetések megyénként', Object.entries(perMegye).sort((a, b) => b[1] - a[1]).slice(0, 6))] };
+    }
+    if (s.tab === 'felhasznalok') {
+      const rows = users.filter((u) => (f === 'mind' || (f === 'tiltott' ? !!db.blocked[u.uid] : this.cat(u).startsWith(f))) && (!q || low(u.name).includes(q) || low(u.email).includes(q))).map((u) => { const b = db.blocked[u.uid]; return { bg: b ? '#FFFBFB' : 'transparent', cells: [cell(u.name, u.email, null, null, true), cell(this.cat(u), u.company && u.company[0] !== '[' ? u.company : ''), cell(u.phone && u.phone[0] !== '[' ? u.phone : '–'), cell(u.createdAt ? dt(u.createdAt) : 'Teszt fiók'), cell(null, b ? b.reason : '', b ? 'Tiltva' : 'Aktív', b ? 'bad' : 'ok')],
+        actions: [b ? act('Tiltás feloldása', () => { const bl = { ...db.blocked }; delete bl[u.uid]; this.save({ blocked: bl }); }) : act('Tiltás', () => this.ask({ title: 'Felhasználó tiltása', text: `${u.name} (${u.email}) nem tud majd belépni, hirdetései rejtve lesznek. A tiltás bármikor feloldható.`, reason: true, cta: 'Tiltás', run: (reason) => this.save({ blocked: { ...db.blocked, [u.uid]: { reason: reason || 'Szabályszegés', at: Date.now() } } }) }), true), act('Törlés', () => this.ask({ title: 'Felhasználó törlése', text: `${u.name} fiókja és minden hirdetése véglegesen törlődik.`, cta: 'Végleges törlés', run: () => U.remove(u.uid, u.email) }), true)] }; });
+      return { title: 'Felhasználók', sub: 'Minden regisztrált fiók. A szabályokat megszegő felhasználók itt tilthatók.', stats: [stat('Összes', users.length, '', true), ...byCat.map(([k, n]) => stat(k, n)), stat('Tiltott', blockedN)], tableTitle: 'Felhasználók', search: true, filters: this.chips([['mind', 'Mind'], ['Magánszemély', 'Magánszemély'], ['Befektető', 'Befektető'], ['Ingatlanos', 'Ingatlanos'], ['tiltott', 'Tiltott']]), cols: ['Név', 'Kategória', 'Telefon', 'Regisztrált', 'Állapot', ''], grid: 'minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1.1fr) 210px', minW: '980px', rows, empty: 'Nincs a szűrésnek megfelelő felhasználó.' };
+    }
+    if (s.tab === 'elofizetesek') {
+      const rows = agents.filter((u) => f === 'mind' || (f === 'aktiv') === (u.subscription === 'active')).map((u) => { const on = u.subscription === 'active', p = u.plan || {}; return { bg: 'transparent', cells: [cell(u.name, u.email, null, null, true), cell(on ? (p.name || '3 hónapos') + ' csomag' : '–', on && p.promo ? 'Első 6 hónap ingyenes' : ''), cell(on ? ft(PLAN_MONTHLY[p.id || 'h3']) + ' / hó' : '–'), cell(on && u.cardLast4 ? '•••• ' + u.cardLast4 : '–'), cell(null, u.cancelAt ? 'Lemondva' : '', on ? 'Aktív' : 'Inaktív', on ? 'ok' : 'mute')],
+        actions: [on ? act('Előfizetés leállítása', () => this.ask({ title: 'Előfizetés leállítása', text: `${u.name} azonnal elveszíti a hozzáférést a tulajdonosi elérhetőségekhez.`, cta: 'Leállítás', run: () => U.upsert({ ...u, subscription: 'inactive' }) }), true) : act('Aktiválás', () => U.upsert({ ...u, subscription: 'active', plan: u.plan || { id: 'h1', name: 'Havi', months: 1, price: '12 000 Ft / hó + ÁFA' } }))] }; });
+      return { title: 'Előfizetések', sub: 'Az ingatlanosok előfizetései. Kézzel is aktiválhat vagy leállíthat előfizetést.', stats: [stat('Aktív előfizető', activeSubs.length, '', true), stat('Inaktív ingatlanos', agents.length - activeSubs.length), stat('Havi bevétel', ft(mrr), 'nettó, listaáron'), stat('Promóciós időszakban', activeSubs.filter((u) => u.plan && u.plan.promo).length)], tableTitle: 'Ingatlanosok előfizetései', filters: this.chips([['mind', 'Mind'], ['aktiv', 'Aktív'], ['inaktiv', 'Inaktív']]), cols: ['Ingatlanos', 'Csomag', 'Díj', 'Kártya', 'Állapot', ''], grid: 'minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.9fr) 190px', minW: '900px', rows, empty: 'Nincs ilyen előfizetés.' };
+    }
+    if (s.tab === 'hirdetesek') {
+      const ok = (l) => f === 'mind' || (f === 'aktiv' && (l.status || 'aktiv') === 'aktiv') || (f === 'inaktiv' && l.status === 'inaktiv') || (f === 'turbo' && l.turbo) || (f === 'elado' && l.deal !== 'kiado') || (f === 'kiado' && l.deal === 'kiado');
+      const rows = L.filter(ok).filter((l) => !q || low(l.ownerEmail).includes(q) || low(l.ownerName).includes(q) || low(S.location(l)).includes(q)).map((l) => { const c = S.card(l), on = c.status === 'aktiv'; return { bg: 'transparent', cells: [cell(c.typeTag, c.location, null, null, true), cell(l.ownerName || '–', l.ownerEmail), cell(c.price, c.commission), cell(dt(l.createdAt || Date.now())), cell(null, l.turbo ? 'Turbó' : '', on ? 'Aktív' : 'Szüneteltetve', on ? 'ok' : 'mute')],
+        actions: [act(on ? 'Szüneteltetés' : 'Aktiválás', () => S.update(l.id, { status: on ? 'inaktiv' : 'aktiv' })), act('Törlés', () => this.ask({ title: 'Hirdetés törlése', text: `${c.typeTag} · ${c.location}. A hirdetés és a fotók véglegesen törlődnek.`, cta: 'Végleges törlés', run: () => S.remove(l.id) }), true)] }; });
+      return { title: 'Hirdetések', sub: 'Minden feladott hirdetés. Szabálytalan hirdetést szüneteltethet vagy törölhet.', stats: [stat('Összes hirdetés', L.length, '', true), stat('Aktív', L.filter((l) => (l.status || 'aktiv') === 'aktiv').length), stat('Szüneteltetve', L.filter((l) => l.status === 'inaktiv').length), stat('Turbó', L.filter((l) => l.turbo).length), stat('Eladó', L.filter((l) => l.deal !== 'kiado').length), stat('Kiadó', L.filter((l) => l.deal === 'kiado').length)], tableTitle: 'Hirdetések', search: true, filters: this.chips([['mind', 'Mind'], ['aktiv', 'Aktív'], ['inaktiv', 'Szüneteltetve'], ['turbo', 'Turbó'], ['elado', 'Eladó'], ['kiado', 'Kiadó']]), cols: ['Hirdetés', 'Tulajdonos', 'Ár és jutalék', 'Feladva', 'Állapot', ''], grid: 'minmax(0,1.5fr) minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.8fr) minmax(0,.9fr) 200px', minW: '960px', rows, empty: L.length ? 'Nincs a szűrésnek megfelelő hirdetés.' : 'Még nincs feladott hirdetés.' };
+    }
+    if (s.tab === 'uzenetek') {
+      const setMsg = (mid, patch) => this.save({ messages: db.messages.map((m) => m.id === mid ? { ...m, ...patch } : m) });
+      const rows = db.messages.filter((m) => f === 'mind' || (f === 'uj' ? !m.read : m.role === f)).sort((a, b) => b.at - a.at).map((m) => ({ bg: m.id === s.msgId ? 'rgba(13,148,136,.05)' : 'transparent', cells: [cell(m.name, m.email, null, null, true), cell(m.role), cell(m.subject, null, null, null, !m.read), cell(dtm(m.at)), cell(null, '', m.read ? 'Olvasott' : 'Új', m.read ? 'mute' : 'ok')],
+        actions: [act('Megnyitás', () => { this.setState({ msgId: m.id }); setMsg(m.id, { read: true }); }), act(m.read ? 'Olvasatlan' : 'Olvasott', () => setMsg(m.id, { read: !m.read })), act('Törlés', () => this.ask({ title: 'Üzenet törlése', text: `„${m.subject}” – ${m.name}`, cta: 'Törlés', run: () => this.save({ messages: db.messages.filter((x) => x.id !== m.id) }) }), true)] }));
+      const open = db.messages.find((m) => m.id === s.msgId);
+      return { title: 'Üzenetek', sub: 'A Kapcsolat űrlapon beérkező megkeresések tulajdonosoktól, ingatlanosoktól és más felhasználóktól.', stats: [stat('Olvasatlan', unread, '', true), stat('Összes üzenet', db.messages.length)], detail: open ? { title: open.subject, meta: `${open.name} · ${open.role} · ${open.email} · ${dtm(open.at)}`, body: open.body, mailto: `mailto:${open.email}?subject=${encodeURIComponent('Re: ' + open.subject)}`, close: () => this.setState({ msgId: '' }) } : null, tableTitle: 'Beérkezett üzenetek', filters: this.chips([['mind', 'Mind'], ['uj', 'Olvasatlan'], ['Tulajdonos', 'Tulajdonos'], ['Ingatlanos', 'Ingatlanos'], ['Szolgáltató', 'Szolgáltató']]), cols: ['Feladó', 'Típus', 'Tárgy', 'Beérkezett', 'Állapot', ''], grid: 'minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.8fr) minmax(0,1fr) minmax(0,.7fr) 270px', minW: '1040px', rows, empty: 'Nincs üzenet.' };
+    }
+    if (s.tab === 'chatnaplo') {
+      const X = window.EsetiChat;
+      if (!X) return { title: 'Chat napló', sub: 'A chat modul nem töltődött be.' };
+      const cd = X.log(), convs = cd.conversations, flags = cd.flags, evs = cd.events.slice().sort((a, b) => b.at - a.at);
+      const cv = (cid) => convs.find((c) => c.id === cid);
+      const who = (c, e) => { const p = c ? c.participants.find((x) => x.email === e) : null; return p ? [p.name, X.ROLE_LABEL[p.role] || ''] : [e === 'system' ? 'Rendszer' : e, '']; };
+      const EVL = { start: ['Új érdeklődés', 'ok'], request: ['Van vevőm kérés', 'dark'], accept: ['Kérés elfogadva', 'ok'], decline: ['Kérés elutasítva', 'mute'], masked: ['Elrejtett elérhetőség', 'bad'], 'share-phone': ['Telefonszám megosztva', 'ok'], 'share-address': ['Cím megosztva', 'ok'], flag: ['Jelzés', 'bad'], viewing: ['Időpont-javaslat', 'mute'], 'viewing-accept': ['Időpont elfogadva', 'ok'], 'viewing-decline': ['Időpont elutasítva', 'mute'] };
+      const KIND = { 'buyer-agent': 'Vevő ↔ ingatlanos', 'agent-owner': 'Ingatlanos ↔ hirdető' };
+      const ST = { open: ['Nyitott', 'ok'], pending: ['Függő kérés', 'dark'], declined: ['Elutasítva', 'mute'] };
+      const shares = evs.filter((e) => e.type === 'share-phone' || e.type === 'share-address'), masked = evs.filter((e) => e.type === 'masked'), openFlags = flags.filter((x) => x.status === 'nyitott');
+      const stats = [stat('Beszélgetés', convs.length, `${convs.filter((c) => c.kind === 'agent-owner').length} Van vevőm kérésből`, true), stat('Függő kérés', convs.filter((c) => c.status === 'pending').length), stat('Megosztott elérhetőség', shares.length, 'a felhasználó saját döntése'), stat('Elrejtett próbálkozás', masked.length, 'telefonszám, e-mail, link'), stat('Nyitott jelzés', openFlags.length, `${flags.length} összesen`)];
+      const filters = this.chips([['mind', 'Teljes napló'], ['beszelgetesek', 'Beszélgetések'], ['megosztasok', 'Megosztások'], ['maszkolt', 'Elrejtett próbálkozások'], ['jelzesek', 'Jelzések']]);
+      const base = { title: 'Chat napló', sub: 'Minden platformon belüli beszélgetés, megosztott elérhetőség, elrejtett próbálkozás és jelzés. Az elrejtett elérhetőségeket nem tároljuk, csak a típusukat.', stats, filters, note: 'Prototípus: a napló most a böngészőben tárolódik. Élesben a Supabase adatbázisba kerül, és csak az admin láthatja.' };
+      if (f === 'beszelgetesek') {
+        const rows = convs.slice().sort((a, b) => b.updatedAt - a.updatedAt).map((c) => { const p0 = c.participants[0], p1 = c.participants[1], st = c.flagged ? ['Jelentve', 'bad'] : (ST[c.status] || ['', 'mute']), n = cd.messages.filter((m) => m.cid === c.id).length;
+          return { bg: 'transparent', cells: [cell(KIND[c.kind], c.listing ? c.listing.location : '', null, null, true), cell(p0.name, X.ROLE_LABEL[p0.role]), cell(p1.name, X.ROLE_LABEL[p1.role]), cell(n, 'üzenet'), cell(dtm(c.updatedAt)), cell(null, '', st[0], st[1])], actions: [] }; });
+        return { ...base, tableTitle: 'Beszélgetések', cols: ['Típus', 'Kezdeményező', 'Címzett', 'Üzenetek', 'Utolsó aktivitás', 'Állapot', ''], grid: 'minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.6fr) minmax(0,1fr) minmax(0,.8fr) 8px', minW: '900px', rows, empty: 'Még nincs beszélgetés.' };
+      }
+      if (f === 'jelzesek') {
+        const rows = flags.slice().sort((a, b) => b.at - a.at).map((x) => { const strikes = flags.filter((y) => y.against === x.against && y.status === 'elfogadva').length, st = { nyitott: ['Nyitott', 'dark'], elfogadva: ['Strike', 'bad'], elutasitva: ['Elutasítva', 'mute'] }[x.status] || ['', 'mute'];
+          return { bg: x.status === 'nyitott' ? '#FFFBFB' : 'transparent', cells: [cell(x.reason, x.note || '', null, null, true), cell(x.byName, 'jelző'), cell(x.againstName, `${strikes} elfogadott jelzés`), cell(dtm(x.at)), cell(null, '', st[0], st[1])],
+            actions: x.status === 'nyitott' ? [act('Strike', () => X.setFlag(x.id, 'elfogadva'), true), act('Elutasítás', () => X.setFlag(x.id, 'elutasitva'))] : [act('Újranyitás', () => X.setFlag(x.id, 'nyitott'))] }; });
+        return { ...base, tableTitle: 'Jelzések', cols: ['Ok', 'Jelző', 'Ingatlanos', 'Időpont', 'Állapot', ''], grid: 'minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,.7fr) 200px', minW: '980px', rows, empty: 'Még nincs jelzés.' };
+      }
+      const list = f === 'megosztasok' ? shares : f === 'maszkolt' ? masked : evs;
+      const rows = list.map((e) => { const c = cv(e.cid), w = who(c, e.by), l = EVL[e.type] || [e.type, 'mute'];
+        return { bg: 'transparent', cells: [cell(null, '', l[0], l[1]), cell(w[0], w[1], null, null, true), cell(e.detail || '–'), cell(c && c.listing ? c.listing.location : '–', c ? KIND[c.kind] : ''), cell(dtm(e.at))], actions: [] }; });
+      return { ...base, tableTitle: f === 'megosztasok' ? 'Megosztott elérhetőségek' : f === 'maszkolt' ? 'Elrejtett próbálkozások' : 'Teljes napló', cols: ['Esemény', 'Felhasználó', 'Részletek', 'Hirdetés', 'Időpont', ''], grid: 'minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,.9fr) 8px', minW: '920px', rows, empty: 'Nincs bejegyzés.' };
+    }
+    if (s.tab === 'hirlevel') {
+      const rows = db.campaigns.slice().sort((a, b) => b.at - a.at).map((c) => { const sent = c.status === 'sent'; return { bg: 'transparent', cells: [cell(c.subject, null, null, null, true), cell(c.audience, `${c.count || this.audience(c.audience)} címzett`), cell(dtm(c.at)), cell(null, '', sent ? 'Elküldve' : 'Ütemezve', sent ? 'ok' : 'dark')],
+        actions: [...(sent ? [] : [act('Küldés most', () => this.save({ campaigns: db.campaigns.map((x) => x.id === c.id ? { ...x, status: 'sent', at: Date.now(), count: this.audience(x.audience) } : x) }))]), act('Törlés', () => this.ask({ title: sent ? 'Kampány törlése a listából' : 'Ütemezett hírlevél törlése', text: `„${c.subject}”`, cta: 'Törlés', run: () => this.save({ campaigns: db.campaigns.filter((x) => x.id !== c.id) }) }), true)] }; });
+      return { title: 'Hírlevél', sub: 'Írjon hírlevelet, és küldje el azonnal, vagy ütemezze későbbre.', stats: [stat('Címezhető felhasználó', users.length, '', true), stat('Elküldött kampány', db.campaigns.filter((c) => c.status === 'sent').length), stat('Ütemezett', db.campaigns.filter((c) => c.status === 'scheduled').length)],
+        form: { title: 'Új hírlevél', cta: 'Küldés / ütemezés', hint: 'Ha a küldés ideje üres vagy múltbeli, azonnal elküldjük.', fields: [field('targy', 'Tárgy', { ph: 'pl. Újdonságok az eseti.net-en' }), field('cimzettek', 'Címzettek', { options: AUDIENCES }), field('mikor', 'Küldés ideje (nem kötelező)', { type: 'datetime-local', req: false }), field('szoveg', 'Szöveg', { area: true, wide: true, ph: 'A hírlevél szövege…' })],
+          submit: (e) => { const d = this.form(e), when = d.mikor ? new Date(d.mikor).getTime() : 0, later = when > Date.now(); this.save({ campaigns: [...db.campaigns, { id: id(), subject: d.targy, audience: d.cimzettek, body: d.szoveg, status: later ? 'scheduled' : 'sent', at: later ? when : Date.now(), count: this.audience(d.cimzettek) }] }); } },
+        note: 'A tényleges kiküldéshez e-mail szolgáltatót kell bekötni (pl. Brevo, Mailchimp vagy Resend). Amíg nincs bekötve, a kampányok itt csak rögzülnek, levél nem megy ki.', tableTitle: 'Kampányok', cols: ['Tárgy', 'Címzettek', 'Időpont', 'Állapot', ''], grid: 'minmax(0,1.8fr) minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.8fr) 200px', minW: '860px', rows, empty: 'Még nincs kampány.' };
+    }
+    if (s.tab === 'penzugyek') {
+      const fee = (g) => Math.round(g * 0.015 + 85), sGross = stripe.reduce((n, p) => n + p.gross, 0), sFee = stripe.reduce((n, p) => n + fee(p.gross), 0);
+      const mIn = db.ledger.filter((x) => x.type === 'bevetel').reduce((n, x) => n + x.amount, 0), mOut = db.ledger.filter((x) => x.type === 'koltseg').reduce((n, x) => n + x.amount, 0), result = sGross - sFee + mIn - mOut;
+      const all = [...stripe.map((p) => ({ ...p, src: 'stripe', type: 'bevetel', label: `${p.name} · ${p.plan} csomag`, cat: 'Előfizetés', amount: p.gross })), ...db.ledger.map((x) => ({ ...x, src: 'kezi' }))].filter((x) => f === 'mind' || f === x.src || f === x.type).sort((a, b) => b.date - a.date);
+      const rows = all.map((x) => { const inc = x.type === 'bevetel'; return { bg: 'transparent', cells: [cell(x.label, x.cat, null, null, true), cell(dt(x.date)), cell(null, '', x.src === 'stripe' ? 'Stripe' : 'Kézi', x.src === 'stripe' ? 'dark' : 'mute'), cell((inc ? '+ ' : '− ') + ft(x.amount), x.src === 'stripe' ? `Stripe díj: ${ft(fee(x.gross))}` : '', null, null, true), cell(null, '', inc ? 'Bevétel' : 'Költség', inc ? 'ok' : 'bad')],
+        actions: x.src === 'kezi' ? [act('Törlés', () => this.ask({ title: 'Tétel törlése', text: `${x.label} · ${ft(x.amount)}`, cta: 'Törlés', run: () => this.save({ ledger: db.ledger.filter((y) => y.id !== x.id) }) }), true)] : [] }; });
+      return { title: 'Pénzügyek', sub: 'Stripe-on beérkező előfizetési díjak és a kézzel rögzített bevételek, költségek együtt.', stats: [stat('Eredmény', ft(result), 'bevétel − költség − Stripe díj', true), stat('Stripe bevétel', ft(sGross), `${stripe.length} fizetés, bruttó`), stat('Stripe díjak', ft(sFee)), stat('Kézi bevétel', ft(mIn)), stat('Költségek', ft(mOut))],
+        form: { title: 'Bevétel vagy költség rögzítése', cta: 'Tétel rögzítése', hint: 'A Stripe-fizetések automatikusan megjelennek, azokat nem kell rögzíteni.', fields: [field('tipus', 'Típus', { options: ['Költség', 'Bevétel'] }), field('megnevezes', 'Megnevezés', { ph: 'pl. Facebook hirdetés' }), field('kategoria', 'Kategória', { options: LEDGER_CATS }), field('osszeg', 'Összeg (Ft)', { type: 'number', ph: 'pl. 50000' }), field('datum', 'Dátum', { type: 'date', req: false })],
+          submit: (e) => { const d = this.form(e), n = Math.abs(parseInt(d.osszeg, 10)) || 0; if (!n) return; this.save({ ledger: [...db.ledger, { id: id(), type: d.tipus === 'Bevétel' ? 'bevetel' : 'koltseg', label: d.megnevezes, cat: d.kategoria, amount: n, date: d.datum ? new Date(d.datum).getTime() : Date.now() }] }); } },
+        note: this.props.demoData === false ? 'A Stripe-fiók még nincs összekötve, ezért itt csak a kézzel rögzített tételek látszanak.' : '', tableTitle: 'Tételek', filters: this.chips([['mind', 'Mind'], ['stripe', 'Stripe'], ['kezi', 'Kézi'], ['bevetel', 'Bevétel'], ['koltseg', 'Költség']]), cols: ['Tétel', 'Dátum', 'Forrás', 'Összeg', 'Típus', ''], grid: 'minmax(0,2fr) minmax(0,.9fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,.8fr) 100px', minW: '880px', rows, empty: 'Nincs tétel.' };
+    }
+    if (s.tab === 'szolgaltatok') {
+      const rows = db.providers.filter((p) => f === 'mind' || p.cat === f).map((p) => ({ bg: 'transparent', cells: [cell(p.name, null, null, null, true), cell(p.cat), cell(p.town, p.megye), cell(p.phone || '–', p.email)], actions: [act('Eltávolítás', () => this.ask({ title: 'Szolgáltató eltávolítása', text: `${p.name} lekerül a szolgáltatók listájáról.`, cta: 'Eltávolítás', run: () => this.save({ providers: db.providers.filter((x) => x.id !== p.id) }) }), true)] }));
+      const used = PROVIDER_CATS.filter((c) => db.providers.some((p) => p.cat === c));
+      return { title: 'Szolgáltatók', sub: 'Szolgáltató csak innen, az adminból vehető fel. Más módon nem lehet felkerülni a listára.', stats: [stat('Szolgáltató', db.providers.length, '', true), stat('Kategória', used.length, `a ${PROVIDER_CATS.length}-ből`), stat('Lefedett megye', new Set(db.providers.map((p) => p.megye)).size, `a ${COUNTIES.length}-ból`)],
+        form: { title: 'Szolgáltató felvétele', cta: 'Felvétel', hint: '', fields: [field('nev', 'Név', { ph: 'Cég vagy vállalkozó neve' }), field('kategoria', 'Kategória', { options: PROVIDER_CATS }), field('telepules', 'Település'), field('megye', 'Megye', { options: COUNTIES }), field('telefon', 'Telefonszám', { type: 'tel', req: false }), field('email', 'E-mail cím', { type: 'email', req: false })],
+          submit: (e) => { const d = this.form(e); this.save({ providers: [...db.providers, { id: id(), name: d.nev, cat: d.kategoria, town: d.telepules, megye: d.megye, phone: d.telefon, email: d.email }] }); } },
+        tableTitle: 'Felvett szolgáltatók', filters: this.chips([['mind', 'Mind'], ...used.map((c) => [c, c])]), cols: ['Név', 'Kategória', 'Hely', 'Elérhetőség', ''], grid: 'minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.3fr) 130px', minW: '820px', rows, empty: 'Még nincs szolgáltató.' };
+    }
+    const act2 = db.agents.filter((a) => a.active), ranked = db.agents.slice().sort((a, b) => b.deals - a.deals || b.revenue - a.revenue);
+    const sel = s.megye, inSel = db.agents.filter((a) => a.megye === sel), nSel = counts[sel] || 0;
+    const missing = COUNTIES.reduce((n, c) => n + Math.max(0, TARGET - (counts[c] || 0)), 0);
+    const rows = ranked.filter((a) => !sel || a.megye === sel).map((a) => ({ bg: 'transparent', cells: [cell(`${ranked.indexOf(a) + 1}. ${a.name}`, a.phone, null, null, true), cell(a.megye, `Csatlakozott: ${dt(a.since)}`), cell(a.deals, 'lezárt ügylet', null, null, true), cell(ft(a.revenue), 'jutalékbevétel'), cell(a.viewings, a.viewings ? `${Math.round(a.deals / a.viewings * 100)}% konverzió` : 'bemutatás'), cell(a.open, 'folyamatban'), cell(null, '', a.active ? 'Aktív' : 'Szünetel', a.active ? 'ok' : 'mute')],
+      actions: [act(a.active ? 'Szüneteltetés' : 'Aktiválás', () => this.save({ agents: db.agents.map((x) => x.id === a.id ? { ...x, active: !x.active } : x) })), act('Törlés', () => this.ask({ title: 'Saját ingatlanos törlése', text: `${a.name} (${a.megye}) lekerül a csapatról, a megye lefedettsége csökken.`, cta: 'Törlés', run: () => this.save({ agents: db.agents.filter((x) => x.id !== a.id) }) }), true)] }));
+    return { title: 'Saját ingatlanosok', sub: `Az eseti.net saját értékesítői. A cél megyénként átlagosan ${TARGET} ingatlanos.`, showMap: true,
+      stats: [stat('Aktív saját ingatlanos', act2.length, `cél: ${COUNTIES.length * TARGET}`, true), stat('Lefedett megye', `${covered} / ${COUNTIES.length}`), stat('Célt elérő megye', COUNTIES.filter((c) => (counts[c] || 0) >= TARGET).length), stat('Hiányzó ingatlanos', missing), stat('Lezárt ügylet', db.agents.reduce((n, a) => n + a.deals, 0)), stat('Jutalékbevétel', ft(db.agents.reduce((n, a) => n + a.revenue, 0))), stat('Bemutatás', db.agents.reduce((n, a) => n + a.viewings, 0)), stat('Folyamatban lévő ügy', db.agents.reduce((n, a) => n + a.open, 0))],
+      mapEyebrow: sel ? 'Kiválasztott megye' : 'Lefedettség', mapTitle: sel ? `${sel}${sel === 'Budapest' ? '' : ' megye'}` : `${covered} / ${COUNTIES.length} megye`, mapSelected: !!sel,
+      mapText: sel ? (nSel >= TARGET ? `${nSel} aktív ingatlanos, a cél teljesül.` : nSel ? `${nSel} aktív ingatlanos, még ${TARGET - nSel} hiányzik a célhoz.` : 'Itt még nincs saját ingatlanosunk.') : `Kattintson egy megyére a térképen a részletekhez. Még ${missing} ingatlanos hiányzik ahhoz, hogy minden megyében ${TARGET} legyen.`,
+      mapNames: sel ? inSel.map((a) => ({ name: a.name, meta: `${a.deals} ügylet${a.active ? '' : ' · szünetel'}` })) : COUNTIES.filter((c) => !counts[c]).slice(0, 6).map((c) => ({ name: c, meta: 'nincs ingatlanos' })),
+      form: { title: 'Saját ingatlanos felvétele', cta: 'Felvétel', hint: sel ? '' : 'Tipp: a térképen kattintva megyére szűrheti a ranglistát.', fields: [field('nev', 'Név'), field('megye', 'Megye', { options: sel ? [sel, ...COUNTIES.filter((c) => c !== sel)] : COUNTIES }), field('telefon', 'Telefonszám', { type: 'tel', req: false }), field('email', 'E-mail cím', { type: 'email', req: false })],
+        submit: (e) => { const d = this.form(e); this.save({ agents: [...db.agents, { id: id(), name: d.nev, megye: d.megye, phone: d.telefon, email: d.email, deals: 0, revenue: 0, viewings: 0, open: 0, active: true, since: Date.now() }] }); } },
+      tableTitle: sel ? `Ranglista · ${sel}` : 'Ranglista', cols: ['Ingatlanos', 'Megye', 'Ügyletek', 'Bevétel', 'Bemutatások', 'Nyitott ügy', 'Állapot', ''], grid: 'minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.7fr) 200px', minW: '1120px', rows, empty: sel ? 'Ebben a megyében még nincs saját ingatlanos.' : 'Még nincs saját ingatlanos.' };
+  }
+  renderVals() {
+    const s = this.state, m = s.mobile, test = this.props.testMode ?? true, unread = s.db.messages.filter((x) => !x.read).length;
+    const enter = () => { try { sessionStorage.setItem(SKEY, '1'); } catch (e) {} this.setState({ authed: true, loginError: false }); setTimeout(() => this.checkCash(), 400); };
+    const raw = s.authed ? this.view() : {};
+    const v = { stats: [], bars: [], filters: [], cols: [], rows: [], mapNames: [], note: '', ...raw };
+    Object.assign(v, { hasStats: v.stats.length > 0, hasBars: v.bars.length > 0, hasFilters: v.filters.length > 0, hasForm: !!v.form, hasNote: !!v.note, hasDetail: !!v.detail, hasTable: v.cols.length > 0, isEmpty: v.cols.length > 0 && v.rows.length === 0, search: !!v.search, showMap: !!v.showMap, form: v.form || {}, detail: v.detail || {} });
+    return {
+      ...(() => {
+        const c = s.cash, items = c ? c.items : [], shown = items.slice(0, 4), d = (ms) => new Date(ms).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' });
+        return {
+          cashOpen: !!(s.authed && c), cashEyebrow: c && c.demo ? 'Demó · ideiglenes' : 'Az utolsó belépés óta',
+          cashTotal: '+ ' + ft(items.reduce((n, x) => n + x.amount, 0)),
+          cashItems: shown.map((x) => ({ label: x.label, date: d(x.date), amount: '+ ' + ft(x.amount) })),
+          cashMore: items.length > shown.length, cashMoreLabel: `és még ${items.length - shown.length} tétel`,
+          cashClose: () => this.closeCash(), cashFinance: () => this.closeCash('penzugyek'),
+          cashBackdrop: (e) => { if (e.target === e.currentTarget) this.closeCash(); },
+          demoCash: () => this.setState({ cash: { items: this.incomes().slice(0, 3), demo: true } })
+        };
+      })(),
+      loggedOut: !s.authed, loggedIn: s.authed, loginError: s.loginError, testMode: test, demoData: this.props.demoData !== false,
+      login: (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.currentTarget)); if (low(d.email).trim() === ADMIN.email && d.jelszo === ADMIN.pw) enter(); else this.setState({ loginError: true }); },
+      testLogin: enter,
+      logout: () => { try { sessionStorage.removeItem(SKEY); } catch (e) {} this.setState({ authed: false }); },
+      mobile: m, desktop: !m, shellDir: m ? 'column' : 'row', sideW: m ? '100%' : '248px', sidePad: m ? '16px' : '24px 16px', navDir: m ? 'row' : 'column', mapSpan: m ? '1' : '2',
+      nav: TABS.map(([k, label]) => { const on = s.tab === k, badge = k === 'uzenetek' ? unread : 0; return { label, current: on ? 'page' : undefined, bg: on ? 'rgba(17,207,190,.14)' : 'transparent', ink: on ? '#11CFBE' : '#C9D1CF', hasBadge: badge > 0, badge, go: () => this.setState({ tab: k, filter: 'mind', q: '', msgId: '' }) }; }),
+      v, q: s.q, onQ: (e) => this.setState({ q: e.target.value }), mapRef: this.mapRef, clearMegye: () => this.setState({ megye: '' }),
+      dlgOpen: !!s.dlg, dlg: s.dlg || {}, reason: s.reason, onReason: (e) => this.setState({ reason: e.target.value }),
+      dlgCancel: () => this.setState({ dlg: null }), dlgConfirm: () => { const d = s.dlg; this.setState({ dlg: null }); d && d.run(s.reason.trim()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

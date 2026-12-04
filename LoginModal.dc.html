@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Közös – Belépés / regisztráció ablak (minden oldal) – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><script src="./eseti-store.js"></script></helmet>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ onBackdrop }}" style="position:fixed;inset:0;z-index:200;background:rgba(17,20,19,.55);display:flex;align-items:center;justify-content:center;padding:{{ pad }};font-family:'Onest',system-ui,sans-serif;color:#1F2423">
+<div role="dialog" aria-modal="true" aria-labelledby="lm-cim" style="width:100%;max-width:980px;height:{{ dlgH }};max-height:{{ dlgMaxH }};border-radius:{{ dlgR }};background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.5);overflow:hidden;display:grid;grid-template-columns:{{ cols }}">
+<div style="min-height:0;overflow:auto;padding:clamp(20px,4vw,44px);display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;gap:12px;min-height:40px">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Vissza" onClick="{{ back }}" style="flex:none;width:40px;height:40px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L3 8l6 6"></path></svg></button></sc-if>
+<sc-if value="{{ showProgress }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;max-width:220px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#56605E">{{ progressLabel }}</span>
+<div aria-hidden="true" style="display:flex;gap:4px"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="3"><span style="flex:1;height:4px;border-radius:999px;background:{{ g.bg }}"></span></sc-for></div>
+</div>
+</sc-if>
+<div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+<sc-if value="{{ testMode }}" hint-placeholder-val="{{ true }}"><span title="Tesztmód: minden mező kitöltés nélkül továbbléphet" style="height:28px;padding:0 12px;border-radius:999px;background:rgba(13,148,136,.1);color:#0B6F66;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;display:inline-flex;align-items:center">Tesztmód</span></sc-if>
+<button type="button" aria-label="Bezárás" onClick="{{ close }}" style="flex:none;width:40px;height:40px;border:0;border-radius:999px;background:#F2F4F4;color:#1F2423;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+</div>
+</div>
+<sc-if value="{{ showHeading }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 id="lm-cim" style="margin:0;font-size:clamp(30px,3.4vw,40px);line-height:1.05;font-weight:700;letter-spacing:-0.03em;text-wrap:balance">{{ title }}</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#4A5452;text-wrap:pretty">{{ subtitle }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ showChoices }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ choices }}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{ c.select }}" aria-pressed="{{ c.pressed }}" style="text-align:left;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:88px;padding:18px 20px;border-radius:18px;background:{{ c.bg }};border:1px solid {{ c.border }};font-family:'Onest',sans-serif;color:#1F2423;transition:border-color .2s, box-shadow .2s" style-hover="border-color:rgba(13,148,136,.45);box-shadow:0 18px 40px -16px rgba(13,148,136,.35)">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:18px;font-weight:600;letter-spacing:-0.02em">{{ c.label }}</span><span style="font-size:14px;line-height:1.45;color:#4A5452">{{ c.desc }}</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56605E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ next }}" style="margin:0;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{ unverified }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display:flex;gap:12px;padding:16px;border-radius:14px;background:rgba(13,148,136,.08);border:1px solid rgba(13,148,136,.3)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6F66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M3 6.5l9 6.5 9-6.5"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5"><span style="font-weight:600;color:#1F2423">Még nem erősítette meg e-mail címét</span><span style="color:#4A5452">A belépéshez kattintson a(z) {{ pendingEmail }} címre küldött linkre.</span><button type="button" onClick="{{ resendFromLogin }}" style="align-self:flex-start;border:0;background:none;padding:0;cursor:pointer;font:600 14px/1.4 'Onest',sans-serif;color:#0D9488;text-decoration:underline;text-underline-offset:3px">Megerősítő e-mail újraküldése</button></div>
+</div>
+</sc-if>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">E-mail cím<input name="email" type="email" autoComplete="email" required placeholder="pelda@email.hu" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Jelszó
+<span style="position:relative;display:flex">
+<input name="jelszo" type="{{ pwType }}" autoComplete="current-password" required style="height:48px;padding:0 52px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+<button type="button" aria-label="{{ pwToggleLabel }}" aria-pressed="{{ pwPressed }}" onClick="{{ togglePw }}" style="position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:#56605E;cursor:pointer;display:grid;place-items:center" style-hover="color:#1F2423;background:#F2F4F4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><sc-if value="{{ showPw }}" hint-placeholder-val="{{ false }}"><path d="M4 4l16 16"></path></sc-if></svg></button>
+</span>
+</label>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font-size:14px">
+<label style="display:flex;align-items:center;gap:10px;cursor:pointer;color:#1F2423"><input type="checkbox" name="maradjon" style="width:18px;height:18px;margin:0;accent-color:#0D9488;cursor:pointer"></input>Bejelentkezve maradok</label>
+<a href="#elfelejtett-jelszo" style="color:#0D9488;font-weight:600;text-decoration:none">Elfelejtett jelszó</a>
+</div>
+<sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin:0;padding:12px 14px;border-radius:12px;background:#F2F4F4;border:1px solid #DCE2E1;font-size:14px;font-weight:600;color:#1F2423">Hibás e-mail cím vagy jelszó.</p>
+</sc-if>
+<sc-if value="{{ testMode }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:12px;border:1px dashed #C9D2D0">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#56605E">Teszt fiókok · kattintásra belép</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ testAccounts }}" as="u" hint-placeholder-count="4"><button type="button" onClick="{{ u.use }}" title="{{ u.title }}" style="height:32px;padding:0 12px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:500 13px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">{{ u.email }}</button></sc-for>
+</div>
+<sc-if value="{{ canRestore }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ restoreSeeds }}" style="align-self:flex-start;border:0;background:none;padding:0;cursor:pointer;font:600 13px/1.4 'Onest',sans-serif;color:#0D9488">Törölt alap teszt fiókok visszaállítása</button></sc-if>
+</div>
+</sc-if>
+<button type="submit" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer;transition:background .2s" style-hover="background:#0B7A70">Belépés</button>
+</form>
+</sc-if>
+<sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ next }}" style="margin:0;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{ showGoogle }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ google }}" style="height:52px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px" style-hover="background:#F2F4F4"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg>Regisztráció Google-fiókkal</button>
+<div aria-hidden="true" style="display:flex;align-items:center;gap:12px;font-size:13px;color:#56605E"><span style="flex:1;height:1px;background:#E1E6E5"></span>vagy e-mail címmel<span style="flex:1;height:1px;background:#E1E6E5"></span></div>
+</sc-if>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">{{ nameLabel }}<input name="nev" autoComplete="name" required="{{ req }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0"><span style="display:flex;align-items:center;justify-content:space-between;gap:8px">{{ emailLabel }}<sc-if value="{{ testMode }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ genEmail }}" style="border:0;background:none;padding:0;cursor:pointer;font:600 13px/1 'Onest',sans-serif;color:#0D9488">Teszt e-mail generálása</button></sc-if></span><input name="email" type="email" autoComplete="email" required="{{ req }}" value="{{ regEmail }}" onChange="{{ onRegEmail }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Telefonszám<input name="telefon" type="tel" autoComplete="tel" required="{{ req }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Jelszó
+<span style="position:relative;display:flex">
+<input name="jelszo" type="{{ pwType }}" autoComplete="new-password" required="{{ req }}" minLength="{{ pwMin }}" style="height:48px;padding:0 52px 0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input>
+<button type="button" aria-label="{{ pwToggleLabel }}" aria-pressed="{{ pwPressed }}" onClick="{{ togglePw }}" style="position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:#56605E;cursor:pointer;display:grid;place-items:center" style-hover="color:#1F2423;background:#F2F4F4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><sc-if value="{{ showPw }}" hint-placeholder-val="{{ false }}"><path d="M4 4l16 16"></path></sc-if></svg></button>
+</span>
+</label>
+<sc-if value="{{ emailTaken }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:12px 14px;border-radius:12px;background:#FFF5F5;border:1px solid #F3C4C4;font-size:14px;font-weight:600;color:#8A2424">Ezzel az e-mail címmel már van fiók. Lépjen be, vagy adjon meg másikat.</p></sc-if>
+<sc-if value="{{ showTerms }}" hint-placeholder-val="{{ false }}"><label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4A5452;cursor:pointer"><input type="checkbox" required="{{ req }}" style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#0D9488"></input><span>Elfogadom az <a href="#aszf" style="color:#0D9488;font-weight:600">ÁSZF-et</a> és az <a href="#adatvedelem" style="color:#0D9488;font-weight:600">Adatvédelmi tájékoztatót</a>.</span></label></sc-if>
+<button type="submit" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer;transition:background .2s" style-hover="background:#0B7A70">{{ submitLabel }}</button>
+</form>
+</sc-if>
+<sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ next }}" style="margin:0;display:flex;flex-direction:column;gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Cégjegyzékszám<input name="cegjegyzekszam" required inputMode="numeric" pattern="\d{2}-\d{2}-\d{6}" title="Formátum: 01-09-123456" placeholder="01-09-123456" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Cégnév<input name="cegnev" autoComplete="organization" required style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452;min-width:0">Adószám<input name="adoszam" required inputMode="numeric" pattern="\d{8}-\d-\d{2}" title="Formátum: 12345678-1-12" placeholder="12345678-1-12" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4A5452;cursor:pointer"><input type="checkbox" required="{{ req }}" style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#0D9488"></input><span>Elfogadom az <a href="#aszf" style="color:#0D9488;font-weight:600">ÁSZF-et</a> és az <a href="#adatvedelem" style="color:#0D9488;font-weight:600">Adatvédelmi tájékoztatót</a>.</span></label>
+<button type="submit" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer;transition:background .2s" style-hover="background:#0B7A70">Regisztráció</button>
+</form>
+</sc-if>
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}"><dc-import name="AgentPricing" compact="{{ true }}" selected="{{ planId }}" on-select="{{ pickPlan }}" hint-size="100%,520px"></dc-import></sc-if>
+<sc-if value="{{ isPayment }}" hint-placeholder-val="{{ false }}"><dc-import name="StripeCardForm" plan-name="{{ planName }}" price="{{ planPrice }}" note="{{ planNote }}" test-mode="{{ testMode }}" submit-label="Előfizetés és regisztráció" on-success="{{ paid }}" hint-size="100%,420px"></dc-import></sc-if>
+<sc-if value="{{ isVerify }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:12px;padding:16px;border-radius:14px;background:#F2F4F4;font-size:14px;line-height:1.5;color:#4A5452">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M3 6.5l9 6.5 9-6.5"></path></svg>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#1F2423">Nem érkezett meg?</span><span>Nézze meg a Spam vagy a Promóciók mappát is.</span></div>
+</div>
+<button type="button" onClick="{{ resend }}" disabled="{{ resendDisabled }}" aria-live="polite" style="height:52px;border:0;border-radius:999px;background:{{ resendBg }};color:{{ resendInk }};font:700 16px/1 'Onest',sans-serif;cursor:{{ resendCursor }};transition:background .2s">{{ resendLabel }}</button>
+<button type="button" onClick="{{ toChange }}" style="align-self:center;border:0;background:none;padding:6px 4px;cursor:pointer;font:600 14px/1.4 'Onest',sans-serif;color:#0D9488">Rossz e-mail címet adott meg? Módosítás</button>
+<sc-if value="{{ testMode }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;border:1px dashed #C9D2D0">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#56605E">Teszt · a levélben lévő link</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{ confirmLink }}" style="height:40px;padding:0 16px;border:0;border-radius:999px;background:#111413;color:#FFFFFF;font:600 14px/1 'Onest',sans-serif;cursor:pointer">Megerősítő link megnyitása</button>
+<button type="button" onClick="{{ expireLink }}" style="height:40px;padding:0 16px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 14px/1 'Onest',sans-serif;cursor:pointer">Lejárt link</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isChange }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ submitChange }}" style="margin:0;display:flex;flex-direction:column;gap:16px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Új e-mail cím<input name="ujemail" type="email" autoComplete="email" required="{{ req }}" defaultValue="{{ pendingEmailRaw }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none;width:100%;min-width:0" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)"></input></label>
+<button type="submit" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer;transition:background .2s" style-hover="background:#0B7A70">Link küldése</button>
+</form>
+</sc-if>
+<sc-if value="{{ isExpired }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<button type="button" onClick="{{ resendExpired }}" style="height:52px;border:0;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 16px/1 'Onest',sans-serif;cursor:pointer;transition:background .2s" style-hover="background:#0B7A70">Új link küldése</button>
+<p style="margin:0;font-size:14px;color:#4A5452;text-align:center">Ha már megerősítette, egyszerűen <button type="button" onClick="{{ toLogin }}" style="border:0;background:none;padding:0;cursor:pointer;font:600 14px/1.4 'Onest',sans-serif;color:#0D9488;text-decoration:underline;text-underline-offset:3px">lépjen be</button>.</p>
+</div>
+</sc-if>
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:24px 0">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+<h2 id="lm-cim" style="margin:0;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-0.03em;text-wrap:balance">{{ doneTitle }}</h2>
+<p style="margin:0;max-width:380px;font-size:16px;line-height:1.5;color:#4A5452;text-wrap:pretty">{{ doneText }}</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<a href="{{ doneHref }}" style="height:48px;padding:0 28px;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#0B7A70;color:#FFFFFF">{{ doneCta }}</a>
+<button type="button" onClick="{{ close }}" style="height:48px;padding:0 24px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Bezárás</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showSwitch }}" hint-placeholder-val="{{ true }}">
+<p style="margin:auto 0 0;font-size:14px;color:#4A5452;text-align:center">{{ switchText }} <button type="button" onClick="{{ switchMode }}" style="border:0;background:none;padding:4px 2px;cursor:pointer;font:600 14px/1.4 'Onest',sans-serif;color:#0D9488;text-decoration:underline;text-underline-offset:3px">{{ switchLink }}</button></p>
+</sc-if>
+</div>
+<sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:40px;background-color:#111413;background-image:radial-gradient(70% 60% at 85% 0%, rgba(17,207,190,.22), transparent 70%), radial-gradient(60% 50% at 0% 100%, rgba(13,148,136,.16), transparent 70%);color:#FFFFFF">
+<div style="display:flex;align-items:center;gap:10px"><img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none"></div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{ showPromo }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 12px;font-size:clamp(40px,5.6vw,80px);line-height:.98;font-weight:700;letter-spacing:-0.04em;text-wrap:balance">Az első <span style="color:#11CFBE">6 hónap</span> ingyenes.</p></sc-if>
+<p style="margin:0;font-size:clamp(26px,2.6vw,34px);line-height:1.1;font-weight:600;letter-spacing:-0.03em;text-wrap:balance">{{ panelTitle }}</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ panelPoints }}" as="pt" hint-placeholder-count="3"><li style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:#F2F4F4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#11CFBE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>{{ pt }}</li></sc-for>
+</ul>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:800},&quot;testMode&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;previewOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;previewMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;register&quot;],&quot;default&quot;:&quot;login&quot;,&quot;tsType&quot;:&quot;'login'|'register'&quot;}}">
+const ICON = {
+  owner: 'M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5',
+  agent: 'M3 9.5A2.5 2.5 0 015.5 7h13A2.5 2.5 0 0121 9.5v8a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5zM9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 12.5h18',
+  person: 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c.8-4 4-6 8-6s7.2 2 8 6',
+  chart: 'M4 20V11M10 20V5M16 20v-7M2.5 20.5h19M14 6.5l3-3 3 3M17 3.5V9',
+  building: 'M4 21V5.5A1.5 1.5 0 015.5 4h7A1.5 1.5 0 0114 5.5V21M14 10h4.5a1.5 1.5 0 011.5 1.5V21M2.5 21h19M7.5 8h3M7.5 12h3M7.5 16h3'
+};
+const ROLES = [
+  { id: 'owner', label: 'Tulajdonos', desc: 'Eladná vagy kiadná az ingatlanát.', icon: ICON.owner },
+  { id: 'agent', label: 'Ingatlanos', desc: 'Előfizetőként éri el a tulajdonosokat.', icon: ICON.agent }
+];
+const SUBS = {
+  owner: [
+    { id: 'maganszemely', label: 'Tulajdonos vagyok', short: 'Magánszemély', desc: 'Saját ingatlanát hirdeti magánszemélyként, legfeljebb 5 hirdetéssel. 3% + ÁFA jutalék.', icon: ICON.person },
+    { id: 'befekteto', label: 'Befektető vagyok', short: 'Befektető', desc: 'Cégként hirdet, korlátlan számú ingatlannal. 2% + ÁFA jutalék.', icon: ICON.chart }
+  ],
+  agent: []
+};
+const COMPANY_SUBS = ['befekteto'];
+const PANEL = {
+  '': { title: 'Tulajdonosok, ingatlanosok és vevők, felesleges lépések nélkül.', points: ['Nincs szerződéskötés', 'Nincs felesleges telefonhívás', 'Előre ismert jutalék'] },
+  owner: { title: 'Hirdessen szerződés nélkül, előre ismert jutalékkal.', points: ['Nincs szerződéskötés', 'Előre ismert jutalék', 'Bármikor módosítható hirdetés'] },
+  befekteto: { title: 'Teljes ingatlanállománya egy céges fiókban.', points: ['Korlátlan számú hirdetés', 'Számlázás cégadatokkal', 'Előre ismert jutalék'] },
+  agent: { title: 'Érje el közvetlenül a tulajdonosokat.', points: ['Látható tulajdonosi elérhetőségek', 'Nincs felesleges telefonhívás', 'Előre ismert jutalék'] }
+};
+const PENDING = 'eseti-pending';
+const TEST_PW = 'Teszt1234';
+const TEST_USERS_INIT = () => window.EsetiUsers && window.EsetiUsers.seed(TEST_USERS, TEST_PW);
+const TEST_USERS = [
+  { role: 'buyer', name: 'Kiss Péter', firstName: 'Péter', email: 'vevo@teszt.hu', phone: '+36 30 555 2019' },
+  { role: 'buyer', name: 'Tóth Eszter', firstName: 'Eszter', email: 'vevo2@teszt.hu', phone: '+36 70 318 4456' },
+  { role: 'owner', sub: 'befekteto', name: 'Nagy Péter', email: 'befekteto@teszt.hu', phone: '+36 20 555 0148', company: 'Példa Ingatlanbefektető Kft.', taxId: '12345678-2-42', regNo: '01-09-123456', seat: '[SZÉKHELY]' },
+  { role: 'owner', sub: 'maganszemely', name: 'Kovács Anna', email: 'tulajdonos@teszt.hu', phone: '+36 30 123 4567', company: '[CÉGNÉV]', taxId: '[ADÓSZÁM]', regNo: '[CÉGJEGYZÉKSZÁM]', seat: '[SZÉKHELY]' },
+  { role: 'agent', sub: 'ingatlanos', subscription: 'active', plan: { id: 'h3', name: '3 hónapos', months: 3, price: '32 700 Ft / 3 hó + ÁFA', promo: true }, cardLast4: '4242', name: 'Szabó Judit', email: 'ingatlanos@teszt.hu', phone: '+36 70 222 3190', company: '[CÉGNÉV]', taxId: '[ADÓSZÁM]', regNo: '[CÉGJEGYZÉKSZÁM]', seat: '[SZÉKHELY]' },
+  { role: 'agent', sub: 'ingatlanos', subscription: 'active', plan: { id: 'h1', name: 'Havi', months: 1, price: '12 000 Ft / hó + ÁFA', promo: true }, cardLast4: '4242', name: 'Horváth Bence', email: 'ingatlanos2@teszt.hu', phone: '+36 20 731 5524', company: '[CÉGNÉV]', taxId: '[ADÓSZÁM]', regNo: '[CÉGJEGYZÉKSZÁM]', seat: '[SZÉKHELY]' },
+  { role: 'agent', sub: 'sajat', inHouse: true, subscription: 'active', plan: { id: 'h1', name: 'Havi', months: 1, price: '12 000 Ft / hó + ÁFA', promo: true }, cardLast4: '4242', name: 'Varga Dániel', email: 'esetiingatlanos@teszt.hu', phone: '+36 30 905 1172', company: 'eseti.net', taxId: '[ADÓSZÁM]', regNo: '[CÉGJEGYZÉKSZÁM]', seat: '[SZÉKHELY]' },
+  { role: 'agent', sub: 'ingatlanos', subscription: 'inactive', name: 'Tóth Gábor', email: 'inaktiv@teszt.hu', phone: '+36 30 418 2290', company: '[CÉGNÉV]', taxId: '[ADÓSZÁM]', regNo: '[CÉGJEGYZÉKSZÁM]', seat: '[SZÉKHELY]' }
+];
+const ROLE_LABEL = { owner: 'tulajdonosként', agent: 'ingatlanosként' };
+
+class Component extends DCLogic {
+  state = { open: !!this.props.previewOpen, mode: this.props.previewMode || 'login', step: (this.props.previewMode || 'login') === 'login' ? 'login' : 'role', role: '', sub: '', showPw: false, mobile: false };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches });
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+    this.onDoc = (e) => {
+      const a = e.target && e.target.closest && e.target.closest('a[href="#belepes"],a[href="#regisztracio"],a[href="#regisztracio-ingatlanos"],a[href="#befektetok-regisztracio"],a[href="#hirdetesfeladas"]');
+      if (!a) return;
+      e.preventDefault();
+      const href = a.getAttribute('href');
+      if (href === '#hirdetesfeladas') {
+        let auth = null; try { auth = JSON.parse(localStorage.getItem('eseti-auth') || 'null'); } catch (err) {}
+        if (auth) { location.href = this.props.listingHref || 'Hirdetesfeladas.dc.html'; return; }
+        this.openAs('login', 'listing'); return;
+      }
+      if (href === '#befektetok-regisztracio') { this.openAs('register'); this.setState({ role: 'owner', sub: 'befekteto', step: 'account' }); return; }
+      if (href === '#regisztracio-ingatlanos') { this.openAs('register'); this.setState({ role: 'agent', step: 'account' }); return; }
+      this.openAs(href === '#regisztracio' ? 'register' : 'login');
+    };
+    document.addEventListener('click', this.onDoc, true);
+    TEST_USERS_INIT(); this.onUsers = () => this.forceUpdate(); window.addEventListener('eseti-users-change', this.onUsers);
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.open) this.close(); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() {
+    this.mq && this.mq.removeEventListener('change', this.onMq);
+    document.removeEventListener('click', this.onDoc, true); window.removeEventListener('keydown', this.onKey); clearInterval(this.timer);
+    if (this._lastOpen) document.body.style.overflow = '';
+  }
+  componentDidUpdate() {
+    if (this._lastOpen !== this.state.open) { if (this.state.open || this._lastOpen) document.body.style.overflow = this.state.open ? 'hidden' : ''; this._lastOpen = this.state.open; }
+  }
+  openAs(mode, intent) { this.data = {}; TEST_USERS_INIT(); this.setState({ regEmail: '', emailTaken: false }); this.setState({ open: true, mode, intent: intent || '', step: mode === 'login' ? 'login' : 'role', role: mode === 'login' ? 'owner' : '', sub: '', showPw: false, unverified: false, loginError: false, viaGoogle: false }); }
+  readPending() { try { return JSON.parse(localStorage.getItem(PENDING) || 'null'); } catch (e) { return null; } }
+  writePending(p) { try { if (p) localStorage.setItem(PENDING, JSON.stringify(p)); else localStorage.removeItem(PENDING); } catch (e) {} }
+  startTimer() {
+    clearInterval(this.timer);
+    this.setState({ left: 60 });
+    this.timer = setInterval(() => this.setState((st) => { if (st.left <= 1) { clearInterval(this.timer); return { left: 0 }; } return { left: st.left - 1 }; }), 1000);
+  }
+  toVerify() { this.setState({ step: 'verify', unverified: false, mode: 'register' }); this.startTimer(); }
+  confirm() {
+    const p = this.readPending();
+    if (p && p.auth && window.EsetiUsers) { const ex = window.EsetiUsers.find(p.auth.email); p.auth = ex ? (({ password, seed, ...x }) => x)(ex) : window.EsetiUsers.register(p.auth, p.pw || TEST_PW); }
+    if (p && p.auth) { try { localStorage.setItem('eseti-auth', JSON.stringify(p.auth)); } catch (e) {} window.dispatchEvent(new CustomEvent('eseti-auth-change')); }
+    this.writePending(null); clearInterval(this.timer);
+    this.setState({ step: 'confirmed', role: (p && p.auth && p.auth.role) || this.state.role || 'owner' });
+  }
+  saveAuth(auth) {
+    auth = auth || this.buildAuth();
+    try { localStorage.setItem('eseti-auth', JSON.stringify(auth)); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('eseti-auth-change'));
+  }
+  buildAuth() {
+    const s = this.state, d = this.data || {}, role = s.role || 'owner';
+    const v = (k, ph) => (d[k] && String(d[k]).trim()) || ph;
+    return { role, sub: role === 'agent' ? 'ingatlanos' : (s.sub || 'maganszemely'), name: v('nev', '[NÉV]'), email: v('email', '[E-MAIL]'), phone: v('telefon', '[TELEFONSZÁM]'), company: v('cegnev', '[CÉGNÉV]'), taxId: v('adoszam', '[ADÓSZÁM]'), regNo: v('cegjegyzekszam', '[CÉGJEGYZÉKSZÁM]'), seat: v('szekhely', '[SZÉKHELY]') };
+  }
+  finishGoogle(auth) { const U = window.EsetiUsers; const user = U ? U.register(auth, TEST_PW) : auth; this.saveAuth(user || auth); this.setState({ step: 'done', viaGoogle: true }); }
+  close() { this.setState({ open: false }); }
+  pw() { const v = String((this.data || {}).jelszo || ''); return v || TEST_PW; }
+  steps() {
+    const s = this.state;
+    if (s.mode === 'login') return ['login'];
+    const st = s.role === 'agent' ? ['role', 'account', 'plan', 'payment'] : ['role', 'type', 'account'];
+    if (COMPANY_SUBS.includes(s.sub)) st.push('company');
+    return st;
+  }
+  go(dir) {
+    const st = this.steps(), i = st.indexOf(this.state.step);
+    if (dir < 0) { if (i > 0) this.setState({ step: st[i - 1] }); return; }
+    if (this.state.step === 'account' && window.EsetiUsers && window.EsetiUsers.exists((this.data || {}).email)) { this.setState({ emailTaken: true }); return; }
+    if (i < st.length - 1) { this.setState({ step: st[i + 1], showPw: false, emailTaken: false }); return; }
+    if (this.state.mode === 'register') { this.writePending({ auth: this.buildAuth(), pw: this.pw(), sentAt: Date.now() }); this.toVerify(); return; }
+    const d = this.data || {}, email = String(d.email || '').trim().toLowerCase(), pw = String(d.jelszo || '');
+    const found = window.EsetiUsers ? window.EsetiUsers.login(email, pw) : null;
+    const user = found ? (({ password, seed, ...x }) => x)(found) : null;
+    if (user) { this.saveAuth({ ...user }); this.setState({ step: 'done', role: user.role, showPw: false, loginError: false, unverified: false }); return; }
+    const p = this.readPending();
+    if (p && email && p.auth && String(p.auth.email).toLowerCase() === email) { this.setState({ unverified: true, loginError: false }); return; }
+    this.setState({ loginError: true, unverified: false });
+  }
+  renderVals() {
+    const s = this.state, m = s.mobile, test = this.props.testMode ?? true;
+    const steps = this.steps(), idx = steps.indexOf(s.step), login = s.mode === 'login';
+    const subObj = s.role && s.sub ? SUBS[s.role].find((x) => x.id === s.sub) : null;
+    let title = '', subtitle = '', choices = [];
+    const pend = this.readPending(), pendingEmailRaw = (pend && pend.auth && pend.auth.email && pend.auth.email[0] !== '[') ? pend.auth.email : '';
+    const pendingEmail = pendingEmailRaw || 'az Ön e-mail címére';
+    const confirmed = s.step === 'confirmed', ownerC = (s.role || 'owner') === 'owner', wait = (s.left || 0) > 0;
+    if (s.step === 'role') {
+      title = login ? 'Belépés' : 'Regisztráció';
+      subtitle = s.intent === 'listing' ? 'Hirdetésfeladáshoz tulajdonosként regisztráljon.' : (login ? 'Milyen fiókkal lép be?' : 'Milyen szerepben regisztrál?');
+      choices = ROLES.map((r) => ({ ...r, pressed: s.role === r.id ? 'true' : 'false', bg: s.role === r.id ? 'rgba(13,148,136,.06)' : '#FFFFFF', border: s.role === r.id ? '#0D9488' : '#E1E6E5', select: () => this.setState({ role: r.id, sub: s.role === r.id ? s.sub : '', step: login ? 'login' : (r.id === 'owner' ? 'type' : 'account') }) }));
+    } else if (s.step === 'type') {
+      title = 'Tulajdonos vagy befektető?';
+      subtitle = 'Befektetőként cégként regisztrál, és a cégadatokat is megadja.';
+      choices = SUBS[s.role].map((r) => ({ ...r, pressed: s.sub === r.id ? 'true' : 'false', bg: s.sub === r.id ? 'rgba(13,148,136,.06)' : '#FFFFFF', border: s.sub === r.id ? '#0D9488' : '#E1E6E5', select: () => this.setState({ sub: r.id, step: 'account' }) }));
+    } else if (s.step === 'login') {
+      title = 'Belépés';
+      subtitle = s.intent === 'listing' ? 'Hirdetést tulajdonosi fiókkal adhat fel. Lépjen be, vagy regisztráljon tulajdonosként.' : 'Adja meg az e-mail címét és a jelszavát.';
+    } else if (s.step === 'account') {
+      title = 'Fiókadatok';
+      subtitle = subObj ? `${ROLES.find((r) => r.id === s.role).label} · ${subObj.short}` : (s.role ? ROLES.find((r) => r.id === s.role).label : '');
+    } else if (s.step === 'company') {
+      title = 'Cégadatok';
+      subtitle = 'A számlázáshoz és a hirdetések azonosításához.';
+    } else if (s.step === 'plan') {
+      title = 'Előfizetési csomag';
+      subtitle = 'Mindhárom csomag ugyanazt tudja, csak a számlázási időszak más.';
+    } else if (s.step === 'payment') {
+      title = 'Kártyaadatok';
+      subtitle = s.plan ? `${s.plan.name} csomag · ${s.plan.price}` : '';
+    } else if (s.step === 'verify') {
+      title = 'Nézze meg a postafiókját';
+      subtitle = `Megerősítő linket küldtünk ide: ${pendingEmail}. A linkre kattintva aktiválja fiókját, a link 24 óráig érvényes.`;
+    } else if (s.step === 'changeEmail') {
+      title = 'E-mail cím módosítása';
+      subtitle = 'Az új címre küldünk megerősítő linket, a régi link érvényét veszti.';
+    } else if (s.step === 'expired') {
+      title = 'A link lejárt';
+      subtitle = `A megerősítő link 24 óráig érvényes, vagy már felhasználták. Új linket küldünk ide: ${pendingEmail}.`;
+    }
+    const isLast = s.step === steps[steps.length - 1];
+    const panel = (s.sub === 'befekteto' && PANEL.befekteto) || PANEL[s.role] || PANEL[''];
+    const done = s.step === 'done' || confirmed;
+    return {
+      open: s.open, testMode: test, req: !test, pwMin: test ? 0 : 8,
+      pad: m ? '0' : '16px', dlgH: m ? '100%' : 'min(720px,92vh)', dlgMaxH: m ? '100%' : '92vh', dlgR: m ? '0' : '24px',
+      cols: m || s.step === 'plan' ? 'minmax(0,1fr)' : 'minmax(0,1.15fr) minmax(0,0.85fr)', showPanel: !m && s.step !== 'plan',
+      onBackdrop: (e) => { if (e.target === e.currentTarget) this.close(); },
+      close: () => this.close(),
+      canBack: (idx > 0 && !done) || s.step === 'changeEmail',
+      back: () => s.step === 'changeEmail' ? this.setState({ step: 'verify' }) : this.go(-1),
+      showProgress: !login && !done && idx > 0,
+      progressLabel: `${idx + 1}. lépés`,
+      segs: steps.map((_, i) => ({ bg: i <= idx ? '#0D9488' : '#E1E6E5' })),
+      showHeading: !done, title, subtitle,
+      showChoices: s.step === 'role' || s.step === 'type', choices,
+      isLogin: s.step === 'login', isAccount: s.step === 'account', isCompany: s.step === 'company', isDone: done,
+      isPlan: s.step === 'plan', isPayment: s.step === 'payment', showTerms: s.step === 'account' && isLast, showGoogle: s.step === 'account' && (s.role === 'agent' || s.sub === 'maganszemely'), emailLabel: s.sub === 'befekteto' ? 'Céges e-mail cím' : 'E-mail cím',
+      planId: s.plan ? s.plan.id : '', planName: s.plan ? `${s.plan.name} csomag` : '', planPrice: s.plan ? (s.plan.promo ? 'Első 6 hónap: 0 Ft' : s.plan.price) : '', planNote: s.plan ? (s.plan.promo ? `Ma nem terheljük kártyáját. Az első 6 hónap ingyenes, utána ${s.plan.price}. Bármikor lemondható.` : `Automatikusan megújul, bármikor lemondható. Az első terhelés ma történik.`) : '',
+      pickPlan: (plan) => this.setState({ plan, step: 'payment' }),
+      paid: ({ last4 }) => { const auth = { ...this.buildAuth(), subscription: 'active', plan: s.plan, cardLast4: last4 }; if (s.viaGoogle) { this.finishGoogle(auth); return; } this.writePending({ auth, pw: this.pw(), sentAt: Date.now() }); this.toVerify(); },
+      isVerify: s.step === 'verify', isChange: s.step === 'changeEmail', isExpired: s.step === 'expired',
+      unverified: !!s.unverified && s.step === 'login', loginError: !!s.loginError && s.step === 'login', pendingEmail, pendingEmailRaw,
+      resendDisabled: wait, resendLabel: wait ? `Újraküldés ${s.left} mp múlva` : 'Megerősítő e-mail újraküldése',
+      resendBg: wait ? '#E1E6E5' : '#0D9488', resendInk: wait ? '#56605E' : '#FFFFFF', resendCursor: wait ? 'not-allowed' : 'pointer',
+      resend: () => { if (!wait) this.startTimer(); },
+      resendFromLogin: () => this.toVerify(), resendExpired: () => this.toVerify(),
+      toChange: () => this.setState({ step: 'changeEmail' }),
+      submitChange: (e) => {
+        e.preventDefault();
+        let v = ''; try { v = String(new FormData(e.currentTarget).get('ujemail') || '').trim(); } catch (err) {}
+        const p = this.readPending(); if (p && v) { p.auth.email = v; this.writePending(p); this.data = { ...(this.data || {}), email: v }; }
+        this.toVerify();
+      },
+      confirmLink: () => this.confirm(), expireLink: () => { clearInterval(this.timer); this.setState({ step: 'expired', left: 0 }); },
+      toLogin: () => this.setState({ mode: 'login', step: 'login', role: 'owner', sub: '', unverified: false }),
+      isLast, submitLabel: isLast ? 'Regisztráció' : 'Tovább',
+      nameLabel: s.sub === 'befekteto' ? 'Kapcsolattartó neve' : 'Teljes név',
+      next: (e) => { if (e && e.preventDefault) { e.preventDefault(); try { this.data = { ...(this.data || {}), ...Object.fromEntries(new FormData(e.currentTarget)) }; } catch (err) {} } this.go(1); },
+      testRoles: ROLES.map((r) => { const a = s.role === r.id; return { label: r.label, checked: a ? 'true' : 'false', bg: a ? '#1F2423' : 'transparent', ink: a ? '#FFFFFF' : '#4A5452', select: () => this.setState({ role: r.id }) }; }),
+      accountHref: this.props.accountHref || 'Fiokom.dc.html',
+      doneHref: s.role === 'buyer' ? 'Uzenetek.dc.html' : confirmed ? (ownerC ? (this.props.listingHref || 'Hirdetesfeladas.dc.html') : (this.props.accountHref || 'Fiokom.dc.html') + '#elofizetes') : s.intent === 'listing' && s.role === 'owner' ? (this.props.listingHref || 'Hirdetesfeladas.dc.html') : (this.props.accountHref || 'Fiokom.dc.html'),
+      doneCta: s.role === 'buyer' ? 'Üzenetek megnyitása' : confirmed ? (ownerC ? 'Hirdetést adok fel →' : 'Előfizetés kiválasztása →') : s.intent === 'listing' && s.role === 'owner' ? 'Tovább a hirdetésfeladásra' : 'Fiókom megnyitása',
+      google: () => { this.data = { ...(this.data || {}), email: window.EsetiUsers ? window.EsetiUsers.genEmail(s.role) : '' }; if (s.role === 'agent') { this.setState({ viaGoogle: true, step: 'plan' }); return; } this.finishGoogle(this.buildAuth()); },
+      showPw: s.showPw, pwType: s.showPw ? 'text' : 'password', pwPressed: s.showPw ? 'true' : 'false', pwToggleLabel: s.showPw ? 'Jelszó elrejtése' : 'Jelszó megjelenítése',
+      togglePw: () => this.setState({ showPw: !s.showPw }),
+      doneTitle: confirmed ? 'E-mail címe megerősítve' : login ? 'Sikeres belépés' : 'Fiókja elkészült',
+      doneText: confirmed ? (ownerC ? 'Fiókja aktív, be is léptettük. Most feladhatja első hirdetését.' : 'Fiókja aktív, be is léptettük. A tulajdonosok elérhetőségéhez válasszon előfizetést.') : s.intent === 'listing' && s.role === 'agent' ? 'Hirdetést csak tulajdonosi fiókkal lehet feladni.' : login ? 'Üdvözöljük újra az eseti.net-en.' : `Sikeresen regisztrált ${ROLE_LABEL[s.role]}${subObj ? ' (' + subObj.short.toLowerCase() + ')' : ''}${s.viaGoogle ? ' Google-fiókkal' : ''}.`,
+      showSwitch: !done && (s.step === 'role' || s.step === 'login'),
+      switchText: login ? 'Még nincs fiókja?' : 'Már van fiókja?',
+      switchLink: login ? 'Regisztráció' : 'Belépés',
+      switchMode: () => this.setState(login ? { mode: 'register', step: 'role', role: '', sub: '', unverified: false } : { mode: 'login', step: 'login', role: 'owner', sub: '', unverified: false }),
+      regEmail: s.regEmail ?? '', onRegEmail: (e) => this.setState({ regEmail: e.target.value, emailTaken: false }),
+      genEmail: () => this.setState({ regEmail: window.EsetiUsers ? window.EsetiUsers.genEmail(s.role) : '', emailTaken: false }),
+      emailTaken: !!s.emailTaken && s.step === 'account',
+      testAccounts: (window.EsetiUsers ? window.EsetiUsers.all() : []).map((u) => ({ email: u.email, title: `${u.name} · jelszó: ${u.password}`, use: () => { const { password, seed, ...x } = u; this.saveAuth(x); this.setState({ step: 'done', role: x.role, loginError: false, unverified: false }); } })),
+      canRestore: (() => { try { return JSON.parse(localStorage.getItem('eseti-users-deleted') || '[]').length > 0; } catch (e) { return false; } })(),
+      restoreSeeds: () => { window.EsetiUsers && window.EsetiUsers.restoreSeeds(); this.forceUpdate(); },
+      panelTitle: panel.title, panelPoints: panel.points, showPromo: !login && s.role === 'agent'
+    };
+  }
+}
+</script>
+</body>
+</html>

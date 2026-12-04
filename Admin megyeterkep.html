@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eseti.net admin – megyetérkép</title>
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:'Onest',system-ui,sans-serif;color:#1F2423;overflow:hidden}
+#wrap{position:relative;width:100%;height:100%}
+svg{display:block;width:100%;height:100%}
+.c{stroke:#FFFFFF;stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+.c:hover{opacity:.82}
+.c.sel{stroke:#11CFBE;stroke-width:3}
+.n{font-size:15px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#tip{position:absolute;pointer-events:none;padding:8px 12px;border-radius:10px;background:#111413;color:#fff;font-size:13px;line-height:1.4;white-space:nowrap;opacity:0;transform:translate(-50%,-120%);transition:opacity .12s}
+#grid{display:none;height:100%;box-sizing:border-box;padding:4px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;align-content:start;overflow:auto}
+#grid button{border:2px solid transparent;border-radius:12px;padding:10px 12px;text-align:left;font:600 13px/1.3 'Onest',system-ui,sans-serif;cursor:pointer}
+#grid button.sel{border-color:#11CFBE}
+#msg{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#56605E}
+</style>
+</head>
+<body>
+<div id="wrap">
+<svg id="map" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Magyarország megyéi, saját ingatlanosok lefedettsége">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0B3B37"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B37"/><stop offset="1" stop-color="#111413"/></linearGradient>
+</defs>
+<g id="layer"></g>
+</svg>
+<div id="grid"></div>
+<div id="tip"></div>
+<div id="msg">Térkép betöltése…</div>
+</div>
+<script>
+const COUNTIES = ['Budapest','Bács-Kiskun','Baranya','Békés','Borsod-Abaúj-Zemplén','Csongrád-Csanád','Fejér','Győr-Moson-Sopron','Hajdú-Bihar','Heves','Jász-Nagykun-Szolnok','Komárom-Esztergom','Nógrád','Pest','Somogy','Szabolcs-Szatmár-Bereg','Tolna','Vas','Veszprém','Zala'];
+const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/varmegye|megye|county|fovaros|capital city/g, '').replace(/[^a-z]/g, '');
+const KEYS = COUNTIES.map((c) => [norm(c), c]);
+const match = (name) => { const n = norm(name); if (!n) return null; const hit = KEYS.find(([k]) => k === n) || KEYS.find(([k]) => n.startsWith(k.slice(0, 7)) || k.startsWith(n.slice(0, 7))); return hit ? hit[1] : null; };
+let state = { counts: {}, selected: '', target: 2 }, mode = 'load', feats = [];
+const fill = (n) => n >= state.target ? 'url(#g2)' : n >= 1 ? 'url(#g1)' : '#E1E6E5';
+const flat = (n) => n >= state.target ? '#0B3B37' : n >= 1 ? '#0D9488' : '#E1E6E5';
+const tip = document.getElementById('tip'), msg = document.getElementById('msg');
+const pick = (megye) => parent.postMessage({ type: 'eseti-map-select', megye }, '*');
+function rewind(f) {
+  if (d3.geoArea(f) <= 2 * Math.PI) return f;
+  const g = f.geometry, rev = (poly) => poly.map((r) => r.slice().reverse());
+  return { ...f, geometry: { ...g, coordinates: g.type === 'Polygon' ? rev(g.coordinates) : g.coordinates.map(rev) } };
+}
+function paint() {
+  if (mode === 'map') {
+    d3.select('#layer').selectAll('path.c').attr('fill', (d) => fill(state.counts[d.megye] || 0)).classed('sel', (d) => d.megye === state.selected);
+    d3.select('#layer').selectAll('text.n').text((d) => state.counts[d.megye] || 0).attr('fill', (d) => (state.counts[d.megye] || 0) ? '#FFFFFF' : '#56605E');
+    d3.select('#layer').selectAll('path.sel').raise(); d3.select('#layer').selectAll('text.n').raise();
+  } else if (mode === 'grid') {
+    const g = document.getElementById('grid'); g.innerHTML = '';
+    COUNTIES.forEach((c) => { const n = state.counts[c] || 0, b = document.createElement('button'); b.type = 'button'; b.textContent = c + ' · ' + n + ' / ' + state.target; b.style.background = flat(n); b.style.color = n ? '#FFFFFF' : '#1F2423'; if (c === state.selected) b.className = 'sel'; b.onclick = () => pick(c); g.appendChild(b); });
+  }
+}
+function draw(fc) {
+  feats = fc.features.map(rewind).map((f) => ({ ...f, megye: match(f.properties && (f.properties.shapeName || f.properties.name || f.properties.NAME_1)) })).filter((f) => f.megye);
+  if (feats.length < 15) throw new Error('megyék nem azonosíthatók');
+  const proj = d3.geoMercator().fitExtent([[8, 8], [792, 472]], { type: 'FeatureCollection', features: feats }), path = d3.geoPath(proj);
+  const layer = d3.select('#layer');
+  layer.selectAll('path.c').data(feats).join('path').attr('class', 'c').attr('d', path).attr('tabindex', 0).attr('role', 'button').attr('aria-label', (d) => d.megye)
+    .on('click', (e, d) => pick(d.megye)).on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(d.megye); } })
+    .on('mousemove', (e, d) => { const n = state.counts[d.megye] || 0; tip.textContent = d.megye + ' · ' + n + ' / ' + state.target + ' ingatlanos'; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.style.opacity = 1; })
+    .on('mouseleave', () => { tip.style.opacity = 0; });
+  layer.selectAll('text.n').data(feats).join('text').attr('class', 'n').attr('transform', (d) => 'translate(' + path.centroid(d) + ')');
+  mode = 'map'; msg.style.display = 'none'; paint();
+}
+function fallback() { mode = 'grid'; msg.style.display = 'none'; document.getElementById('map').style.display = 'none'; document.getElementById('grid').style.display = 'grid'; paint(); }
+window.addEventListener('message', (e) => { const d = e.data; if (d && d.type === 'eseti-map-data') { state = { counts: d.counts || {}, selected: d.selected || '', target: d.target || 2 }; paint(); } });
+fetch('https://www.geoboundaries.org/api/current/gbOpen/HUN/ADM1/').then((r) => r.json()).then((j) => fetch(j.simplifiedGeometryGeoJSON || j.gjDownloadURL)).then((r) => r.json()).then(draw).catch(fallback)
+  .then(() => parent.postMessage({ type: 'eseti-map-ready' }, '*'));
+parent.postMessage({ type: 'eseti-map-ready' }, '*');
+</script>
+</body>
+</html>

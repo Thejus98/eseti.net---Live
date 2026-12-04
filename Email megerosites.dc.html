@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>E-mail megerősítés – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:420px){[data-eseti-logo]{height:34px !important}}@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}[data-eseti-cta]{padding:0 14px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=radio]:focus-visible,[role=menuitem]:focus-visible,[role=tab]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}@media (max-width:420px){[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}[data-eseti-cta]{padding:0 12px !important;font-size:13px !important}[data-eseti-word]{font-size:16px !important}}body{margin:0;background:#E8ECEB;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0D9488}a:hover{color:#0B7A70}*{box-sizing:border-box}</style>
+</helmet>
+<section data-screen-label="E-mail megerősítés folyamat" style="padding:64px;font-family:'Onest',system-ui,sans-serif;color:#1F2423;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:760px">
+<h1 style="margin:0;font-size:44px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">E-mail megerősítési folyamat</h1>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#4A5452">A „Regisztráció” gomb után a fiók létrejön, de csak a megerősítő link után aktív. Balról jobbra: a fő útvonal, alatta a hibaágak.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+<div id="1" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:#111413;color:#FFFFFF;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">1</span><span style="font-size:15px;font-weight:600">Nézze meg a postafiókját · modal</span></div>
+<div style="width:520px;padding:40px;border-radius:24px;background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.35);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;max-width:220px"><span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#56605E">Utolsó lépés</span><div style="display:flex;gap:4px"><span style="flex:1;height:4px;border-radius:999px;background:#0D9488"></span><span style="flex:1;height:4px;border-radius:999px;background:#0D9488"></span><span style="flex:1;height:4px;border-radius:999px;background:#0D9488"></span><span style="flex:1;height:4px;border-radius:999px;background:#DCE2E1"></span></div></div>
+<span aria-label="Bezárás" style="width:40px;height:40px;border-radius:999px;background:#F2F4F4;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1F2423" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"></path></svg></span>
+</div>
+<span style="width:64px;height:64px;border-radius:50%;background:rgba(13,148,136,.1);display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M3 6.5l9 6.5 9-6.5"></path></svg></span>
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">Nézze meg a postafiókját</h2>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#4A5452">Megerősítő linket küldtünk ide: <strong style="color:#1F2423">{{ email }}</strong>. A linkre kattintva aktiválja fiókját. A link 24 óráig érvényes.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:#F2F4F4;font-size:14px;line-height:1.5;color:#4A5452">
+<span style="font-weight:600;color:#1F2423">Nem érkezett meg?</span>
+<span>Nézze meg a Spam vagy a Promóciók mappát is.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<button type="button" onClick="{{ resend }}" disabled="{{ resendDisabled }}" style="height:52px;border:0;border-radius:999px;background:{{ resendBg }};color:{{ resendInk }};font:700 16px/1 'Onest',sans-serif;cursor:{{ resendCursor }};transition:background .2s">{{ resendLabel }}</button>
+<a href="#1" style="align-self:center;font-size:14px;font-weight:600;color:#0D9488;text-decoration:none">Rossz e-mail címet adott meg? Módosítás</a>
+</div>
+</div>
+</div>
+<div id="2" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:#111413;color:#FFFFFF;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">2</span><span style="font-size:15px;font-weight:600">Megerősítő e-mail · postafiók</span></div>
+<div style="width:560px;border-radius:20px;background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.35);overflow:hidden">
+<div style="display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-bottom:1px solid #EEF1F1;font-size:13px;color:#56605E">
+<span><strong style="color:#1F2423">eseti.net</strong> &lt;noreply@eseti.net&gt;</span>
+<span style="font-size:15px;font-weight:600;color:#1F2423">Erősítse meg e-mail címét – eseti.net</span>
+</div>
+<div style="padding:28px 24px;background:#F2F4F4">
+<div style="max-width:480px;margin:0 auto;border-radius:16px;background:#FFFFFF;overflow:hidden;border:1px solid #E1E6E5">
+<div style="padding:20px 28px;background-color:#111413;background-image:radial-gradient(60% 140% at 80% 0%, rgba(17,207,190,.2), transparent 70%);display:flex;align-items:center;gap:10px"><img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:36px;width:auto;flex:none"></div>
+<div style="padding:32px 28px;display:flex;flex-direction:column;gap:18px">
+<h3 style="margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-0.02em">Kedves {{ name }}!</h3>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#2C3432">Köszönjük, hogy regisztrált az eseti.net-en. Fiókja aktiválásához erősítse meg e-mail címét az alábbi gombbal.</p>
+<span style="align-self:flex-start;height:48px;padding:0 26px;border-radius:999px;background:#0D9488;color:#FFFFFF;font-size:15px;font-weight:700;display:inline-flex;align-items:center">E-mail cím megerősítése</span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#56605E">A link 24 óráig érvényes. Ha nem Ön regisztrált, hagyja figyelmen kívül ezt a levelet.</p>
+<p style="margin:0;font-size:12px;line-height:1.6;color:#56605E;overflow-wrap:anywhere">Ha a gomb nem működik, másolja a böngészőbe: https://eseti.net/megerosites/[TOKEN]</p>
+</div>
+<div style="padding:16px 28px;border-top:1px solid #EEF1F1;font-size:12px;line-height:1.6;color:#56605E">eseti.net · [CÉGNÉV] · [SZÉKHELY] · <a href="#adatvedelem" style="color:#0D9488">Adatvédelem</a></div>
+</div>
+</div>
+</div>
+</div>
+<div id="3" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:#111413;color:#FFFFFF;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">3</span><span style="font-size:15px;font-weight:600">Sikeres megerősítés · oldal</span></div>
+<div style="width:520px;border-radius:20px;background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.35);overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:16px 24px;background-color:#111413;background-image:radial-gradient(55% 140% at 78% 0%, rgba(17,207,190,.18), transparent 70%)"><img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:36px;width:auto;flex:none"></div>
+<div style="padding:48px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+<h2 style="margin:0;font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">E-mail címe megerősítve</h2>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#4A5452;text-wrap:pretty">{{ successText }}</p>
+<div role="radiogroup" aria-label="Szerepkör az előnézethez" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#F2F4F4">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ r.checked }}" onClick="{{ r.select }}" style="border:0;cursor:pointer;height:32px;padding:0 14px;border-radius:999px;font:600 13px/1 'Onest',sans-serif;background:{{ r.bg }};color:{{ r.ink }};box-shadow:{{ r.shadow }}">{{ r.label }}</button></sc-for>
+</div>
+<span style="height:52px;padding:0 28px;border-radius:999px;background:#0D9488;color:#FFFFFF;font-size:16px;font-weight:700;display:inline-flex;align-items:center">{{ successCta }}</span>
+<span style="font-size:13px;color:#56605E">Automatikus továbblépés 5 másodperc múlva…</span>
+</div>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;padding-top:16px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#56605E">Hibaágak</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+<div id="4" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:#56605E;color:#FFFFFF;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">4</span><span style="font-size:15px;font-weight:600">Lejárt vagy már használt link · oldal</span></div>
+<div style="width:520px;border-radius:20px;background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.35);overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:16px 24px;background-color:#111413;background-image:radial-gradient(55% 140% at 78% 0%, rgba(17,207,190,.18), transparent 70%)"><img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:36px;width:auto;flex:none"></div>
+<div style="padding:48px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1F2423" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v5l3 2"></path></svg>
+<h2 style="margin:0;font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">A link lejárt</h2>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#4A5452;text-wrap:pretty">A megerősítő link 24 óráig érvényes, vagy már felhasználták. Küldünk egy újat.</p>
+<label style="width:100%;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:13px;font-weight:600;color:#4A5452">E-mail cím<input type="email" value="{{ email }}" readOnly="{{ true }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none"></input></label>
+<span style="width:100%;height:52px;border-radius:999px;background:#0D9488;color:#FFFFFF;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">Új link küldése</span>
+<span style="font-size:13px;color:#56605E">Ha már megerősítette, egyszerűen <a href="#belepes" style="color:#0D9488;font-weight:600;text-decoration:none">lépjen be</a>.</span>
+</div>
+</div>
+</div>
+<div id="5" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:#56605E;color:#FFFFFF;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">5</span><span style="font-size:15px;font-weight:600">Belépés megerősítés előtt · modal</span></div>
+<div style="width:520px;padding:40px;border-radius:24px;background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.35);display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">Belépés</h2>
+<div role="alert" style="display:flex;gap:12px;padding:16px;border-radius:14px;background:rgba(13,148,136,.08);border:1px solid rgba(13,148,136,.3)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6F66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M3 6.5l9 6.5 9-6.5"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5"><span style="font-weight:600;color:#1F2423">Még nem erősítette meg e-mail címét</span><span style="color:#4A5452">A belépéshez kattintson a {{ email }} címre küldött linkre.</span><span style="font-weight:600;color:#0D9488">Megerősítő e-mail újraküldése</span></div>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">E-mail cím<input type="email" value="{{ email }}" readOnly="{{ true }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Jelszó<input type="password" value="jelszo123" readOnly="{{ true }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none"></input></label>
+<span style="height:52px;border-radius:999px;background:#E1E6E5;color:#56605E;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">Belépés</span>
+</div>
+</div>
+<div id="6" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:#56605E;color:#FFFFFF;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">6</span><span style="font-size:15px;font-weight:600">E-mail cím módosítása · modal</span></div>
+<div style="width:520px;padding:40px;border-radius:24px;background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.35);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:999px;background:#F2F4F4;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 16" fill="none" stroke="#1F2423" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L3 8l6 6"></path></svg></span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">E-mail cím módosítása</h2><p style="margin:0;font-size:16px;line-height:1.5;color:#4A5452">Az új címre küldünk megerősítő linket, a régi link érvényét veszti.</p></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A5452">Új e-mail cím<input type="email" placeholder="pelda@email.hu" readOnly="{{ true }}" style="height:48px;padding:0 14px;border-radius:12px;border:2px solid #0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15);background:#FFFFFF;font:500 15px/1 'Onest',sans-serif;color:#1F2423;outline:none"></input></label>
+<span style="height:52px;border-radius:999px;background:#0D9488;color:#FFFFFF;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">Link küldése</span>
+</div>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { left: 0, sent: 0, role: 'owner' };
+  componentWillUnmount() { clearInterval(this.t); }
+  startTimer() {
+    clearInterval(this.t);
+    this.setState({ left: 60 });
+    this.t = setInterval(() => this.setState((s) => { if (s.left <= 1) { clearInterval(this.t); return { left: 0 }; } return { left: s.left - 1 }; }), 1000);
+  }
+  componentDidMount() { this.startTimer(); }
+  renderVals() {
+    const s = this.state, wait = s.left > 0;
+    const owner = s.role === 'owner';
+    return {
+      email: 'anna@pelda.hu', name: '[NÉV]',
+      resendDisabled: wait,
+      resendLabel: wait ? `Újraküldés ${s.left} mp múlva` : (s.sent ? 'Újraküldés ismét' : 'Megerősítő e-mail újraküldése'),
+      resendBg: wait ? '#E1E6E5' : '#0D9488', resendInk: wait ? '#56605E' : '#FFFFFF', resendCursor: wait ? 'not-allowed' : 'pointer',
+      resend: () => { if (wait) return; this.setState({ sent: s.sent + 1 }); this.startTimer(); },
+      roles: [['owner', 'Tulajdonos'], ['agent', 'Ingatlanos']].map(([id, label]) => { const a = s.role === id; return { label, checked: a ? 'true' : 'false', bg: a ? '#FFFFFF' : 'transparent', ink: a ? '#111413' : '#4A5452', shadow: a ? '0 1px 3px rgba(17,20,19,.12)' : 'none', select: () => this.setState({ role: id }) }; }),
+      successText: owner ? 'Fiókja aktív, be is léptettük. Most feladhatja első hirdetését.' : 'Fiókja aktív, be is léptettük. A tulajdonosok elérhetőségéhez válasszon előfizetést.',
+      successCta: owner ? 'Hirdetést adok fel →' : 'Előfizetés kiválasztása →'
+    };
+  }
+}
+</script>
+</body>
+</html>

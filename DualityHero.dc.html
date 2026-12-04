@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Főoldal – Hero: Duality (tulajdonos/ingatlanos) – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div ref="{{ rootRef }}" style="position:relative;width:100%;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<div role="tablist" aria-label="Nézet" style="display:flex;gap:4px;padding:4px;position:absolute;z-index:4;left:50%;bottom:20px;transform:translateX(-50%);width:fit-content;backdrop-filter:blur(8px);background:rgba(17,20,19,.7);border-radius:999px;border:1px solid rgba(255,255,255,.12)">
+<button role="tab" aria-selected="{{ leftSelected }}" onClick="{{ selectLeft }}" style="border:0;cursor:pointer;font:600 15px/1 'Onest',sans-serif;padding:12px 22px;min-height:44px;border-radius:999px;background:{{ leftTabBg }};color:{{ leftTabInk }};transition:background .2s,color .2s">{{ leftTabLabel }}</button>
+<button role="tab" aria-selected="{{ rightSelected }}" onClick="{{ selectRight }}" style="border:0;cursor:pointer;font:600 15px/1 'Onest',sans-serif;padding:12px 22px;min-height:44px;border-radius:999px;background:{{ rightTabBg }};color:{{ rightTabInk }};transition:background .2s,color .2s">{{ rightTabLabel }}</button>
+</div>
+</sc-if>
+<div ref="{{ frameRef }}" style="position:relative;display:grid;overflow:clip;isolation:isolate;border-radius:{{ frameRadius }};box-shadow:{{ frameShadow }};user-select:{{ userSelect }}">
+<sc-for list="{{ panels }}" as="p" hint-placeholder-count="2">
+<div aria-hidden="{{ p.ariaHidden }}" data-side="{{ p.side }}" style="grid-area:1 / 1;display:flex;flex-direction:column;min-height:{{ panelMinHeight }};background-color:{{ p.t.bg }};background-image:{{ p.t.bgImage }};color:{{ p.t.ink }};clip-path:{{ p.clip }};transition:{{ clipTransition }}">
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+<nav aria-hidden="{{ p.navHidden }}" aria-label="Fő navigáció" style="display:flex;align-items:center;gap:32px;padding:18px clamp(20px,4vw,48px);border-bottom:1px solid {{ p.t.navBorder }}">
+<a href="Eseti Homepage.dc.html" tabIndex="{{ p.navTab }}" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:{{ p.t.navInk }}">
+<img src="{{ p.t.logoSrc }}" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none">
+</a>
+<div style="display:flex;gap:28px">
+<sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="3"><a href="{{ l.href }}" tabIndex="{{ p.navTab }}" style="font-size:15px;font-weight:500;text-decoration:none;color:{{ p.t.navMuted }}">{{ l.label }}</a></sc-for>
+</div>
+<div style="margin-left:auto;display:flex;align-items:center;gap:20px">
+<a href="#belepes" tabIndex="{{ p.navTab }}" style="font-size:15px;font-weight:600;text-decoration:none;color:{{ p.t.navInk }}">Belépés</a>
+<a href="#hirdetesfeladas" tabIndex="{{ p.navTab }}" style="font-size:15px;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:999px;background:{{ p.t.ctaBg }};color:{{ p.t.ctaInk }};border:1px solid {{ p.t.ctaBorder }}">Hirdetésfeladás</a>
+</div>
+</nav>
+</sc-if>
+<sc-if value="{{ hasHeading }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="{{ p.headingHidden }}" style="width:100%;max-width:1320px;margin:0 auto;box-sizing:border-box;padding:clamp(56px,7vw,96px) clamp(20px,4vw,48px) 0">
+<h2 style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-0.03em;color:{{ p.t.ink }}">{{ heading }}</h2>
+</div>
+</sc-if>
+<div style="flex:1;width:100%;max-width:1320px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,8vw,96px) clamp(20px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:24px">
+<a href="{{ p.pillHref }}" style="display:inline-flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:500;color:{{ p.t.muted }};background:{{ p.t.pillBg }};border:1px solid {{ p.t.pillBorder }}">
+<span style="padding:4px 10px;border-radius:999px;font-size:17px;font-weight:600;background:{{ p.t.tagBg }};color:{{ p.t.tagInk }}">{{ p.tag }}</span>
+<span>{{ p.pillText }}</span>
+</a>
+<h1 style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-0.03em;text-wrap:balance">
+<sc-for list="{{ p.headlineLines }}" as="hl" hint-placeholder-count="1"><span style="display:block">{{ hl }}</span></sc-for>
+</h1>
+<p style="margin:0;max-width:540px;min-height:calc(3 * 1.55em);font-size:17px;line-height:1.55;color:{{ p.t.muted }};text-wrap:pretty">{{ p.sub }}<sc-if value="{{ p.hasMore }}" hint-placeholder-val="{{ false }}"><br></br><a href="{{ p.more.href }}" style="font-weight:600;color:{{ p.t.ink }};text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px" style-hover="color:{{ p.t.ink }};text-decoration-thickness:2px">{{ p.more.label }}</a></sc-if></p>
+</div>
+<sc-if value="{{ p.hasSteps }}" hint-placeholder-val="{{ true }}">
+<div id="{{ p.stepsId }}" style="width:100%;max-width:1320px;margin:0 auto;box-sizing:border-box;padding:clamp(24px,4vw,48px) clamp(20px,4vw,48px) clamp(40px,5vw,64px);display:flex;flex-direction:column;gap:40px">
+<h2 aria-hidden="{{ p.headingHidden }}" style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-0.03em">{{ p.stepsHeading }}</h2>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px 24px">
+<sc-for list="{{ p.steps }}" as="st" hint-placeholder-count="4">
+<li style="display:flex;flex-direction:column;gap:14px;padding-top:20px;border-top:2px solid {{ st.line }}">
+<span style="font-size:17px;font-weight:600;color:{{ p.t.accent }};font-variant-numeric:tabular-nums">{{ st.num }}</span>
+<h3 style="margin:0;min-height:calc(2 * 1.3em);font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-0.015em">{{ st.title }}</h3>
+</li>
+</sc-for>
+</ol>
+</div>
+</sc-if>
+<div style="width:100%;box-sizing:border-box;padding:0 clamp(20px,4vw,48px) clamp(56px,7vw,88px)">
+<div style="margin-left:{{ p.ctaCenter }};transform:translateX(-50%);width:max-content;max-width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+<a href="{{ p.primary.href }}" style="display:inline-flex;align-items:center;gap:8px;min-height:64px;width:400px;max-width:100%;box-sizing:border-box;justify-content:center;padding:0 24px;border-radius:{{ p.t.btnRadius }};font-size:19px;font-weight:700;text-decoration:none;background:{{ p.t.primaryBg }};color:{{ p.t.primaryInk }};box-shadow:{{ p.t.primaryShadow }}">{{ p.primary.label }}</a>
+<sc-if value="{{ p.hasSecondary }}" hint-placeholder-val="{{ false }}">
+<a href="{{ p.secondary.href }}" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:{{ p.t.btnRadius }};font-size:16px;font-weight:600;text-decoration:none;background:{{ p.t.secBg }};color:{{ p.t.secInk }};border:1px solid {{ p.t.secBorder }}">
+<svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"></path></svg>
+<span>{{ p.secondary.label }}</span>
+</a>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ showHandle }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:{{ splitPct }};width:1px;margin-left:-0.5px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(17,20,19,.08);pointer-events:none;z-index:2"></div>
+<div onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" style="position:absolute;top:0;bottom:0;left:clamp(29px, {{ splitPct }}, calc(100% - 29px));width:36px;margin-left:-18px;cursor:ew-resize;touch-action:none;z-index:3">
+<div role="slider" tabIndex="0" aria-label="Nézet: tulajdonos / ingatlanos" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ splitRound }}" aria-valuetext="{{ valueText }}" onKeyDown="{{ onKey }}" style="position:sticky;top:calc(50svh - 29px);margin:calc(50svh - 29px) 0 0 -11px;width:58px;height:58px;border-radius:50%;background:#FFFFFF;color:#111413;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 1px rgba(17,20,19,.08);outline:none" style-focus="box-shadow:0 0 0 3px #111413,0 0 0 6px #11CFBE">
+<svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2L1.5 8 7 14"></path><path d="M15 2l5.5 6L15 14"></path></svg>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;card&quot;,&quot;full&quot;],&quot;default&quot;:&quot;card&quot;,&quot;tsType&quot;:&quot;'card'|'full'&quot;},&quot;initialSplit&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:40,&quot;min&quot;:5,&quot;max&quot;:95,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;leftTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;rightTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;showNav&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;heading&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;left&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{tabLabel,tag,pillText,pillHref,headlineLines:string[],sub,primary:{label,href},secondary?:{label,href}|null,steps?:{title,text}[],stepsHeading?}&quot;},&quot;right&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;same shape as left&quot;},&quot;navLinks&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{label:string,href:string}[]&quot;}}">
+const THEMES = {
+  light: { logoSrc:'assets/eseti-logo-light.svg', bg:'#FFFFFF', bgImage:'none', ink:'#1F2423', muted:'#56605E', border:'#E1E6E5', navBorder:'#EEF1F1', navInk:'#1F2423', navMuted:'#56605E', ctaBg:'#0D9488', ctaInk:'#FFFFFF', ctaBorder:'#0D9488', logoDot:'#0D9488', pillBg:'#FFFFFF', pillBorder:'#E1E6E5', tagBg:'#0D9488', tagInk:'#FFFFFF', btnRadius:'999px', primaryBg:'#0D9488', primaryInk:'#FFFFFF', primaryShadow:'0 10px 30px -10px rgba(13,148,136,.55)', secBg:'#FFFFFF', secInk:'#1F2423', secBorder:'#DCE2E1', accent:'#0D9488' },
+  dark: { logoSrc:'assets/eseti-logo-dark.svg', bg:'#111413', bgImage:'radial-gradient(55% 60% at 72% 12%, rgba(17,207,190,.17), transparent 70%), radial-gradient(45% 45% at 100% 100%, rgba(13,148,136,.14), transparent 70%)', ink:'#F2F4F4', muted:'#A6B0AE', border:'rgba(255,255,255,.12)', navBorder:'rgba(255,255,255,.06)', navInk:'#F2F4F4', navMuted:'#B4BDBB', ctaBg:'rgba(255,255,255,.08)', ctaInk:'#FFFFFF', ctaBorder:'rgba(255,255,255,.18)', logoDot:'#11CFBE', pillBg:'rgba(255,255,255,.04)', pillBorder:'rgba(255,255,255,.14)', tagBg:'#FFFFFF', tagInk:'#111413', btnRadius:'999px', primaryBg:'#FFFFFF', primaryInk:'#111413', primaryShadow:'0 10px 30px -10px rgba(17,207,190,.5)', secBg:'transparent', secInk:'#F2F4F4', secBorder:'rgba(255,255,255,.22)', accent:'#11CFBE' }
+};
+const DEFAULT_LEFT = {
+  tabLabel:'Tulajdonos', tag:'Ingyenes', pillText:'Hirdetés tulajdonosoknak', pillHref:'#hirdetesfeladas',
+  headlineLines:['Tulajdonos vagyok'],
+  sub:'Hirdesse ingatlanát ingyen, ingatlanirodai szerződés nélkül.',
+  primary:{ label:'Hirdetést adok fel →', href:'#hirdetesfeladas' }, secondary:null, steps:[]
+};
+const DEFAULT_RIGHT = {
+  tabLabel:'Ingatlanos', tag:'Előfizetés', pillText:'Közös ingatlanállomány ingatlanosoknak', pillHref:'#regisztracio',
+  headlineLines:['Ingatlanközvetítő vagyok'],
+  sub:'Előfizetéssel látja a tulajdonosok elérhetőségét, és saját eseti megbízásával dolgozik.',
+  primary:{ label:'Regisztrálok ingatlanosként →', href:'#regisztracio' }, secondary:null, steps:[]
+};
+const NAV = [{label:'Ingatlanok',href:'Ingatlanok.dc.html'},{label:'Szolgáltatók',href:'Szolgaltatok.dc.html'},{label:'Kapcsolat',href:'Kapcsolat.dc.html'}];
+const clamp = (v) => Math.max(0, Math.min(100, v));
+
+class Component extends DCLogic {
+  state = { split: null, dragging: false, mobile: false, tab: 'left' };
+  rootRef = React.createRef();
+  frameRef = React.createRef();
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches });
+    this.onMq();
+    this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() { this.mq && this.mq.removeEventListener('change', this.onMq); }
+  getSplit() { return this.state.split ?? clamp(this.props.initialSplit ?? 40); }
+  moveTo(clientX) {
+    const r = this.frameRef.current && this.frameRef.current.getBoundingClientRect();
+    if (!r) return;
+    this.setState({ split: clamp(((clientX - r.left) / r.width) * 100) });
+  }
+  onDown = (e) => { e.currentTarget.setPointerCapture(e.pointerId); this.setState({ dragging: true }); this.moveTo(e.clientX); };
+  onMove = (e) => { if (this.state.dragging) this.moveTo(e.clientX); };
+  onUp = () => this.setState({ dragging: false });
+  onKey = (e) => {
+    const s = this.getSplit();
+    const map = { ArrowLeft:-2, ArrowDown:-2, ArrowRight:2, ArrowUp:2, PageDown:-10, PageUp:10 };
+    let n = null;
+    if (e.key in map) n = s + map[e.key];
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = 100;
+    if (n !== null) { e.preventDefault(); this.setState({ split: clamp(n) }); }
+  };
+  renderVals() {
+    const { mobile, tab, dragging } = this.state;
+    const left = { ...DEFAULT_LEFT, ...(this.props.left || {}) };
+    const right = { ...DEFAULT_RIGHT, ...(this.props.right || {}) };
+    const lt = THEMES[this.props.leftTheme] || THEMES.light;
+    const rt = THEMES[this.props.rightTheme] || THEMES.dark;
+    const s = mobile ? (tab === 'left' ? 100 : 0) : this.getSplit();
+    const full = this.props.variant === 'full';
+    const mk = (c, t, side, clip, hidden, navHidden) => ({
+      ...c, t, side, clip, hasSecondary: !!c.secondary, secondary: c.secondary || {}, hasMore: !!c.more, more: c.more || {},
+      hasSteps: !!(c.steps && c.steps.length), stepsHeading: c.stepsHeading || 'Így működik', stepsId: side === 'left' ? 'igy-mukodik' : undefined,
+      steps: (c.steps || []).map((x, i) => ({ ...x, num: String(i + 1).padStart(2, '0'), line: i === 0 ? t.accent : t.border })),
+      ariaHidden: hidden ? 'true' : undefined, navHidden: navHidden ? 'true' : undefined, navTab: navHidden ? -1 : 0
+    });
+    const panels = [
+      mk(left, lt, 'left', `inset(0 ${100 - s}% 0 0)`, mobile && tab !== 'left', mobile && tab !== 'left'),
+      mk(right, rt, 'right', `inset(0 0 0 ${s}%)`, mobile && tab !== 'right', !mobile || tab !== 'right')
+    ];
+    const cc = (x) => `clamp(170px, ${x}%, calc(100% - 170px))`;
+    panels[0].ctaCenter = '50%'; panels[1].ctaCenter = '50%';
+    panels[0].headingHidden = mobile && tab !== 'left' ? 'true' : undefined;
+    panels[1].headingHidden = !mobile || tab !== 'right' ? 'true' : undefined;
+    const on = { bg:'#FFFFFF', ink:'#111413' }, off = { bg:'transparent', ink:'#F2F4F4' };
+    return {
+      showNav: !!this.props.showNav,
+      hasHeading: !!this.props.heading, heading: this.props.heading || '',
+      frameRadius: full ? '0' : (mobile ? '20px' : '24px'),
+      frameShadow: full ? 'none' : '0 0 0 1px rgba(17,20,19,.06), 0 30px 80px -24px rgba(17,20,19,.45), 0 48px 100px -48px rgba(17,20,19,.3)',
+      panelMinHeight: full ? '100svh' : (mobile ? '560px' : '600px'),
+      rootRef: this.rootRef, frameRef: this.frameRef, panels,
+      navLinks: this.props.navLinks || NAV,
+      isMobile: mobile, showHandle: !mobile,
+      splitPct: s + '%', splitRound: Math.round(s),
+      valueText: `${Math.round(s)}% tulajdonosi nézet, ${100 - Math.round(s)}% ingatlanosi nézet`,
+      clipTransition: dragging || !mobile ? 'none' : 'clip-path .45s cubic-bezier(.65,0,.35,1)',
+      userSelect: dragging ? 'none' : 'auto',
+      onDown: this.onDown, onMove: this.onMove, onUp: this.onUp, onKey: this.onKey,
+      leftTabLabel: left.tabLabel, rightTabLabel: right.tabLabel,
+      leftSelected: tab === 'left' ? 'true' : 'false', rightSelected: tab === 'right' ? 'true' : 'false',
+      leftTabBg: tab === 'left' ? on.bg : off.bg, leftTabInk: tab === 'left' ? on.ink : off.ink,
+      rightTabBg: tab === 'right' ? on.bg : off.bg, rightTabInk: tab === 'right' ? on.ink : off.ink,
+      selectLeft: () => this.setState({ tab: 'left' }), selectRight: () => this.setState({ tab: 'right' })
+    };
+  }
+}
+</script>
+</body>
+</html>

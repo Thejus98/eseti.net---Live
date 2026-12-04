@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Főoldal – Hero: Shader – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<section ref="{{ rootRef }}" style="position:relative;min-height:{{ heroMinH }};display:grid;grid-template-columns:{{ cols }};background:#FFFFFF;font-family:'Onest',system-ui,sans-serif">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<filter id="eseti-gooey" x="-50%" y="-50%" width="200%" height="200%">
+<feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"></feGaussianBlur>
+<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"></feColorMatrix>
+<feComposite in="SourceGraphic" in2="gooey" operator="atop"></feComposite>
+</filter>
+</defs>
+</svg>
+<div style="position:relative;min-height:{{ heroMinH }};display:flex;flex-direction:column;overflow:hidden;background:#111413;color:#FFFFFF">
+<canvas ref="{{ canvasRef }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(17,20,19,.35) 0%, rgba(17,20,19,0) 30%, rgba(17,20,19,0) 50%, rgba(17,20,19,.7) 100%)"></div>
+<header style="position:relative;z-index:30;display:flex;align-items:center;gap:24px;padding:24px clamp(20px,3vw,32px)">
+<a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none">
+<img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none">
+</a>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav data-eseti-nav="" aria-label="Fő navigáció" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;white-space:nowrap;background:linear-gradient(145deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 45%, rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(255,255,255,.06), 0 16px 40px -18px rgba(0,0,0,.55)">
+<a href="Ingatlanok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanok</a>
+<a href="Tulajdonosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Tulajdonosoknak</a>
+<a href="Ingatlanosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanosoknak</a>
+<a href="Szolgaltatok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Szolgáltatók</a>
+<a href="Kapcsolat.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Kapcsolat</a>
+</nav>
+</sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ openMenu }}" aria-label="Menü megnyitása" aria-haspopup="dialog" aria-expanded="{{ menuAttr }}" style="margin-left:auto;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#FFFFFF;display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</sc-if>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+<dc-import name="AccountMenu" hint-size="80px,36px"></dc-import>
+</div>
+</sc-if>
+</header>
+
+<div style="position:relative;z-index:20;margin-top:{{ headMt }};margin-bottom:{{ headMb }};margin-left:{{ headMx }};margin-right:{{ headMx }};padding:{{ headPad }};padding-right:{{ contentPadRight }};text-align:{{ headAlign }};display:flex;flex-direction:column;align-items:{{ headAlign }};gap:{{ headGap }};background:{{ glassBg }};-webkit-backdrop-filter:{{ glassBlur }};backdrop-filter:{{ glassBlur }};border:{{ glassBorder }};box-shadow:{{ glassShadow }};border-radius:{{ glassRadius }}">
+<h1 aria-label="{{ ariaHeadline }}" style="margin:0;width:100%;display:grid;justify-items:{{ headAlign }};line-height:0.95;letter-spacing:-0.04em;perspective:900px">
+<sc-for list="{{ phrases }}" as="ph" hint-placeholder-count="1">
+<span aria-hidden="true" style="grid-area:1 / 1;display:block;white-space:nowrap;transform-style:preserve-3d">
+<span style="display:inline-block;margin-right:.24em;font-size:clamp(22px,5.6vw,84px);font-weight:700;color:#FFFFFF;text-shadow:0 10px 40px rgba(0,0,0,.35);transform-origin:50% 50% -0.4em;transform:{{ ph.transform }};opacity:{{ ph.opacity }};filter:{{ ph.filter }};transition:{{ ph.transition }};will-change:transform,opacity,filter">{{ ph.l1 }}</span>
+<span style="display:inline-block;font-size:clamp(22px,5.6vw,84px);font-weight:700;color:#FFFFFF;text-shadow:0 10px 40px rgba(0,0,0,.35);transform-origin:50% 50% -0.4em;transform:{{ ph.transform }};opacity:{{ ph.opacity }};filter:{{ ph.filter }};transition:{{ ph.transition2 }};will-change:transform,opacity,filter">{{ ph.l2 }}</span>
+</span>
+</sc-for>
+</h1>
+<div style="display:flex;flex-direction:{{ ctaDir }};flex-wrap:wrap;justify-content:center;align-items:{{ headAlign }};gap:12px;width:{{ ctaWidth }}">
+<a href="#hirdetesfeladas" style="height:56px;padding:0 30px;border-radius:999px;background:#FFFFFF;color:#111413;font-size:17px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 28px -12px rgba(0,0,0,.55);width:{{ btnWidth }};box-sizing:border-box" style-hover="background:#F2F4F4;color:#111413">Hirdetést adok fel<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="Ingatlanosoknak.dc.html" style="height:56px;padding:0 30px;border-radius:999px;background:linear-gradient(145deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 45%, rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 18px rgba(255,255,255,.06), 0 16px 40px -16px rgba(0,0,0,.55);color:#FFFFFF;text-shadow:0 1px 10px rgba(0,0,0,.25);font-size:17px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:{{ btnWidth }};box-sizing:border-box" style-hover="color:#FFFFFF;background:rgba(255,255,255,.2)">Ingatlanos vagyok</a>
+</div>
+<a href="Ingatlanok.dc.html" style="margin-top:-12px;font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-shadow:0 1px 10px rgba(0,0,0,.35)" style-hover="color:#FFFFFF;text-decoration-thickness:2px">Ingatlant keres? Böngésszen →</a>
+</div>
+<sc-if value="{{ showSquare }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;right:clamp(20px,3vw,40px);bottom:18%;z-index:25;overflow:hidden;width:max-content;background:linear-gradient(145deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 45%, rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(255,255,255,.06), 0 24px 60px -20px rgba(0,0,0,.55);border-radius:28px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:14px;padding:20px 22px;box-sizing:border-box;color:#FFFFFF">
+<span aria-hidden="true" style="position:absolute;top:-40%;left:-30%;width:120%;height:80%;background:radial-gradient(closest-side, rgba(255,255,255,.28), transparent);transform:rotate(-18deg);pointer-events:none"></span>
+<p style="position:relative;margin:0;text-shadow:0 1px 12px rgba(0,0,0,.25);font-size:clamp(18px,1.5vw,22px);line-height:1.25;font-weight:600;letter-spacing:-0.02em;text-wrap:balance">Ingatlant keres?</p>
+<a href="Ingatlanok.dc.html" style="display:inline-flex;align-items:center;justify-content:center;position:relative;min-height:48px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#111413;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;transition:transform .2s ease, background .2s ease" style-hover="background:#F2F4F4;transform:scale(1.03)" style-active="transform:scale(.97)">Tovább az Ingatlanokra →</a>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Menü" style="position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;background-color:#111413;background-image:radial-gradient(80% 50% at 100% 0%, rgba(17,207,190,.2), transparent 70%);color:#FFFFFF;font-family:'Onest',system-ui,sans-serif;overflow:auto">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 20px">
+<a href="Eseti Homepage.dc.html" onClick="{{ closeMenu }}" style="color:#FFFFFF;text-decoration:none;font-size:18px;font-weight:600;letter-spacing:-0.02em">eseti.net</a>
+<button type="button" onClick="{{ closeMenu }}" aria-label="Menü bezárása" style="width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#FFFFFF;display:grid;place-items:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+</div>
+<nav aria-label="Fő navigáció" style="display:flex;flex-direction:column;padding:8px 20px">
+<a href="Ingatlanok.dc.html" onClick="{{ closeMenu }}" style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#FFFFFF;text-decoration:none;font-size:28px;font-weight:600;letter-spacing:-0.03em">Ingatlanok</a>
+<sc-if value="{{ menuGuest }}" hint-placeholder-val="{{ true }}"><a href="Tulajdonosoknak.dc.html" onClick="{{ closeMenu }}" style="display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#FFFFFF;text-decoration:none;font-size:28px;font-weight:600;letter-spacing:-0.03em">Tulajdonosoknak</a></sc-if><sc-if value="{{ menuGuest }}" hint-placeholder-val="{{ true }}"><a href="Ingatlanosoknak.dc.html" onClick="{{ closeMenu }}" style="display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#FFFFFF;text-decoration:none;font-size:28px;font-weight:600;letter-spacing:-0.03em">Ingatlanosoknak</a></sc-if>
+<a href="Szolgaltatok.dc.html" onClick="{{ closeMenu }}" style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#FFFFFF;text-decoration:none;font-size:28px;font-weight:600;letter-spacing:-0.03em">Szolgáltatók</a>
+<a href="Kapcsolat.dc.html" onClick="{{ closeMenu }}" style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#FFFFFF;text-decoration:none;font-size:28px;font-weight:600;letter-spacing:-0.03em">Kapcsolat</a>
+<sc-if value="{{ menuUser }}" hint-placeholder-val="{{ false }}"><a href="Fiokom.dc.html" onClick="{{ closeMenu }}" style="display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#FFFFFF;text-decoration:none;font-size:28px;font-weight:600;letter-spacing:-0.03em">Fiókom</a></sc-if>
+</nav>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:24px 20px calc(24px + env(safe-area-inset-bottom))">
+<a href="#hirdetesfeladas" onClick="{{ closeMenu }}" style="height:52px;border-radius:999px;background:#FFFFFF;color:#111413;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center" style-hover="background:#F2F4F4;color:#111413">Hirdetésfeladás</a>
+<sc-if value="{{ menuGuest }}" hint-placeholder-val="{{ true }}"><a href="#belepes" onClick="{{ closeMenu }}" style="height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#FFFFFF;font-size:16px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center" style-hover="background:rgba(255,255,255,.08);color:#FFFFFF">Belépés</a></sc-if>
+<sc-if value="{{ menuUser }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ logout }}" style="height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#FFFFFF;font:600 16px/1 'Onest',sans-serif;cursor:pointer">Kijelentkezés</button></sc-if>
+</div>
+</div>
+</sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:800},&quot;speed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.3,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;}}">
+const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FRAG = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec3 c[6];
+void main(){
+  vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 p=uv;p.x*=ar;
+  p+=0.09*vec2(sin(p.y*3.1+t*0.6),cos(p.x*2.7+t*0.5));
+  p+=0.04*vec2(sin(p.y*7.0-t*0.4),cos(p.x*6.0+t*0.3));
+  vec3 col=vec3(0.);float ws=0.;
+  for(int i=0;i<6;i++){
+    float fi=float(i);
+    vec2 q=vec2(0.5*ar+0.48*ar*sin(t*0.13*(fi+1.)+fi*1.7),0.5+0.5*cos(t*0.11*(fi+1.3)+fi*2.3));
+    float w=1./pow(distance(p,q)+0.04,2.4);
+    col+=c[i]*w;ws+=w;
+  }
+  col/=ws;
+  float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+  col+=(g-0.5)*0.035;
+  gl_FragColor=vec4(col,1.);
+}`;
+const COLORS = ['#111413', '#0D9488', '#0A0D0C', '#11CFBE', '#0B3B37', '#1F2423'];
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+
+const PHRASES = [['Segítünk az', 'értékesítésben']];
+const POSE = {
+  in: { transform: 'translateY(0) rotateX(0deg)', opacity: 1, filter: 'blur(0px)' },
+  pre: { transform: 'translateY(45%) rotateX(-85deg)', opacity: 0, filter: 'blur(8px)' },
+  out: { transform: 'translateY(-45%) rotateX(85deg)', opacity: 0, filter: 'blur(8px)' }
+};
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const trans = (d) => `transform .8s ${EASE} ${d}ms, opacity .55s ease ${d}ms, filter .6s ease ${d}ms`;
+
+class Component extends DCLogic {
+  state = { goo: false, mobile: false, active: 0, prev: -1, staging: -1, menu: false, auth: null };
+  rootRef = React.createRef(); canvasRef = React.createRef(); ringRef = React.createRef(); textRef = React.createRef();
+  gooIn = () => this.setState({ goo: true });
+  gooOut = () => this.setState({ goo: false });
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches, menu: this.mq.matches && this.state.menu });
+    this.syncAuth = () => { let a = null; try { a = JSON.parse(localStorage.getItem('eseti-auth') || 'null'); } catch (e) {} this.setState({ auth: a }); };
+    this.syncAuth(); window.addEventListener('eseti-auth-change', this.syncAuth); window.addEventListener('storage', this.syncAuth);
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); }; window.addEventListener('keydown', this.onKey);
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+    this.tryInit(0);
+    this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (PHRASES.length > 1) this.flipT = setInterval(() => this.flip(), this.props.flipInterval ?? 3500);
+  }
+  flip() {
+    if (this.dead) return;
+    const next = (this.state.active + 1) % PHRASES.length;
+    this.setState({ staging: next }, () => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!this.dead) this.setState((s) => ({ prev: s.active, active: next, staging: -1 }));
+      }));
+    });
+  }
+  componentWillUnmount() {
+    this.dead = true; cancelAnimationFrame(this.raf); clearTimeout(this.retry); clearInterval(this.flipT);
+    this.ro && this.ro.disconnect(); this.mq && this.mq.removeEventListener('change', this.onMq);
+    window.removeEventListener('eseti-auth-change', this.syncAuth); window.removeEventListener('storage', this.syncAuth); window.removeEventListener('keydown', this.onKey);
+    document.body.style.overflow = '';
+  }
+  componentDidUpdate() {
+    if (this._menu !== this.state.menu) { this._menu = this.state.menu; document.body.style.overflow = this.state.menu ? 'hidden' : ''; }
+  }
+  tryInit(n) {
+    if (this.dead) return;
+    if (this.canvasRef.current) this.initGL();
+    else if (n < 100) this.retry = setTimeout(() => this.tryInit(n + 1), 50);
+  }
+  initGL() {
+    const cv = this.canvasRef.current;
+    const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const speed = this.props.speed ?? 0.3;
+    if (gl) {
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform3fv(gl.getUniformLocation(prog, 'c'), new Float32Array(COLORS.flatMap(hex)));
+      this.gl = gl; this.uR = gl.getUniformLocation(prog, 'r'); this.uT = gl.getUniformLocation(prog, 't');
+      const size = () => {
+        const d = Math.min(window.devicePixelRatio || 1, 1.5);
+        cv.width = Math.max(1, Math.round(cv.clientWidth * d)); cv.height = Math.max(1, Math.round(cv.clientHeight * d));
+        gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(this.uR, cv.width, cv.height);
+      };
+      size(); this.ro = new ResizeObserver(() => { size(); if (reduce) this.draw(4); }); this.ro.observe(cv);
+    }
+    if (reduce) { this.draw(4); return; }
+    const t0 = performance.now();
+    const loop = (now) => {
+      if (this.dead) return;
+      const t = (now - t0) / 1000;
+      const r = cv.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        this.draw(t * speed * 3 + 4);
+        if (this.textRef.current) this.textRef.current.style.transform = `scale(1.6) rotate(${(t * 18) % 360}deg)`;
+        if (this.ringRef.current) this.ringRef.current.style.transform = `rotate(${(-t * 60) % 360}deg) scale(${1 + Math.sin(t * 3) * 0.04})`;
+      }
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  draw(t) { if (!this.gl) return; this.gl.uniform1f(this.uT, t); this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4); }
+  renderVals() {
+    const { goo, mobile, active, prev, staging } = this.state;
+    const instant = this.reduceMotion;
+    const phrases = PHRASES.map(([l1, l2], i) => {
+      const pose = i === staging ? 'pre' : i === active ? 'in' : i === prev ? 'out' : 'pre';
+      const still = instant || i === staging || pose === 'pre';
+      return { l1, l2, ...POSE[pose], transition: still ? 'none' : trans(0), transition2: still ? 'none' : trans(110) };
+    });
+    return {
+      showSquare: false, contentPadRight: mobile ? '20px' : 'clamp(20px,3vw,40px)',
+      ctaDir: mobile ? 'column' : 'row', ctaWidth: mobile ? '100%' : 'auto', btnWidth: mobile ? '100%' : 'auto', phrases, ariaHeadline: PHRASES.map((p) => p.join(' ')).join(' · '),
+      rootRef: this.rootRef, canvasRef: this.canvasRef, ringRef: this.ringRef, textRef: this.textRef,
+      gooIn: this.gooIn, gooOut: this.gooOut,
+      gooTransform: goo ? 'translateX(-152px)' : 'translateX(-104px)',
+      showNav: !mobile, showBadge: !mobile, showRight: !mobile, isMobile: mobile,
+      headMt: 'auto', headMb: 'auto', headAlign: 'center',
+      headPad: mobile ? '8px 20px 40px' : '24px clamp(20px,3vw,40px) clamp(32px,4vw,48px)',
+      headMx: '0', headGap: '28px',
+      glassBg: 'none', glassBlur: 'none', glassBorder: '0', glassShadow: 'none', glassRadius: '0',
+      heroMinH: mobile ? '360px' : '460px',
+      menuOpen: mobile && this.state.menu, menuAttr: this.state.menu ? 'true' : 'false',
+      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      menuGuest: !this.state.auth, menuUser: !!this.state.auth,
+      logout: () => { try { localStorage.removeItem('eseti-auth'); } catch (e) {} this.setState({ menu: false, auth: null }); window.dispatchEvent(new CustomEvent('eseti-auth-change')); },
+      cols: '1fr'
+    };
+  }
+}
+</script>
+</body>
+</html>

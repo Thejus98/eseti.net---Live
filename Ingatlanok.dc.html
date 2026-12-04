@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Ingatlanok (keresés) – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap"></link>
+<style>/*eseti-polish*/@media (max-width:420px){[data-eseti-logo]{height:34px !important}}[data-eseti-hero]{display:flex;flex-direction:column;min-height:460px}[data-eseti-hero-body]{flex:1 1 auto;justify-content:center;width:100%;box-sizing:border-box}@media (max-width:767px){[data-eseti-hero]{min-height:360px}}@media (max-width:1180px){[data-eseti-nav]{position:static !important;transform:none !important;margin:0 auto !important}[data-eseti-nav] a{padding:8px 10px !important}[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}}@media (max-width:960px){[data-eseti-nav] a{padding:8px 7px !important;font-size:13px !important}[data-eseti-cta]{padding:0 14px !important;font-size:13px !important}}::selection{background:rgba(17,207,190,.32);color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=radio]:focus-visible,[role=menuitem]:focus-visible,[role=tab]:focus-visible{outline:2px solid #0D9488 !important;outline-offset:2px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488 !important;outline-offset:0}input,textarea{caret-color:#0D9488}@media (max-width:420px){[data-eseti-hdr]{gap:12px !important}[data-eseti-right]{gap:8px !important}[data-eseti-cta]{padding:0 12px !important;font-size:13px !important}[data-eseti-word]{font-size:16px !important}}body{margin:0;background:#FFFFFF;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0D9488}a:hover{color:#0B7A70}*{box-sizing:border-box}@keyframes eseti-pulse{0%,100%{opacity:1}50%{opacity:.55}}</style>
+<script src="./eseti-store.js"></script>
+</helmet>
+<div style="font-family:'Onest',system-ui,sans-serif;color:#1F2423;background:#FFFFFF;min-height:100vh;display:flex;flex-direction:column">
+<section data-eseti-hero="" data-screen-label="Ingatlanok intro" style="isolation:isolate;position:relative;background-color:#111413;background-image:radial-gradient(55% 90% at 78% 0%, rgba(17,207,190,.18), transparent 70%), radial-gradient(45% 80% at 0% 100%, rgba(13,148,136,.12), transparent 70%);color:#FFFFFF;box-shadow:0 18px 40px -18px rgba(17,20,19,.45)">
+<dc-import name="HeroShader" hint-size="0px,0px"></dc-import>
+<header data-eseti-hdr="" style="position:relative;z-index:10;display:flex;align-items:center;gap:24px;padding:24px clamp(20px,3vw,32px)">
+<a href="Eseti Homepage.dc.html" aria-label="eseti.net főoldal" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none">
+<img src="assets/eseti-logo-dark.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none">
+</a>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav data-eseti-nav="" aria-label="Fő navigáció" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;white-space:nowrap;background:linear-gradient(145deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 45%, rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 24px rgba(255,255,255,.06), 0 16px 40px -18px rgba(0,0,0,.55)">
+<a href="Ingatlanok.dc.html" aria-current="page" style="color:#FFFFFF;background:rgba(255,255,255,.1);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px">Ingatlanok</a>
+<a href="Tulajdonosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Tulajdonosoknak</a>
+<a href="Ingatlanosoknak.dc.html" data-guest-only="" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Ingatlanosoknak</a>
+<a href="Szolgaltatok.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Szolgáltatók</a>
+<a href="Kapcsolat.dc.html" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">Kapcsolat</a>
+</nav>
+</sc-if>
+<div data-eseti-right="" style="margin-left:auto;display:flex;align-items:center;gap:12px">
+<dc-import name="MobileNav" current="Ingatlanok.dc.html" hint-size="0px,36px"></dc-import>
+<dc-import name="AccountMenu" hint-size="80px,36px"></dc-import>
+</div>
+</header>
+<div data-eseti-hero-body="" style="max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(20px,3vw,32px) clamp(88px,10vw,128px);display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-size:clamp(40px,5.5vw,76px);line-height:1;font-weight:700;letter-spacing:-0.04em">Ingatlanok</h1>
+<p style="margin:0;max-width:560px;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#A6B0AE;text-wrap:pretty">Eladó és kiadó ingatlanok közvetlenül a tulajdonosoktól.</p>
+</div>
+</section>
+<main style="flex:1;position:relative;z-index:2">
+<div style="max-width:1320px;margin:clamp(-64px,-6vw,-48px) auto 0;padding:0 clamp(12px,2vw,24px)">
+<div id="kereso">
+<dc-import name="PropertySearch" agent-mode="{{ isAgent }}" on-search="{{ onSearch }}" on-change="{{ onDraft }}" result-count="{{ draftCount }}" reset-key="{{ resetKey }}" hint-size="100%,220px"></dc-import>
+</div>
+</div>
+<div id="talalatok" style="max-width:1320px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(12px,2vw,24px) clamp(72px,9vw,120px);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-width:0"><h2 aria-live="polite" style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ countLabel }}</h2><sc-if value="{{ canSaveSearch }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ saveSearch }}" aria-pressed="{{ searchSavedAttr }}" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid {{ saveSearchBorder }};background:{{ saveSearchBg }};color:#1F2423;font:600 14px/1 'Onest',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 003.4 0"></path></svg>{{ saveSearchLabel }}</button></sc-if><sc-if value="{{ guestSaveSearch }}" hint-placeholder-val="{{ false }}"><a href="#belepes" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #D3DAD9;background:#FFFFFF;color:#1F2423;font:600 14px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 003.4 0"></path></svg>Keresés mentése</a></sc-if></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<label for="rendezes" style="font-size:14px;color:#4A5452">Rendezés</label>
+<select id="rendezes" value="{{ sort }}" onChange="{{ onSort }}" style="height:40px;padding:0 36px 0 12px;border-radius:12px;border:1px solid #DCE2E1;background:#FFFFFF url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231F2423' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E&quot;) no-repeat right 12px center;appearance:none;-webkit-appearance:none;font:500 14px/1 'Onest',sans-serif;color:#1F2423;outline:none;cursor:pointer" style-focus="border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)">
+<option value="newest">Legújabb</option>
+<option value="priceAsc">Ár szerint növekvő</option>
+<option value="priceDesc">Ár szerint csökkenő</option>
+<option value="area">Alapterület</option>
+</select>
+<sc-if value="{{ showViewToggle }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Nézet" style="display:flex;height:40px;border:1px solid #DCE2E1;border-radius:12px;overflow:hidden">
+<button type="button" aria-label="Rácsnézet" aria-pressed="{{ gridPressed }}" onClick="{{ setGrid }}" style="width:42px;border:0;cursor:pointer;display:grid;place-items:center;background:{{ gridBg }};color:{{ gridInk }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"></rect><rect x="9.5" y="1.5" width="5" height="5" rx="1"></rect><rect x="1.5" y="9.5" width="5" height="5" rx="1"></rect><rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect></svg></button>
+<button type="button" aria-label="Listanézet" aria-pressed="{{ listPressed }}" onClick="{{ setList }}" style="width:42px;border:0;border-left:1px solid #DCE2E1;cursor:pointer;display:grid;place-items:center;background:{{ listBg }};color:{{ listInk }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="2" width="4" height="4" rx="1"></rect><rect x="1.5" y="10" width="4" height="4" rx="1"></rect><path d="M8 3.5h6.5M8 11.5h6.5"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ fromSaved }}" hint-placeholder-val="{{ false }}"><div role="status" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;border-radius:14px;background:#F2F4F4;font-size:15px;color:#1F2423"><span><strong style="font-weight:600">Mentett keresés:</strong> {{ savedLabel }}</span><button type="button" onClick="{{ clearFilters }}" style="margin-left:auto;border:0;background:none;padding:0;cursor:pointer;font:600 14px/1 'Onest',sans-serif;color:#0D9488">Szűrők törlése</button></div></sc-if>
+<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:{{ gridCols }};gap:20px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="8"><dc-import name="ListingCard" listing="{{ c }}" subscriber="{{ subscriber }}" layout="{{ cardLayout }}" href="Ingatlan Adatlap.dc.html" hint-size="100%,520px"></dc-import></sc-for>
+<sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="0"><div aria-hidden="true" style="display:flex;flex-direction:column;border-radius:18px;background:#FFFFFF;border:1px solid #E1E6E5;overflow:hidden;animation:eseti-pulse 1.4s ease-in-out infinite">
+<div style="aspect-ratio:4 / 3;background:#EEF1F1"></div>
+<div style="display:flex;flex-direction:column;gap:12px;padding:16px 16px 18px">
+<div style="height:22px;width:60%;border-radius:8px;background:#EEF1F1"></div>
+<div style="height:14px;width:80%;border-radius:6px;background:#F2F4F4"></div>
+<div style="height:14px;width:55%;border-radius:6px;background:#F2F4F4"></div>
+<div style="height:26px;width:40%;border-radius:999px;background:#F2F4F4"></div>
+<div style="height:44px;border-radius:999px;background:#EEF1F1;margin-top:8px"></div>
+</div>
+</div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(48px,8vw,96px) 24px;border-radius:24px;background:#F2F4F4">
+<span aria-hidden="true" style="width:88px;height:88px;border-radius:50%;background:#FFFFFF;box-shadow:0 12px 30px -14px rgba(17,20,19,.35);display:grid;place-items:center"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22L24 9l16 13" stroke="#0D9488" stroke-width="2.4"></path><path d="M12 19v19a2 2 0 002 2h20a2 2 0 002-2V19" stroke="#0D9488" stroke-width="2.4"></path><path d="M24 34.5s-6-3.6-6-8a3.2 3.2 0 016-1.6 3.2 3.2 0 016 1.6c0 4.4-6 8-6 8z" fill="#11CFBE" stroke="#0D9488" stroke-width="1.6"></path></svg></span>
+<h3 style="margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-0.02em;text-wrap:balance">{{ emptyTitle }}</h3>
+<sc-if value="{{ noListings }}" hint-placeholder-val="{{ false }}"><p style="margin:0;max-width:440px;font-size:16px;line-height:1.55;color:#4A5452;text-wrap:pretty">Amint a tulajdonosok és befektetők feltöltik első hirdetéseiket, itt jelennek meg.</p><a href="Hirdetesfeladas.dc.html" style="height:48px;padding:0 24px;border-radius:999px;background:#0D9488;color:#FFFFFF;font:700 15px/1 'Onest',sans-serif;text-decoration:none;display:inline-flex;align-items:center" style-hover="background:#0B7A70;color:#FFFFFF">Hirdetésfeladás</a></sc-if>
+<sc-if value="{{ hasListings }}" hint-placeholder-val="{{ true }}"><p style="margin:0;max-width:480px;font-size:16px;line-height:1.6;color:#4A5452;text-wrap:pretty">Ne adja fel! Folyamatosan érkeznek új hirdetések, ezért érdemes gyakran benéznie hozzánk.</p><button type="button" onClick="{{ clearFilters }}" style="height:48px;padding:0 24px;border:0;border-radius:999px;background:#111413;color:#FFFFFF;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#1F2423">Szűrők törlése</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ showMore }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;justify-content:center;padding-top:16px">
+<button type="button" onClick="{{ loadMore }}" style="height:48px;padding:0 28px;border:1px solid #D3DAD9;border-radius:999px;background:#FFFFFF;color:#1F2423;font:600 15px/1 'Onest',sans-serif;cursor:pointer" style-hover="background:#F2F4F4">Továbbiak betöltése</button>
+</div>
+</sc-if>
+<sc-if value="{{ allLoaded }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding-top:16px;text-align:center;font-size:14px;color:#56605E">Minden találat megjelenítve.</p>
+</sc-if>
+</div>
+</main>
+<footer id="kapcsolat" style="background:#F2F4F4;padding:48px clamp(20px,4vw,48px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px">
+<a href="Eseti Homepage.dc.html" style="display:flex;align-items:center;gap:10px;color:#1F2423;text-decoration:none"><img src="assets/eseti-logo-light.svg" alt="eseti.net" data-eseti-logo="" style="display:block;height:40px;width:auto;flex:none"></a>
+<nav aria-label="Lábléc" style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px">
+<a href="#aszf" style="color:#1F2423;text-decoration:none">ÁSZF</a>
+<a href="#adatvedelem" style="color:#1F2423;text-decoration:none">Adatvédelem</a>
+<a href="Kapcsolat.dc.html" style="color:#1F2423;text-decoration:none">Kapcsolat</a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:#4A5452">
+<span>© 2026 eseti.net</span>
+</div>
+</div>
+</footer>
+</div>
+<dc-import name="LoginModal" hint-size="0px,0px"></dc-import>
+<dc-import name="SubscribeModal" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;subscriberView&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Áttekintés&quot;},&quot;demoState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;loading&quot;,&quot;empty&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'loading'|'empty'&quot;,&quot;section&quot;:&quot;Áttekintés&quot;}}">
+const TYPE_NAMES = { lakas: 'lakás', haz: 'ház', telek: 'telek', uzlet: 'üzlethelyiség' };
+const load = () => (window.EsetiStore ? window.EsetiStore.active() : []).map((r) => ({ ...window.EsetiStore.card(r), order: -(r.createdAt || 0) }));
+const num = (v) => v ? parseInt(String(v).replace(/\D/g, ''), 10) : null;
+function matches(l, f) {
+  if (!f) return true;
+  if (f.deal && l.deal !== f.deal) return false;
+  if (f.type && l.type !== f.type) return false;
+  if (f.megye && l.megye !== f.megye) return false;
+  if (f.city && !l.location.toLowerCase().includes(f.city.trim().toLowerCase())) return false;
+  const pMin = num(f.priceMin), pMax = num(f.priceMax), aMin = num(f.areaMin), aMax = num(f.areaMax);
+  if (pMin != null && l.priceNum < pMin) return false;
+  if (pMax != null && l.priceNum > pMax) return false;
+  if (aMin != null && l.area < aMin) return false;
+  if (aMax != null && l.area > aMax) return false;
+  if (f.rooms && l.type !== 'telek' && l.rooms < f.rooms) return false;
+  if (f.comm) {
+    if (l.turbo && !f.comm.turbo) return false;
+    if (l.deal !== 'kiado' && !l.byAgent) { const inv = l.commission === '2% + ÁFA'; if (inv ? !f.comm.c2 : !f.comm.c3) return false; }
+  }
+  return true;
+}
+const SORTS = {
+  newest: (a, b) => a.order - b.order,
+  priceAsc: (a, b) => a.priceNum - b.priceNum,
+  priceDesc: (a, b) => b.priceNum - a.priceNum,
+  area: (a, b) => b.area - a.area
+};
+
+const readAuth = () => { try { return JSON.parse(localStorage.getItem('eseti-auth') || 'null'); } catch (e) { return null; } };
+class Component extends DCLogic {
+  state = { mobile: false, applied: null, draft: null, sort: 'newest', view: 'grid', loading: false, loadingMore: false, pages: 1, resetKey: 0 };
+  componentDidMount() {
+    this.syncAuth = () => this.setState({ auth: readAuth() }); this.syncAuth();
+    this.syncL = () => this.setState({ listings: load() }); this.syncL();
+    window.addEventListener('eseti-listings-change', this.syncL); window.addEventListener('storage', this.syncL);
+    window.addEventListener('eseti-auth-change', this.syncAuth); window.addEventListener('storage', this.syncAuth);
+    this.mq = window.matchMedia('(max-width: 767px)');
+    this.onMq = () => this.setState({ mobile: this.mq.matches });
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+    this.syncQ = () => this.setState({ qv: Date.now() }); window.addEventListener('eseti-searches-change', this.syncQ);
+    try { const id = new URLSearchParams(location.search).get('kereses'); const q = id && window.EsetiSearches && window.EsetiSearches.get(id); if (q) { this.setState({ applied: q.filters, savedFrom: q.label }); window.EsetiSearches.markSeen(q.id); } } catch (e) {}
+  }
+  componentWillUnmount() { window.removeEventListener('eseti-listings-change', this.syncL); window.removeEventListener('storage', this.syncL); window.removeEventListener('eseti-auth-change', this.syncAuth); window.removeEventListener('storage', this.syncAuth); this.mq && this.mq.removeEventListener('change', this.onMq); clearTimeout(this.t1); clearTimeout(this.t2); }
+  renderVals() {
+    const s = this.state, demo = this.props.demoState || 'auto';
+    const searching = !!s.applied;
+    const pageSize = searching ? 24 : 8;
+    const LISTINGS = s.listings || [];
+    const matched = LISTINGS.filter((l) => matches(l, s.applied));
+    const pool = searching ? matched.sort(SORTS[s.sort]) : matched.sort(SORTS.newest);
+    const shownRaw = pool.slice(0, pageSize * s.pages);
+    const shown = searching ? shownRaw : shownRaw.slice().sort(SORTS[s.sort]);
+    const results = pool;
+    const loading = s.loading || demo === 'loading';
+    const empty = demo === 'empty' || (!loading && results.length === 0);
+    const list = s.view === 'list' && !s.mobile;
+    const n = demo === 'empty' ? 0 : results.length;
+    return {
+      showNav: !s.mobile, showViewToggle: !s.mobile,
+      countLabel: loading ? 'Keresés…' : (searching ? `${n} találat` : 'Legújabb hirdetések'),
+      sort: s.sort, onSort: (e) => this.setState({ sort: e.target.value }),
+      gridPressed: list ? 'false' : 'true', listPressed: list ? 'true' : 'false',
+      gridBg: list ? '#FFFFFF' : '#1F2423', gridInk: list ? '#1F2423' : '#FFFFFF',
+      listBg: list ? '#1F2423' : '#FFFFFF', listInk: list ? '#FFFFFF' : '#1F2423',
+      setGrid: () => this.setState({ view: 'grid' }), setList: () => this.setState({ view: 'list' }),
+      gridCols: list ? 'minmax(0,1fr)' : 'repeat(auto-fill,minmax(min(100%,260px),1fr))',
+      cardLayout: list ? 'list' : 'grid',
+      subscriber: !!this.props.subscriberView || !!(s.auth && s.auth.role === 'agent' && s.auth.subscription === 'active'),
+      showGrid: !empty,
+      cards: loading ? [] : shown,
+      skeletons: loading ? [1, 2, 3, 4, 5, 6, 7, 8] : (s.loadingMore ? [1, 2, 3, 4] : []),
+      showEmpty: empty, noListings: LISTINGS.length === 0, hasListings: LISTINGS.length > 0,
+      emptyTitle: LISTINGS.length === 0 ? 'Még nincs feltöltött hirdetés' : 'A beállított szűrőkkel most nincs találatunk… még!',
+      showMore: !loading && !empty && !s.loadingMore && shown.length < pool.length,
+      allLoaded: !loading && !empty && searching && shown.length >= pool.length,
+      loadMore: () => { this.setState({ loadingMore: true }); this.t2 = setTimeout(() => this.setState((st) => ({ loadingMore: false, pages: st.pages + 1 })), 900); },
+      clearFilters: () => this.setState({ applied: null, draft: null, pages: 1, resetKey: s.resetKey + 1, savedFrom: null }),
+      ...(() => {
+        const SS = window.EsetiSearches, email = s.auth && s.auth.email, same = SS && email && s.applied ? SS.findSame(email, s.applied) : null;
+        return { canSaveSearch: !!(searching && email), guestSaveSearch: !!(searching && !email), searchSavedAttr: same ? 'true' : 'false', saveSearchLabel: same ? 'Keresés mentve' : 'Keresés mentése',
+          saveSearchBorder: same ? '#0D9488' : '#D3DAD9', saveSearchBg: same ? 'rgba(15,118,110,.06)' : '#FFFFFF',
+          saveSearch: () => { if (!SS || !email) return; if (same) SS.remove(same.id); else SS.add(email, s.applied); },
+          fromSaved: !!(s.savedFrom && searching), savedLabel: s.savedFrom || '' };
+      })(),
+      onSearch: (f, instant) => { clearTimeout(this.t1); if (instant) { this.setState({ applied: f, loading: false, pages: 1 }); return; } this.setState({ applied: f, loading: true, pages: 1 }); this.t1 = setTimeout(() => this.setState({ loading: false }), 700); },
+      onDraft: (f) => this.setState({ draft: f }),
+      draftCount: LISTINGS.filter((l) => matches(l, s.draft || s.applied)).length,
+      resetKey: s.resetKey,
+      isAgent: !!(s.auth && s.auth.role === 'agent')
+    };
+  }
+}
+</script>
+</body>
+</html>

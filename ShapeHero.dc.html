@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Főoldal – Hero: Shape – eseti.net</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+</helmet>
+<section ref="{{ rootRef }}" aria-label="Problémák, amiket megoldunk" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;background:transparent;font-family:'Onest',system-ui,sans-serif">
+<ul aria-label="Gyakori problémák" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0">
+<sc-for list="{{ srList }}" as="t" hint-placeholder-count="0"><li>{{ t }}</li></sc-for>
+</ul>
+<div ref="{{ layerRef }}" aria-hidden="true" style="position:absolute;inset:0">
+<sc-for list="{{ owner }}" as="s" hint-placeholder-count="0"><div data-shape="" data-order="{{ s.order }}" style="position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;padding:12px 20px;border-radius:999px;background:#FFFFFF;color:#1F2423;border:1px solid #DCE2E1;box-shadow:0 10px 24px -12px rgba(17,20,19,.35);font-size:clamp(14px,1.2vw,16px);font-weight:600;letter-spacing:-0.01em;cursor:grab;touch-action:none;user-select:none;pointer-events:auto;will-change:transform">{{ s.text }}</div></sc-for>
+<sc-for list="{{ agent }}" as="s" hint-placeholder-count="0"><div data-shape="" data-order="{{ s.order }}" style="position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;padding:12px 20px;border-radius:999px;background:#111413;color:#F2F4F4;border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 24px -12px rgba(17,20,19,.55);font-size:clamp(14px,1.2vw,16px);font-weight:600;letter-spacing:-0.01em;cursor:grab;touch-action:none;user-select:none;pointer-events:auto;will-change:transform">{{ s.text }}</div></sc-for>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:600},&quot;fill&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.5,&quot;min&quot;:0.1,&quot;max&quot;:0.8,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;},&quot;ownerPains&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;},&quot;agentPains&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;}}">
+const OWNER_PAINS = ['Megint hív egy ingatlanos', 'Kizárólagos szerződés hónapokra', 'Vevő nélküli „bemutatkozó” hívások', 'Rejtett költségek', 'Napi tíz telefon', 'Idegenek a lakásban', 'Nem tudom, mennyi a jutalék'];
+const AGENT_PAINS = ['A tulajdonos nem veszi fel', 'Elavult hirdetések', 'Más iroda már leszerződött', 'Drága portálhirdetés', 'Nincs elérhetőség', 'Ugyanaz a lakás öt irodánál', 'Hideghívások egész nap'];
+const MAX_TILT = 0.35;
+const scatter = (i) => { const x = Math.sin(i * 12.9898) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  layerRef = React.createRef();
+  componentDidMount() { this.tryStart(0); }
+  componentWillUnmount() { this.dead = true; clearTimeout(this.retry); this.cleanup && this.cleanup(); }
+  tryStart(n) {
+    if (this.dead || this.cleanup) return;
+    const layer = this.layerRef.current;
+    if (window.Matter && this.rootRef.current && layer && layer.querySelectorAll('[data-shape]').length > 5) this.cleanup = this.start();
+    else if (n < 200) this.retry = setTimeout(() => this.tryStart(n + 1), 50);
+  }
+  start() {
+    const M = window.Matter, root = this.rootRef.current, layer = this.layerRef.current;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fill = this.props.fill ?? 0.5;
+    const engine = M.Engine.create({ gravity: { x: 0, y: 1.1 } });
+    engine.positionIterations = 10; engine.velocityIterations = 8;
+    let bodies = [], walls = [], started = false, raf = 0, drag = null, cancelled = false; const timers = [];
+    const W = () => layer.clientWidth, H = () => layer.clientHeight;
+    const buildWalls = () => {
+      if (walls.length) M.Composite.remove(engine.world, walls);
+      const w = W(), h = H(), t = 200;
+      walls = [
+        M.Bodies.rectangle(w / 2, h + t / 2, w * 3, t, { isStatic: true, friction: 1 }),
+        M.Bodies.rectangle(-t / 2, h / 2 - 2000, t, h + 4000, { isStatic: true }),
+        M.Bodies.rectangle(w + t / 2, h / 2 - 2000, t, h + 4000, { isStatic: true })
+      ];
+      M.Composite.add(engine.world, walls);
+    };
+    const paint = () => {
+      for (const b of bodies) {
+        const { x, y } = b.body.position;
+        b.el.style.transform = `translate(${x - b.w / 2}px, ${y - b.h / 2}px) rotate(${b.body.angle}rad)`;
+      }
+    };
+    const tick = () => {
+      if (cancelled) return;
+      M.Engine.update(engine, 1000 / 60);
+      for (const b of bodies) {
+        const a = b.body.angle;
+        if (a > MAX_TILT || a < -MAX_TILT) { M.Body.setAngle(b.body, Math.max(-MAX_TILT, Math.min(MAX_TILT, a))); M.Body.setAngularVelocity(b.body, 0); }
+      }
+      paint();
+      raf = requestAnimationFrame(tick);
+    };
+    const begin = () => {
+      if (started || cancelled) return;
+      if (H() < 200 || W() < 200) return;
+      started = true;
+      buildWalls();
+      // the split-screen card sits just above this layer and overlaps its top edge
+      const split = document.getElementById('kinek');
+      const lr = layer.getBoundingClientRect();
+      const overlap = split ? Math.max(0, split.getBoundingClientRect().bottom - lr.top) : 0;
+      const els = [...layer.querySelectorAll('[data-shape]')].sort((a, b) => (+a.dataset.order) - (+b.dataset.order));
+      let area = 0;
+      els.forEach((el, i) => {
+        const w = el.offsetWidth, h = el.offsetHeight;
+        if (area + w * h > W() * H() * fill) { el.style.visibility = 'hidden'; return; }
+        area += w * h;
+        const slot = (i * 0.618034) % 1;
+        const x = Math.min(Math.max(W() * (0.06 + 0.88 * slot) + scatter(i + 1) * 40, w / 2 + 8), W() - w / 2 - 8);
+        const opts = { chamfer: { radius: h / 2 - 1 }, friction: 0.75, frictionStatic: 1, restitution: 0.12, frictionAir: 0.012, density: 0.002, angle: scatter(i + 7) * 0.32 };
+        const rec = { el, w, h };
+        if (reduce) {
+          rec.body = M.Bodies.rectangle(x, -h - i * 56, w, h, opts);
+          M.Body.setVelocity(rec.body, { x: scatter(i + 3) * 0.7, y: 0 });
+          M.Composite.add(engine.world, rec.body);
+          el.style.visibility = 'visible';
+        } else {
+          // drop out from under the bottom edge of the split-screen card, at the same spread-out spots as before
+          rec.body = M.Bodies.rectangle(x, overlap - h / 2 - 2, w, h, opts);
+          M.Body.setVelocity(rec.body, { x: scatter(i + 3) * 0.7, y: 0 });
+          timers.push(setTimeout(() => { if (cancelled) return; M.Composite.add(engine.world, rec.body); el.style.visibility = 'visible'; }, i * 140));
+        }
+        bodies.push(rec);
+        el.addEventListener('pointerdown', (e) => onDown(e, rec));
+      });
+      if (reduce) { for (let k = 0; k < 900; k++) M.Engine.update(engine, 1000 / 60); paint(); }
+      else raf = requestAnimationFrame(tick);
+    };
+    const local = (e) => { const r = layer.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const onDown = (e, rec) => {
+      if (!started || e.button > 0) return;
+      e.preventDefault();
+      const p = local(e);
+      const off = M.Vector.rotate(M.Vector.sub(p, rec.body.position), -rec.body.angle);
+      drag = M.Constraint.create({ pointA: p, bodyB: rec.body, pointB: off, stiffness: 0.12, damping: 0.1, length: 0 });
+      M.Composite.add(engine.world, drag);
+      rec.el.style.cursor = 'grabbing';
+      const move = (ev) => { if (drag) drag.pointA = local(ev); };
+      const up = () => {
+        if (drag) M.Composite.remove(engine.world, drag);
+        drag = null; rec.el.style.cursor = 'grab';
+        window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        if (reduce) { for (let k = 0; k < 300; k++) M.Engine.update(engine, 1000 / 60); paint(); }
+      };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+      if (reduce) { const loop = () => { if (!drag) return; M.Engine.update(engine, 1000 / 60); paint(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+    };
+    const check = () => {
+      if (started) return;
+      const r = root.getBoundingClientRect();
+      if (r.height > 200 && r.top < window.innerHeight * 0.85 && r.bottom > 0) document.fonts.ready.then(begin);
+    };
+    const ro = new ResizeObserver(() => { if (started) { buildWalls(); for (const b of bodies) { if (b.body.position.x > W() - b.w / 2) M.Body.setPosition(b.body, { x: W() - b.w / 2 - 4, y: b.body.position.y }); } } else check(); });
+    ro.observe(layer);
+    window.addEventListener('scroll', check, { passive: true, capture: true });
+    window.addEventListener('resize', check);
+    check();
+    return () => {
+      cancelled = true; cancelAnimationFrame(raf); ro.disconnect(); timers.forEach(clearTimeout);
+      window.removeEventListener('scroll', check, { capture: true }); window.removeEventListener('resize', check);
+      M.Engine.clear(engine);
+    };
+  }
+  renderVals() {
+    const owner = this.props.ownerPains || OWNER_PAINS;
+    const agent = this.props.agentPains || AGENT_PAINS;
+    return {
+      rootRef: this.rootRef, layerRef: this.layerRef,
+      owner: owner.map((text, i) => ({ text, order: i * 2 })),
+      agent: agent.map((text, i) => ({ text, order: i * 2 + 1 })),
+      srList: [...owner, ...agent]
+    };
+  }
+}
+</script>
+</body>
+</html>
