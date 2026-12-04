@@ -3,7 +3,7 @@
    Élesítéskor csak ennek a fájlnak a belsejét kell Supabase-re cserélni, a képernyők maradnak. */
 (function () {
   if (window.EsetiChat) return;
-  const KEY = 'eseti-chat-v1', EVT = 'eseti-chat-change', AKEY = 'eseti-auth', OPEN = 'eseti-chat-open';
+  const KEY = 'eseti-chat-v2', EVT = 'eseti-chat-change', AKEY = 'eseti-auth', OPEN = 'eseti-chat-open';
   const INHOUSE = 'esetiingatlanos@teszt.hu', PW = 'Teszt1234';
   const HOUR = 3600000, DAY = 86400000;
   const low = (s) => String(s || '').trim().toLowerCase();
@@ -149,13 +149,13 @@
     const peter = P('vevo@teszt.hu'), eszter = P('vevo2@teszt.hu'), judit = P('ingatlanos@teszt.hu'), daniel = P(INHOUSE), anna = P('tulajdonos@teszt.hu');
     const conv = (o) => { const c = { id: uid('c'), status: 'open', flagged: false, buyerBrief: null, createdAt: o.at, updatedAt: o.at, ...o }; delete c.at; d.conversations.push(c); return c; };
 
-    // 1) Péter (vevő) ↔ Szabó Judit (ingatlanos), Judit saját szentendrei hirdetése
-    const c1 = conv({ kind: 'buyer-agent', listingId: 'chat-demo-2', listing: demoSnap('chat-demo-2'), participants: [peter, judit], at: now - 3 * DAY });
-    msg(d, c1.id, null, 'system', 'Péter érdeklődik a hirdetés iránt. Elérhetőségei rejtve maradnak, amíg ő nem osztja meg őket.', {}, now - 3 * DAY, [peter.email, judit.email]);
-    msg(d, c1.id, peter.email, 'text', 'Jó napot! Érdekelne a szentendrei ház. Mennyire rugalmas az ár?', {}, now - 3 * DAY + 5 * 60000, [peter.email, judit.email]);
-    msg(d, c1.id, judit.email, 'text', 'Üdvözlöm, Péter! Az eladó nyitott az egyeztetésre, de előbb nézze meg személyesen. Küldök egy időpontot.', {}, now - 2 * DAY, [judit.email]);
+    // 1) Péter (vevő) ↔ Varga Dániel (saját ingatlanos), Szabó Judit szentendrei hirdetésén – a vevő csak saját ingatlanossal beszél
+    const c1 = conv({ kind: 'buyer-agent', listingId: 'chat-demo-2', listing: demoSnap('chat-demo-2'), participants: [peter, daniel], at: now - 3 * DAY });
+    msg(d, c1.id, null, 'system', 'Péter érdeklődik a hirdetés iránt. Elérhetőségei rejtve maradnak, amíg ő nem osztja meg őket.', {}, now - 3 * DAY, [peter.email, daniel.email]);
+    msg(d, c1.id, peter.email, 'text', 'Jó napot! Érdekelne a szentendrei ház. Mennyire rugalmas az ár?', {}, now - 3 * DAY + 5 * 60000, [peter.email, daniel.email]);
+    msg(d, c1.id, daniel.email, 'text', 'Üdvözlöm, Péter! Egyeztetek a hirdető ingatlanossal, de előbb érdemes személyesen megnézni. Küldök egy időpontot.', {}, now - 2 * DAY, [daniel.email]);
     const v1 = day(3, 10);
-    msg(d, c1.id, judit.email, 'viewing', '', { date: iso(v1), time: '10:00', note: 'Találkozó a ház kapujánál.', status: 'proposed', by: judit.email }, now - 2 * DAY + 2 * 60000, [judit.email]);
+    msg(d, c1.id, daniel.email, 'viewing', '', { date: iso(v1), time: '10:00', note: 'Találkozó a ház kapujánál.', status: 'proposed', by: daniel.email }, now - 2 * DAY + 2 * 60000, [daniel.email]);
 
     // 2) Eszter (vevő) ↔ Varga Dániel (saját ingatlanos), Kovács Anna tulajdonosi hirdetése
     const c2 = conv({ kind: 'buyer-agent', listingId: 'chat-demo-1', listing: demoSnap('chat-demo-1'), participants: [eszter, daniel], at: now - 30 * HOUR });
@@ -170,7 +170,7 @@
     msg(d, c2.id, daniel.email, 'text', 'Megkaptam, holnap délelőtt hívom az időpont miatt.', {}, now - 26 * HOUR, [daniel.email]);
 
     // 3) Szabó Judit (ingatlanos) → Kovács Anna (tulajdonos): Van vevőm kérés, függőben
-    const brief = { budget: '62–66 millió Ft', timing: '2 hónapon belül', financing: 'Lakáshitel, jóváhagyott hitelígérvénnyel', note: 'Fiatal pár, első lakás. Hétköznap délután tudnak jönni.', proofCid: c1.id, proofLabel: 'Péter · beszélgetés 3 napja' };
+    const brief = { budget: '62–66 millió Ft', timing: '2 hónapon belül', financing: 'Lakáshitel, jóváhagyott hitelígérvénnyel', note: 'Fiatal pár, első lakás. Hétköznap délután tudnak jönni.', proofCid: '', proofLabel: '' };
     const c3 = conv({ kind: 'agent-owner', listingId: 'chat-demo-1', listing: demoSnap('chat-demo-1'), participants: [judit, anna], status: 'pending', buyerBrief: brief, at: now - 5 * HOUR });
     msg(d, c3.id, judit.email, 'request', '', { ...brief, status: 'pending' }, now - 5 * HOUR, [judit.email]);
     logEvent(d, 'request', c3.id, judit.email, 'Van vevőm kérés · Váci út', now - 5 * HOUR);
@@ -191,8 +191,9 @@
 
   /* ---------- műveletek ---------- */
   function me() { try { return JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (e) { return null; } }
+  /* Vevő csak az eseti.net saját ingatlanosával beszélhet, minden hirdetésnél (ingatlanosi hirdetésnél is).
+     Külső ingatlanos és tulajdonos vevővel közvetlenül soha nem érintkezik. */
   function agentFor(r) {
-    if (r && r.ownerRole === 'agent') return { email: low(r.ownerEmail), role: 'agent', name: r.ownerName || r.ownerEmail, firstName: firstOf(r.ownerName) };
     return part(USERS.find((u) => u.email === INHOUSE));
   }
   function ownerOf(r) { return { email: low(r.ownerEmail), role: r.ownerRole === 'agent' ? 'agent' : 'owner', name: r.ownerName || r.ownerEmail, firstName: firstOf(r.ownerName) }; }
