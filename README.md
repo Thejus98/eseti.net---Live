@@ -2,7 +2,9 @@
 
 Az eseti.net weboldal kódja, a Supabase adatbázishoz kötve.
 
-**Élő cím:** https://eseti-net-live.vercel.app (Vercel, a `main` ág minden pusholáskor automatikusan frissül). Kapcsolat-ellenőrzés: https://eseti-net-live.vercel.app/supabase-teszt.html
+**Élő cím:** https://www.eseti.net (az eseti.net ide irányít; tartalék: https://eseti-net-live.vercel.app). Vercel, a `main` ág minden pusholáskor automatikusan frissül. Kapcsolat-ellenőrzés: https://www.eseti.net/supabase-teszt.html
+
+**R2 CORS:** a fotófeltöltéshez az R2 bucket CORS szabályában szerepelnie kell minden címnek, ahonnan az oldal fut (www.eseti.net, eseti.net, eseti-net-live.vercel.app).
 
 **Hamarosan nyitunk kapu:** az élő oldalt most csak admin felhasználók látják. Mindenki más a `hamarosan.html` oldalra kerül, ahol admin belépés is van. Az ellenőrzést a `middleware.js` végzi a Vercelen, minden oldalkérés előtt (a Supabase-ben `profiles.role = 'admin'`). Kijelentkezés: `/hamarosan.html?logout`. Nyitáskor: `middleware.js`-ben `GATE_ENABLED = false`, majd push.
 
