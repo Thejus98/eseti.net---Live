@@ -14,6 +14,13 @@ Az eseti.net weboldal kódja, a Supabase adatbázishoz kötve.
 - **`supabase-teszt.html`**: kapcsolat-ellenőrző oldal. Ha „Kapcsolódva” látszik, az oldal eléri az adatbázist.
 - **`supabase/migrations/`**: az adatbázis szerkezete (táblák, hozzáférési szabályok, chat függvények), pontosan úgy, ahogy élesítve van.
 
+## Élő mód (Supabase)
+
+- **`eseti-live.js`**: a site belépése és hirdetései a Supabase-ben. Belépés/regisztráció valódi fiókkal; a hirdetések, fotók (Storage: `listing-photos`) mindenkinél ugyanazok, új hirdetés azonnal megjelenik.
+- A teszt gombok (teszt fiókok, Teszt panel) élő módban rejtve vannak.
+- **Design szinkron:** a Live design fájljait bemásolás után futtasd: `node scripts/prepare-live.mjs` (logók + élő mód betöltése minden oldalba).
+- A chat még a böngészőben fut (prototípus); a következő lépés az átkötése.
+
 ## Állapot (2026. december 4.)
 
 - Az adatbázis él: felhasználók, hirdetések, chat, jelzések, napló, élő üzenetküldés (Realtime).

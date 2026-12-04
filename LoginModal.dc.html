@@ -8,7 +8,10 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./eseti-store.js"></script></helmet>
+<helmet><script src="./eseti-store.js"></script>
+<script src="./supabase-config.js"></script>
+<script src="./eseti-supabase.js"></script>
+<script src="./eseti-live.js"></script></helmet>
 <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ onBackdrop }}" style="position:fixed;inset:0;z-index:200;background:rgba(17,20,19,.55);display:flex;align-items:center;justify-content:center;padding:{{ pad }};font-family:'Onest',system-ui,sans-serif;color:#1F2423">
 <div role="dialog" aria-modal="true" aria-labelledby="lm-cim" style="width:100%;max-width:980px;height:{{ dlgH }};max-height:{{ dlgMaxH }};border-radius:{{ dlgR }};background:#FFFFFF;box-shadow:0 30px 80px -24px rgba(17,20,19,.5);overflow:hidden;display:grid;grid-template-columns:{{ cols }}">
@@ -271,6 +274,30 @@ class Component extends DCLogic {
     return { role, sub: role === 'agent' ? 'ingatlanos' : (s.sub || 'maganszemely'), name: v('nev', '[NÉV]'), email: v('email', '[E-MAIL]'), phone: v('telefon', '[TELEFONSZÁM]'), company: v('cegnev', '[CÉGNÉV]'), taxId: v('adoszam', '[ADÓSZÁM]'), regNo: v('cegjegyzekszam', '[CÉGJEGYZÉKSZÁM]'), seat: v('szekhely', '[SZÉKHELY]') };
   }
   finishGoogle(auth) { const U = window.EsetiUsers; const user = U ? U.register(auth, TEST_PW) : auth; this.saveAuth(user || auth); this.setState({ step: 'done', viaGoogle: true }); }
+  /* Élő mód (Supabase): valódi belépés és regisztráció. */
+  liveLogin(email, pw) {
+    if (this.busy) return; this.busy = true;
+    window.EsetiLive.login(email, pw).then((user) => {
+      this.busy = false; this.setState({ step: 'done', role: user.role, showPw: false, loginError: false, unverified: false });
+    }).catch((err) => {
+      this.busy = false;
+      if (err && err.code === 'unconfirmed') { this.writePending({ auth: { email }, sentAt: Date.now() }); this.setState({ unverified: true, loginError: false }); }
+      else this.setState({ loginError: true, unverified: false });
+    });
+  }
+  liveRegister() {
+    if (this.busy) return; this.busy = true;
+    const auth = this.buildAuth();
+    window.EsetiLive.register(auth, this.pw()).then((r) => {
+      this.busy = false;
+      if (r.signedIn) { this.setState({ step: 'confirmed', role: r.user.role }); return; }
+      this.writePending({ auth, sentAt: Date.now() }); this.toVerify();
+    }).catch((err) => {
+      this.busy = false;
+      if (err && err.code === 'taken') { this.setState({ step: 'account', emailTaken: true }); return; }
+      window.alert((err && err.message) || 'A regisztráció most nem sikerült. Próbálja újra.');
+    });
+  }
   close() { this.setState({ open: false }); }
   pw() { const v = String((this.data || {}).jelszo || ''); return v || TEST_PW; }
   steps() {
@@ -283,10 +310,12 @@ class Component extends DCLogic {
   go(dir) {
     const st = this.steps(), i = st.indexOf(this.state.step);
     if (dir < 0) { if (i > 0) this.setState({ step: st[i - 1] }); return; }
-    if (this.state.step === 'account' && window.EsetiUsers && window.EsetiUsers.exists((this.data || {}).email)) { this.setState({ emailTaken: true }); return; }
+    if (!window.EsetiLive && this.state.step === 'account' && window.EsetiUsers && window.EsetiUsers.exists((this.data || {}).email)) { this.setState({ emailTaken: true }); return; }
     if (i < st.length - 1) { this.setState({ step: st[i + 1], showPw: false, emailTaken: false }); return; }
+    if (this.state.mode === 'register' && window.EsetiLive) { this.liveRegister(); return; }
     if (this.state.mode === 'register') { this.writePending({ auth: this.buildAuth(), pw: this.pw(), sentAt: Date.now() }); this.toVerify(); return; }
     const d = this.data || {}, email = String(d.email || '').trim().toLowerCase(), pw = String(d.jelszo || '');
+    if (window.EsetiLive) { this.liveLogin(email, pw); return; }
     const found = window.EsetiUsers ? window.EsetiUsers.login(email, pw) : null;
     const user = found ? (({ password, seed, ...x }) => x)(found) : null;
     if (user) { this.saveAuth({ ...user }); this.setState({ step: 'done', role: user.role, showPw: false, loginError: false, unverified: false }); return; }
@@ -295,7 +324,7 @@ class Component extends DCLogic {
     this.setState({ loginError: true, unverified: false });
   }
   renderVals() {
-    const s = this.state, m = s.mobile, test = this.props.testMode ?? true;
+    const s = this.state, m = s.mobile, test = (this.props.testMode ?? true) && !window.EsetiLive;
     const steps = this.steps(), idx = steps.indexOf(s.step), login = s.mode === 'login';
     const subObj = s.role && s.sub ? SUBS[s.role].find((x) => x.id === s.sub) : null;
     let title = '', subtitle = '', choices = [];
@@ -352,7 +381,7 @@ class Component extends DCLogic {
       showHeading: !done, title, subtitle,
       showChoices: s.step === 'role' || s.step === 'type', choices,
       isLogin: s.step === 'login', isAccount: s.step === 'account', isCompany: s.step === 'company', isDone: done,
-      isPlan: s.step === 'plan', isPayment: s.step === 'payment', showTerms: s.step === 'account' && isLast, showGoogle: s.step === 'account' && (s.role === 'agent' || s.sub === 'maganszemely'), emailLabel: s.sub === 'befekteto' ? 'Céges e-mail cím' : 'E-mail cím',
+      isPlan: s.step === 'plan', isPayment: s.step === 'payment', showTerms: s.step === 'account' && isLast, showGoogle: !window.EsetiLive && s.step === 'account' && (s.role === 'agent' || s.sub === 'maganszemely'), emailLabel: s.sub === 'befekteto' ? 'Céges e-mail cím' : 'E-mail cím',
       planId: s.plan ? s.plan.id : '', planName: s.plan ? `${s.plan.name} csomag` : '', planPrice: s.plan ? (s.plan.promo ? 'Első 6 hónap: 0 Ft' : s.plan.price) : '', planNote: s.plan ? (s.plan.promo ? `Ma nem terheljük kártyáját. Az első 6 hónap ingyenes, utána ${s.plan.price}. Bármikor lemondható.` : `Automatikusan megújul, bármikor lemondható. Az első terhelés ma történik.`) : '',
       pickPlan: (plan) => this.setState({ plan, step: 'payment' }),
       paid: ({ last4 }) => { const auth = { ...this.buildAuth(), subscription: 'active', plan: s.plan, cardLast4: last4 }; if (s.viaGoogle) { this.finishGoogle(auth); return; } this.writePending({ auth, pw: this.pw(), sentAt: Date.now() }); this.toVerify(); },

@@ -5,6 +5,9 @@
 <title>Közös – Teszt panel (csak tesztmódban) – eseti.net</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./supabase-config.js"></script>
+<script src="./eseti-supabase.js"></script>
+<script src="./eseti-live.js"></script>
 </head>
 <body>
 <x-dc>
@@ -61,7 +64,7 @@ class Component extends DCLogic {
     const s = this.state, X = window.EsetiChat, a = s.auth, me = a ? String(a.email || '').toLowerCase() : '';
     const users = X ? X.USERS.map((u) => { const on = u.email === me; return { name: u.name, email: u.email, label: u.label, pressed: on ? 'true' : 'false', bg: on ? 'rgba(13,148,136,.08)' : '#FFFFFF', border: on ? '#0D9488' : '#E1E6E5', pick: () => X.loginAs(u.email) }; }) : [];
     return {
-      show: (this.props.enabled ?? true) && s.ready, bottom: s.mobile ? '92px' : '16px',
+      show: (this.props.enabled ?? true) && !window.EsetiLive && s.ready, bottom: s.mobile ? '92px' : '16px',
       open: s.open, openAttr: s.open ? 'true' : 'false', toggle: () => this.setOpen(!s.open), toggleLabel: s.open ? 'Teszt panel bezárása' : 'Teszt',
       current: a ? `${a.name || a.email} · ${X ? (X.ROLE_LABEL[a.role === 'buyer' ? 'buyer' : a.role === 'agent' ? 'agent' : 'owner']) : ''}` : 'Látogató (nincs belépve)',
       users, logout: () => X && X.logout(),
