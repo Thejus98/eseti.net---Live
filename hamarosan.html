@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>eseti.net – Hamarosan nyitunk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column;
+    font-family: 'Onest', system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #FFFFFF;
+    background-color: #111413;
+    background-image: radial-gradient(60% 50% at 85% 0%, rgba(17,207,190,.22), transparent 70%), radial-gradient(50% 60% at 0% 100%, rgba(13,148,136,.18), transparent 70%);
+  }
+  header { padding: 24px clamp(16px, 4vw, 48px); }
+  header img { display: block; height: 40px; width: auto; }
+  main { flex: 1; display: grid; place-items: center; padding: 24px 16px 64px; }
+  .wrap { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 28px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #11CFBE; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #11CFBE; box-shadow: 0 0 0 4px rgba(17,207,190,.18); }
+  h1 { margin: 0; font-size: clamp(44px, 8vw, 76px); line-height: .98; font-weight: 700; letter-spacing: -0.04em; }
+  h1 span { color: #11CFBE; }
+  p.lead { margin: 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55; color: #A6B0AE; text-wrap: pretty; }
+  .card { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+  .card h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .card .hint { margin: 0; font-size: 14px; line-height: 1.5; color: #A6B0AE; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #F2F4F4; }
+  input { height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: #111413; color: #FFFFFF; font: 400 16px 'Onest', system-ui, sans-serif; caret-color: #11CFBE; }
+  input:focus-visible { outline: 2px solid #11CFBE; outline-offset: 0; border-color: transparent; }
+  button { height: 52px; border: 0; border-radius: 999px; background: #FFFFFF; color: #111413; font: 700 16px/1 'Onest', system-ui, sans-serif; cursor: pointer; }
+  button:hover { background: #F2F4F4; }
+  button:focus-visible { outline: 2px solid #11CFBE; outline-offset: 2px; }
+  button[disabled] { opacity: .6; cursor: progress; }
+  .msg { margin: 0; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+  .msg.err { background: rgba(217,63,63,.16); color: #FFD6D6; }
+  .msg.ok { background: rgba(17,207,190,.14); color: #CFFAF4; }
+  .msg[hidden] { display: none; }
+  .linkbtn { height: auto; padding: 0; background: none; color: #11CFBE; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+  .linkbtn:hover { background: none; color: #9AFCE8; }
+  footer { padding: 20px clamp(16px, 4vw, 48px); font-size: 13px; color: #7E8A88; }
+</style>
+<script src="./supabase-config.js"></script>
+<script src="./eseti-supabase.js"></script>
+</head>
+<body>
+<header><img src="assets/eseti-logo-dark.svg" alt="eseti.net"></header>
+<main>
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Zárt tesztelés</span>
+      <h1>Hamarosan <span>nyitunk.</span></h1>
+      <p class="lead">Az eseti.net új ingatlanos felülete most készül. Amint megnyitjuk, itt találja a hirdetéseket, és biztonságosan üzenhet a hirdetőkkel úgy, hogy az elérhetőségei rejtve maradnak.</p>
+    </div>
+
+    <form class="card" id="login" novalidate>
+      <h2>Admin belépés</h2>
+      <p class="hint">Az oldal jelenleg csak az eseti.net csapatának érhető el.</p>
+      <label>E-mail-cím<input id="email" type="email" autocomplete="username" required></label>
+      <label>Jelszó<input id="password" type="password" autocomplete="current-password" required></label>
+      <p class="msg err" id="err" role="alert" hidden></p>
+      <button type="submit" id="go">Belépés</button>
+    </form>
+
+    <div class="card" id="signed" hidden>
+      <h2 id="signedTitle">Belépve</h2>
+      <p class="msg" id="signedMsg"></p>
+      <button type="button" id="enter" hidden>Tovább az oldalra</button>
+      <button type="button" class="linkbtn" id="out">Kijelentkezés</button>
+    </div>
+  </div>
+</main>
+<footer>© eseti.net</footer>
+<script>
+(function () {
+  var COOKIE = 'eseti_admin';
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var next = params.get('next') || '/';
+  if (next.charAt(0) !== '/' || next.charAt(1) === '/' || next.charAt(1) === '\\') next = '/';
+
+  function setCookie(session) {
+    var maxAge = Math.max(60, (session.expires_at || 0) - Math.floor(Date.now() / 1000) - 30);
+    document.cookie = COOKIE + '=' + encodeURIComponent(session.access_token) + '; Path=/; Max-Age=' + maxAge + '; Secure; SameSite=Lax';
+  }
+  function clearCookie() { document.cookie = COOKIE + '=; Path=/; Max-Age=0; Secure; SameSite=Lax'; }
+  function showErr(text) { $('err').textContent = text; $('err').hidden = !text; }
+
+  function showSigned(admin, email) {
+    $('login').hidden = true; $('signed').hidden = false;
+    $('signedTitle').textContent = 'Belépve: ' + email;
+    $('signedMsg').className = 'msg ' + (admin ? 'ok' : 'err');
+    $('signedMsg').textContent = admin
+      ? 'Admin fiók. Átirányítás az oldalra…'
+      : 'Ez a fiók nem admin, ezért az oldal még nem érhető el vele. Nyitáskor értesítjük.';
+    $('enter').hidden = !admin;
+  }
+
+  async function checkAndEnter(db, session, auto) {
+    var res = await db.rpc('is_admin');
+    var admin = !res.error && res.data === true;
+    if (admin) { setCookie(session); showSigned(true, session.user.email); location.replace(next); }
+    else { clearCookie(); showSigned(false, session.user.email); }
+    return admin;
+  }
+
+  window.EsetiDB.client().then(async function (db) {
+    if (params.has('logout')) { await db.auth.signOut(); clearCookie(); history.replaceState(null, '', location.pathname); }
+    var s = (await db.auth.getSession()).data.session;
+    if (s) await checkAndEnter(db, s, true);
+
+    $('login').addEventListener('submit', async function (e) {
+      e.preventDefault(); showErr('');
+      var email = $('email').value.trim(), password = $('password').value;
+      if (!email || !password) { showErr('Adja meg az e-mail-címét és a jelszavát.'); return; }
+      $('go').disabled = true; $('go').textContent = 'Belépés…';
+      var r = await db.auth.signInWithPassword({ email: email, password: password });
+      $('go').disabled = false; $('go').textContent = 'Belépés';
+      if (r.error) { showErr('Hibás e-mail-cím vagy jelszó.'); return; }
+      await checkAndEnter(db, r.data.session, false);
+    });
+    $('enter').addEventListener('click', function () { location.replace(next); });
+    $('out').addEventListener('click', async function () {
+      await db.auth.signOut(); clearCookie();
+      $('signed').hidden = true; $('login').hidden = false; $('password').value = '';
+    });
+  }).catch(function () { showErr('A belépés most nem érhető el. Próbálja újra később.'); });
+})();
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@ Az eseti.net weboldal kódja, a Supabase adatbázishoz kötve.
 
 **Élő cím:** https://eseti-net-live.vercel.app (Vercel, a `main` ág minden pusholáskor automatikusan frissül). Kapcsolat-ellenőrzés: https://eseti-net-live.vercel.app/supabase-teszt.html
 
+**Hamarosan nyitunk kapu:** az élő oldalt most csak admin felhasználók látják. Mindenki más a `hamarosan.html` oldalra kerül, ahol admin belépés is van. Az ellenőrzést a `middleware.js` végzi a Vercelen, minden oldalkérés előtt (a Supabase-ben `profiles.role = 'admin'`). Kijelentkezés: `/hamarosan.html?logout`. Nyitáskor: `middleware.js`-ben `GATE_ENABLED = false`, majd push.
+
 ## Mi van itt
 
 - **Az oldal** (`*.dc.html`, `index.html`, `support.js`): ugyanaz, mint a teszt repóban (`eseti.hu-teszt-`), a chat prototípussal együtt.
