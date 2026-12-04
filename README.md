@@ -2,6 +2,8 @@
 
 Az eseti.net weboldal kódja, a Supabase adatbázishoz kötve.
 
+**Élő cím:** https://eseti-net-live.vercel.app (Vercel, a `main` ág minden pusholáskor automatikusan frissül). Kapcsolat-ellenőrzés: https://eseti-net-live.vercel.app/supabase-teszt.html
+
 ## Mi van itt
 
 - **Az oldal** (`*.dc.html`, `index.html`, `support.js`): ugyanaz, mint a teszt repóban (`eseti.hu-teszt-`), a chat prototípussal együtt.
