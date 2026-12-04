@@ -76,5 +76,17 @@ Deno.serve(async (req) => {
     return json(200, { deleted });
   }
 
+  // Hibakereséshez: a szerverről próbál írni az R2-be, és naplózza az eredményt (titkokat nem ír ki).
+  if (body.action === 'selftest') {
+    const key = `listings/${id}/_selftest.txt`, out: Record<string, unknown> = { account: account.slice(0, 4) + '…' + account.slice(-4), accountLen: account.length, bucket, keyIdLen: env('R2_ACCESS_KEY_ID').length, secretLen: env('R2_SECRET_ACCESS_KEY').length };
+    const short = async (r: Response) => ({ status: r.status, body: (await r.text()).slice(0, 300), acao: r.headers.get('access-control-allow-origin') });
+    try { out.headerSignedPut = await short(await r2.fetch(objectUrl(key), { method: 'PUT', body: 'ok', headers: { 'Content-Type': 'text/plain' } })); } catch (e) { out.headerSignedPut = String(e); }
+    try { const u = await presign(key); out.presignedPut = await short(await fetch(u, { method: 'PUT', body: 'ok', headers: { 'Content-Type': 'text/plain' } })); } catch (e) { out.presignedPut = String(e); }
+    try { const u = await presign(key); out.preflight = await short(await fetch(u, { method: 'OPTIONS', headers: { Origin: 'https://eseti-net-live.vercel.app', 'Access-Control-Request-Method': 'PUT', 'Access-Control-Request-Headers': 'content-type' } })); } catch (e) { out.preflight = String(e); }
+    try { await r2.fetch(objectUrl(key), { method: 'DELETE' }); } catch (_) { /* */ }
+    console.log('R2 SELFTEST ' + JSON.stringify(out));
+    return json(200, out);
+  }
+
   return json(400, { error: 'Ismeretlen művelet.' });
 });

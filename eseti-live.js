@@ -214,8 +214,10 @@
       for (let i = 0; i < sets.length; i++) {
         const up = signed.uploads[i];
         for (const [blob, target] of [[sets[i].full, up.full], [sets[i].thumb, up.thumb]]) {
-          const r = await fetch(target.url, { method: 'PUT', body: blob, headers: { 'Content-Type': blob.type } });
-          if (!r.ok) throw new Error('R2 feltöltés: ' + r.status);
+          let r;
+          try { r = await fetch(target.url, { method: 'PUT', body: blob, headers: { 'Content-Type': blob.type } }); }
+          catch (e) { r2({ action: 'selftest', listingId: id }).then((x) => console.error('[eseti-live] R2 önellenőrzés', x)).catch(() => {}); throw new Error('R2 feltöltés: a böngésző nem érte el (CORS vagy hálózat)'); }
+          if (!r.ok) { const t = await r.text().catch(() => ''); r2({ action: 'selftest', listingId: id }).catch(() => {}); throw new Error('R2 feltöltés: ' + r.status + ' ' + t.slice(0, 200)); }
         }
         paths.push('r2:' + up.path);
       }
