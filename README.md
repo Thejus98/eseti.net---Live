@@ -18,6 +18,8 @@ Az eseti.net weboldal kódja, a Supabase adatbázishoz kötve.
 
 - **`eseti-live.js`**: a site belépése és hirdetései a Supabase-ben. Belépés/regisztráció valódi fiókkal; a hirdetések, fotók (Storage: `listing-photos`) mindenkinél ugyanazok, új hirdetés azonnal megjelenik.
 - A teszt gombok (teszt fiókok, Teszt panel) élő módban rejtve vannak.
+- **Fotók – Cloudflare R2:** feltöltéskor a böngésző WebP-be tömörít két méretben (nagy: 1600 px, kicsi: 480 px a kártyákhoz). A `supabase/functions/r2-photos` függvény ellenőrzi, hogy a feltöltő a hirdetés tulajdonosa (vagy admin), és csak akkor ad 10 perces feltöltési linket. A fotók közvetlenül az R2-ből töltődnek (nincs letöltési díj).
+  - Bekapcsolás: R2 titkok a Supabase-ben (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`) + az `r2PublicUrl` a `supabase-config.js`-ben. Amíg üres, a fotók a Supabase Storage-ba mennek.
 - **Design szinkron:** a Live design fájljait bemásolás után futtasd: `node scripts/prepare-live.mjs` (logók + élő mód betöltése minden oldalba).
 - A chat még a böngészőben fut (prototípus); a következő lépés az átkötése.
 

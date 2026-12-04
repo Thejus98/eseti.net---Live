@@ -113,7 +113,41 @@
   const persist = () => { try { localStorage.setItem(CACHE, JSON.stringify(cache)); } catch (e) {} };
   const changed = () => { persist(); if (S) emit(S.EVT); };
 
-  const publicUrl = (path) => cfg.url + '/storage/v1/object/public/' + BUCKET + '/' + String(path).split('/').map(encodeURIComponent).join('/');
+  // Fotók: Cloudflare R2 (ha a supabase-config.js-ben meg van adva az r2PublicUrl), különben Supabase Storage.
+  // R2 útvonal az adatbázisban: "r2:listings/<id>/<stamp>-<i>.webp"; a kis kép ugyanez "-thumb" utótaggal.
+  const R2 = String(cfg.r2PublicUrl || '').replace(/\/+$/, '');
+  const enc = (p) => String(p).split('/').map(encodeURIComponent).join('/');
+  const thumbOf = (p) => String(p).replace(/\.(webp|jpg)$/, '-thumb.$1');
+  const isR2 = (p) => String(p).startsWith('r2:');
+  const publicUrl = (path) => (isR2(path) ? R2 + '/' + enc(path.slice(3)) : cfg.url + '/storage/v1/object/public/' + BUCKET + '/' + enc(path));
+  const thumbUrl = (path) => (isR2(path) ? R2 + '/' + enc(thumbOf(path.slice(3))) : publicUrl(path));
+
+  function encodeImage(blob, max) {
+    return new Promise((res) => {
+      const img = new Image(), u = URL.createObjectURL(blob);
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        c.toBlob((b) => {
+          if (b && b.type === 'image/webp') return res(b);
+          c.toBlob((j) => res(j || blob), 'image/jpeg', 0.82); // régebbi Safari: nincs WebP kódolás
+        }, 'image/webp', 0.82);
+      };
+      img.onerror = () => { URL.revokeObjectURL(u); res(blob); };
+      img.src = u;
+    });
+  }
+  async function r2(body) {
+    const r = await db.functions.invoke('r2-photos', { body });
+    if (r.error) throw r.error;
+    return r.data;
+  }
+  async function deleteFiles(id, paths) {
+    const r2p = paths.filter(isR2).map((p) => p.slice(3)), st = paths.filter((p) => !isR2(p));
+    if (r2p.length) await r2({ action: 'delete', listingId: id, paths: r2p });
+    if (st.length) await db.storage.from(BUCKET).remove(st);
+  }
 
   function fromRow(row) {
     const pr = (Array.isArray(row.listing_private) ? row.listing_private[0] : row.listing_private) || {};
@@ -174,14 +208,27 @@
   async function uploadPhotos(id, blobs) {
     const rec = cache.find((r) => r.id === id); if (!rec) return 0;
     const old = rec.photos || [], stamp = Date.now(), paths = [];
-    for (let i = 0; i < blobs.length; i++) {
-      const path = id + '/' + stamp + '-' + i + '.jpg';
-      must(await db.storage.from(BUCKET).upload(path, blobs[i], { contentType: blobs[i].type || 'image/jpeg', upsert: false }));
-      paths.push(path);
+    if (R2) {
+      const sets = await Promise.all(blobs.map(async (b) => ({ full: await encodeImage(b, 1600), thumb: await encodeImage(b, 480) })));
+      const signed = blobs.length ? await r2({ action: 'sign', listingId: id, files: sets.map((x) => ({ ext: x.full.type === 'image/webp' ? 'webp' : 'jpg' })) }) : { uploads: [] };
+      for (let i = 0; i < sets.length; i++) {
+        const up = signed.uploads[i];
+        for (const [blob, target] of [[sets[i].full, up.full], [sets[i].thumb, up.thumb]]) {
+          const r = await fetch(target.url, { method: 'PUT', body: blob, headers: { 'Content-Type': blob.type } });
+          if (!r.ok) throw new Error('R2 feltöltés: ' + r.status);
+        }
+        paths.push('r2:' + up.path);
+      }
+    } else {
+      for (let i = 0; i < blobs.length; i++) {
+        const path = id + '/' + stamp + '-' + i + '.jpg';
+        must(await db.storage.from(BUCKET).upload(path, blobs[i], { contentType: blobs[i].type || 'image/jpeg', upsert: false }));
+        paths.push(path);
+      }
     }
     must(await db.from('listing_photos').delete().eq('listing_id', id));
     if (paths.length) must(await db.from('listing_photos').insert(paths.map((path, position) => ({ listing_id: id, path, position }))));
-    if (old.length) await db.storage.from(BUCKET).remove(old);
+    if (old.length) await deleteFiles(id, old).catch((e) => console.warn('[eseti-live] régi fotók törlése', e));
     const cur = cache.find((r) => r.id === id);
     if (cur) { cur.photos = paths; cur.photoCount = paths.length; }
     await touch(id);
@@ -228,11 +275,12 @@
         const r = cache.find((x) => x.id === id); if (!r) return;
         cache = cache.filter((x) => x.id !== id); changed();
         chain(id, async () => {
-          if (r.photos && r.photos.length) await db.storage.from(BUCKET).remove(r.photos);
+          if (r.photos && r.photos.length) await deleteFiles(id, r.photos).catch((e) => console.warn('[eseti-live] fotók törlése', e));
           must(await db.from('listings').delete().eq('id', id));
         }, 'A hirdetést nem sikerült törölni.');
       },
       getUrls: (id) => { const r = cache.find((x) => x.id === id); return Promise.resolve(r && r.photos ? r.photos.map(publicUrl) : []); },
+      getThumbUrls: (id) => { const r = cache.find((x) => x.id === id); return Promise.resolve(r && r.photos ? r.photos.map(thumbUrl) : []); },
       getPhotos: (id) => S.getUrls(id).then((urls) => Promise.all(urls.map((u) => fetch(u).then((x) => x.blob())))).catch(() => []),
       putPhotos: (id, blobs) => (localOnly[id] ? Promise.resolve() : chain(id, () => uploadPhotos(id, blobs || []), 'A fotókat nem sikerült feltölteni.')),
       deletePhotos: (id) => S.putPhotos(id, []),

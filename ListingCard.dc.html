@@ -75,7 +75,7 @@ class Component extends DCLogic {
     if (l.coverUrl) { if (this.state.cover !== l.coverUrl) this.setState({ cover: l.coverUrl }); return; }
     const S = window.EsetiStore;
     if (!S || !l.id) { if (this.state.cover) this.setState({ cover: '' }); return; }
-    S.getUrls(l.id).then((u) => { if (this.coverKey === key) this.setState({ cover: u[0] || '' }); });
+    (S.getThumbUrls ? S.getThumbUrls(l.id) : S.getUrls(l.id)).then((u) => { if (this.coverKey === key) this.setState({ cover: u[0] || '' }); });
   }
   componentWillUnmount() { clearTimeout(this.t); window.removeEventListener('eseti-listings-change', this.onL); window.removeEventListener('eseti-saved-change', this.sync); window.removeEventListener('storage', this.sync); }
   renderVals() {
