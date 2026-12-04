@@ -24,7 +24,7 @@ Az eseti.net weboldal kódja, a Supabase adatbázishoz kötve.
 ## Állapot (2026. december 4.)
 
 - Az adatbázis él: felhasználók, hirdetések, chat, jelzések, napló, élő üzenetküldés (Realtime).
-- Az oldal képernyői **még a böngészőben tárolják az adatokat** (`eseti-store.js`, `eseti-chat.js`). A következő lépés ezek átkötése a Supabase-re; a képernyőket nem kell újratervezni.
+- A belépés és a hirdetések (fotókkal) a Supabase-ben vannak (`eseti-live.js`). A chat még a böngészőben fut (`eseti-chat.js`); ez a következő lépés.
 - Az elérhetőség-szűrés (telefonszám, e-mail elrejtése) most a böngészőben fut, később Edge Function veszi át.
 - Az adatbázis most Deján Supabase fiókjában van; később a céges fiókba költözik (új projekt + a `supabase/migrations` futtatása + a `supabase-config.js` cseréje).
 
