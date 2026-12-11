@@ -40,6 +40,7 @@ const LINKS = [
 class Component extends DCLogic {
   state = { open: false, mobile: false };
   rootRef = React.createRef();
+  componentDidUpdate() { /* nyitott menü: a fejléc a tartalom fölé kerül */ const r = this.rootRef.current; if (!r) return; const on = !!(this.state.menu || this.state.open); for (let el = r.parentElement; el && el !== document.body; el = el.parentElement) { if (!el.matches('[data-eseti-hero],[data-eseti-hdr]')) continue; if (el.dataset.esetiZ === undefined) el.dataset.esetiZ = el.style.zIndex || ''; if (on) { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; el.style.zIndex = '1000'; } else el.style.zIndex = el.dataset.esetiZ; } }
   componentDidMount() {
     this.mq = window.matchMedia('(max-width: 767px)');
     this.onMq = () => this.setState({ mobile: this.mq.matches, open: this.mq.matches ? this.state.open : false });
